@@ -1359,6 +1359,17 @@
       color: var(--text-muted);
       line-height: 1.6;
     }
+    /* 푸터 글자가 본문 글자 왼쪽 끝과 나란히 서도록 */
+    @media (min-width: 900px) {
+      footer.container {
+        max-width: 1120px;
+        padding: 28px 20px 22px;
+      }
+      footer p {
+        max-width: 880px;
+        margin: 0 auto 6px;
+      }
+    }
   </style>
   <style>
     /* ── 모바일: 좌측 메뉴 → 상단 탭 줄 (맨 마지막에 두어 확실히 덮어쓰기) ── */
