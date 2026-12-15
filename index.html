@@ -240,6 +240,18 @@
         padding: 0;
       }
     }
+    /* 좁은 PC 창(900~1060px): 탭 8개가 한 줄에 안 들어가면 두 줄로 접어 가운데 정렬 */
+    @media (min-width: 900px) and (max-width: 1060px) {
+      .side-nav .sn-list {
+        flex-wrap: wrap;
+        justify-content: center;
+        row-gap: 6px;
+      }
+      .side-nav .sn-item {
+        flex: 0 1 auto;
+        padding: 8px 11px;
+      }
+    }
     @media (max-width: 899px) {
       .app-shell { display: block; padding: 0; }
       .app-shell > main.container { max-width: 860px; padding: 0 20px; }
