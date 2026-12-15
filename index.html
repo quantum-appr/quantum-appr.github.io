@@ -301,6 +301,40 @@
       line-height: 1.2;
       text-align: center;
       min-width: 0;
+      border-radius: 12px;
+      box-shadow: 0 2px 4px rgba(14, 42, 74, 0.10), 0 6px 14px rgba(14, 42, 74, 0.10);
+      transition: transform 0.12s ease, box-shadow 0.18s ease, background 0.18s ease;
+    }
+    .hero-actions .btn:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 4px 8px rgba(14, 42, 74, 0.14), 0 10px 22px rgba(14, 42, 74, 0.16);
+    }
+    .hero-actions .btn:active,
+    .hero-actions .btn:focus-visible {
+      transform: translateY(1px) scale(0.985);
+      box-shadow: 0 1px 2px rgba(14, 42, 74, 0.18), inset 0 2px 5px rgba(14, 42, 74, 0.14);
+    }
+    .hero-actions .btn::after {
+      content: "›";
+      position: absolute;
+      top: 4px;
+      right: 7px;
+      font-size: 0.8rem;
+      opacity: 0.45;
+      line-height: 1;
+    }
+    .hero-actions .btn {
+      position: relative;
+    }
+    .hero-actions .btn .lbl::after {
+      content: "";
+    }
+    .hero-actions .btn.btn-secondary {
+      background: linear-gradient(#ffffff, #f4f7fb);
+      border: 1px solid var(--border-strong);
+    }
+    .hero-actions .btn.btn-outline {
+      background: linear-gradient(#ffffff, #f4f7fb);
     }
     .hero-actions .btn .ico {
       font-size: 1rem;
@@ -1468,7 +1502,7 @@
 
     <!-- Hero Section (상지 카피 & 퀀텀 아이덴티티 결합) -->
     <section class="hero" data-page="home">
-      <div class="hero-top-badge">🏛️ 광화문오피시아빌딩 · 상속·증여·법인전환 전문</div>
+      <div class="hero-top-badge">🏛️ 상속 · 증여 · 영업권 · 자산재평가 · 감정평가</div>
       
       <h1 class="hero-headline">
         상속·증여·자산재평가 감정평가,<br>
