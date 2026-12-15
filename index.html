@@ -1573,6 +1573,8 @@
       padding: 16px 16px 14px;
       text-align: left;
     }
+    /* 검색 창을 띄울 수 없는 화면(직접 입력 안내)에서는 모달을 내용만큼만 */
+    .addr-modal-pane.is-manual { height: auto; }
     .addr-modal-head {
       display: flex;
       align-items: center;
@@ -2375,7 +2377,7 @@
 
   <!-- Modal: Address Search (카카오/다음 우편번호 서비스) -->
   <div class="modal-backdrop" id="addrModal">
-    <div class="modal-pane addr-modal-pane">
+    <div class="modal-pane addr-modal-pane" id="addrPane">
       <div class="addr-modal-head">
         <h3>📍 물건 소재지 주소 검색</h3>
         <button type="button" class="addr-modal-close" onclick="closeAddrModal()" aria-label="주소 검색 닫기">✕</button>
@@ -2470,6 +2472,8 @@
     function showAddrManual() {
       const embed = document.getElementById('postcodeEmbed');
       const manual = document.getElementById('addrManual');
+      const pane = document.getElementById('addrPane');
+      if (pane) pane.classList.add('is-manual');
       if (embed) { embed.innerHTML = ''; embed.hidden = true; }
       if (manual) manual.hidden = false;
       const input = document.getElementById('addrSearchInput');
@@ -2493,7 +2497,9 @@
     function mountPostcode(q) {
       const embed = document.getElementById('postcodeEmbed');
       const manual = document.getElementById('addrManual');
+      const pane = document.getElementById('addrPane');
       if (!embed) return;
+      if (pane) pane.classList.remove('is-manual');
       if (manual) manual.hidden = true;
       embed.hidden = false;
       embed.innerHTML = '';
