@@ -1829,6 +1829,210 @@
       .faq-a { margin: 0 15px 14px; font-size: 0.87rem; }
     }
   </style>
+  <style>
+    /* ── 무료 사전 탁상검토 전면 안내 · 3줄 자가 진단 ── */
+    .hero-precheck {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 7px 12px;
+      background: linear-gradient(135deg, #0e2a4a 0%, #1b3b6f 100%);
+      border-left: 4px solid #d9b45a;
+      border-radius: var(--radius-md);
+      padding: 12px 15px;
+      margin: 0 0 18px;
+      box-shadow: 0 12px 26px -18px rgba(14, 42, 74, 0.85);
+    }
+    .hero-precheck .hp-tag {
+      flex: 0 0 auto;
+      font-size: 0.72rem;
+      font-weight: 800;
+      letter-spacing: 0.01em;
+      color: #f6e3b4;
+      background: rgba(217, 180, 90, 0.18);
+      border: 1px solid rgba(217, 180, 90, 0.45);
+      border-radius: var(--radius-full);
+      padding: 3px 10px;
+    }
+    .hero-precheck .hp-text {
+      flex: 1 1 250px;
+      min-width: 0;
+      font-size: 0.9rem;
+      line-height: 1.5;
+      color: rgba(255, 255, 255, 0.9);
+      word-break: keep-all;
+    }
+    .hero-precheck .hp-text strong {
+      color: #fff;
+      font-weight: 800;
+    }
+    .hero-precheck .hp-link {
+      flex: 0 0 auto;
+      font-size: 0.78rem;
+      font-weight: 800;
+      color: #f6e3b4;
+      text-decoration: none;
+      white-space: nowrap;
+    }
+    .hero-precheck .hp-link:hover { text-decoration: underline; }
+    @media (max-width: 480px) {
+      .hero-precheck { padding: 12px 13px; }
+      .hero-precheck .hp-text { font-size: 0.85rem; }
+      .hero-precheck .hp-link { margin-left: auto; }
+    }
+
+    .selfcheck {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: 16px 16px 15px;
+      box-shadow: var(--shadow-sm);
+      margin-top: 22px;
+      transition: border-color 0.18s, box-shadow 0.18s;
+    }
+    .selfcheck.has-pick {
+      border-color: #e2cf9f;
+      box-shadow: 0 10px 24px -16px rgba(14, 42, 74, 0.5);
+    }
+    .sc-head {
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 6px 8px;
+    }
+    .sc-title {
+      font-size: 1.02rem;
+      font-weight: 800;
+      letter-spacing: -0.4px;
+      color: var(--primary);
+      line-height: 1.35;
+    }
+    .sc-badge {
+      font-size: 0.7rem;
+      font-weight: 800;
+      color: #7a5a12;
+      background: #fbf3dc;
+      border: 1px solid #ecdcae;
+      border-radius: var(--radius-full);
+      padding: 2px 9px;
+      flex: 0 0 auto;
+    }
+    .sc-list {
+      display: grid;
+      gap: 8px;
+      margin-top: 12px;
+    }
+    @media (min-width: 760px) {
+      .sc-list {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        gap: 10px;
+      }
+    }
+    .sc-item {
+      display: flex;
+      align-items: flex-start;
+      gap: 9px;
+      width: 100%;
+      text-align: left;
+      font: inherit;
+      color: var(--text-main);
+      background: #fbfcfe;
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: 11px 12px;
+      cursor: pointer;
+      transition: background 0.15s, border-color 0.15s, box-shadow 0.15s;
+    }
+    .sc-item:hover { background: #f3f7fd; border-color: var(--primary-soft-2); }
+    .sc-item:focus-visible { outline: 2px solid var(--border-focus); outline-offset: 2px; }
+    .sc-box {
+      flex: 0 0 19px;
+      width: 19px;
+      height: 19px;
+      margin-top: 1px;
+      border-radius: 6px;
+      border: 1.5px solid var(--primary-line);
+      background: #fff;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      transition: background 0.15s, border-color 0.15s;
+    }
+    .sc-box::before {
+      content: attr(data-n);
+      font-size: 0.68rem;
+      font-weight: 800;
+      color: var(--text-light);
+      line-height: 1;
+    }
+    .sc-text {
+      font-size: 0.84rem;
+      font-weight: 600;
+      line-height: 1.5;
+      color: var(--text-main);
+      word-break: keep-all;
+    }
+    .sc-item.is-on {
+      background: #eef4fd;
+      border-color: var(--primary-line);
+    }
+    .sc-item.is-on .sc-box {
+      background: var(--primary-accent);
+      border-color: var(--primary-accent);
+    }
+    .sc-item.is-on .sc-box::before {
+      content: "✓";
+      font-size: 0.76rem;
+      color: #fff;
+    }
+    .sc-item.is-on .sc-text { color: var(--primary); }
+    .sc-result {
+      display: flex;
+      align-items: flex-start;
+      gap: 6px;
+      margin: 12px 0 11px;
+      font-size: 0.81rem;
+      font-weight: 700;
+      line-height: 1.5;
+      color: var(--text-muted);
+      word-break: keep-all;
+    }
+    .selfcheck.has-pick .sc-result { color: var(--primary-accent); }
+    .sc-cta {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+    }
+    .sc-cta .btn {
+      width: 100%;
+      padding: 11px 10px;
+      font-size: 0.84rem;
+      border-radius: 11px;
+    }
+    @media (max-width: 359px) {
+      .sc-cta { grid-template-columns: 1fr; }
+    }
+
+    /* 모바일: 상단 4버튼을 2×2로 접어 첫 화면을 짧게 */
+    @media (max-width: 640px) {
+      .hero-actions {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 8px;
+      }
+      .hero-actions .btn {
+        flex-direction: row;
+        gap: 6px;
+        padding: 11px 8px;
+        font-size: 0.8rem;
+      }
+    }
+    @media (max-width: 380px) {
+      .hero-actions .btn {
+        font-size: 0.75rem;
+        padding: 10px 5px;
+      }
+    }
+  </style>
 </head>
 <body>
 
@@ -1867,6 +2071,15 @@
         <span>확실한 근거</span>로 답합니다
       </h1>
 
+      <!-- 무료 사전 탁상검토 전면 안내 -->
+      <div class="hero-precheck">
+        <span class="hp-tag">무료 사전 탁상검토</span>
+        <p class="hp-text">
+          서류가 없어도 <strong>주소 한 줄</strong>만 남기시면 <strong>실익·예상 수수료</strong>를 무료로 사전 검토해 드립니다.
+        </p>
+        <a href="#quote-section" class="hp-link">무료 검토 받기 ›</a>
+      </div>
+
       <p class="hero-lead">
         감정평가가 의뢰인께 실제로 절세 실익이 있는지 먼저 정밀하게 따져보고,<br>
         국세청이나 어디에 제출하더라도 반박 없는 공신력 있는 평가서를 드립니다.<br>
@@ -1888,6 +2101,33 @@
           </div>
         </div>
       </div>
+
+      <!-- 3줄 자가 진단: 내 물건, 감정평가가 유리할까? -->
+      <section class="selfcheck" id="selfcheck" aria-labelledby="scTitle">
+        <div class="sc-head">
+          <h2 class="sc-title" id="scTitle">내 물건, 감정평가가 유리할까?</h2>
+          <span class="sc-badge">3줄 자가 진단</span>
+        </div>
+        <div class="sc-list">
+          <button type="button" class="sc-item" aria-pressed="false">
+            <span class="sc-box" data-n="1" aria-hidden="true"></span>
+            <span class="sc-text">시세와 공시가격(기준시가) 차이가 큰 <strong>상속·증여</strong> 물건인가요?</span>
+          </button>
+          <button type="button" class="sc-item" aria-pressed="false">
+            <span class="sc-box" data-n="2" aria-hidden="true"></span>
+            <span class="sc-text"><strong>영업권·특허권</strong> 등 무형자산 평가나 법인전환을 준비 중이신가요?</span>
+          </button>
+          <button type="button" class="sc-item" aria-pressed="false">
+            <span class="sc-box" data-n="3" aria-hidden="true"></span>
+            <span class="sc-text">세무 소명·자산재평가·담보·소송 등 <strong>객관적 가액 입증</strong>이 필요하신가요?</span>
+          </button>
+        </div>
+        <p class="sc-result" id="scResult" role="status" aria-live="polite">1개라도 해당되면, 무료 탁상검토로 절세·실익부터 확인하세요.</p>
+        <div class="sc-cta">
+          <a href="#quote-section" class="btn btn-primary"><span class="ico">📋</span><span class="lbl">1분 무료견적</span></a>
+          <a href="https://pf.kakao.com/_hxjADX/chat" class="btn btn-outline"><span class="ico">💬</span><span class="lbl">카톡 문의</span></a>
+        </div>
+      </section>
     </section>
 
     <!-- 대표 감정평가사 소개 (상단 배치) -->
@@ -2872,6 +3112,38 @@
         resizeTimer = setTimeout(sync, 200);
       }, { passive: true });
       sync();
+    })();
+  </script>
+
+  <!-- 3줄 자가 진단 체크 동작 -->
+  <script>
+    (function () {
+      var box = document.getElementById('selfcheck');
+      if (!box) return;
+      var items = box.querySelectorAll('.sc-item');
+      var result = document.getElementById('scResult');
+      var baseText = result ? result.textContent : '';
+
+      function refresh() {
+        var n = 0;
+        for (var i = 0; i < items.length; i++) {
+          if (items[i].classList.contains('is-on')) n++;
+        }
+        box.classList.toggle('has-pick', n > 0);
+        if (result) {
+          result.textContent = n > 0
+            ? '✓ ' + n + '개 해당 — 무료 탁상검토로 절세·실익부터 확인해 보세요.'
+            : baseText;
+        }
+      }
+
+      for (var i = 0; i < items.length; i++) {
+        items[i].addEventListener('click', function () {
+          var on = this.classList.toggle('is-on');
+          this.setAttribute('aria-pressed', on ? 'true' : 'false');
+          refresh();
+        });
+      }
     })();
   </script>
 </body>
