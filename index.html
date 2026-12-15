@@ -276,10 +276,7 @@
     }
 
     .hero-media-grid {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 16px;
-      align-items: start;
+      display: block;
       margin-bottom: 28px;
     }
     @media (max-width: 680px) {
@@ -288,31 +285,52 @@
       }
     }
 
-    /* 상단 4칸(견적·카카오톡·전화·블로그) 규격 통일 */
+    /* 상단 4칸(견적·카카오톡·전화·블로그) 한 줄 배치 */
     .hero-actions {
       display: grid;
-      grid-template-columns: repeat(2, minmax(0, 1fr));
-      grid-auto-rows: min-content;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
       gap: 10px;
       height: auto;
-      align-self: start;
+      margin-bottom: 14px;
     }
     .hero-actions .btn {
-      flex-direction: row;
-      gap: 7px;
-      padding: 11px 10px;
-      font-size: 0.84rem;
+      flex-direction: column;
+      gap: 6px;
+      padding: 13px 8px;
+      font-size: 0.85rem;
       line-height: 1.25;
       text-align: center;
       min-width: 0;
     }
     .hero-actions .btn .ico {
-      font-size: 1rem;
+      font-size: 1.15rem;
       line-height: 1;
     }
     .hero-actions .btn .lbl {
       display: block;
       word-break: keep-all;
+    }
+    @media (max-width: 640px) {
+      .hero-actions {
+        grid-template-columns: repeat(4, minmax(0, 1fr));
+        grid-auto-rows: auto;
+        height: auto;
+        gap: 7px;
+      }
+      .hero-actions .btn {
+        padding: 10px 4px;
+        font-size: 0.74rem;
+        gap: 5px;
+      }
+      .hero-actions .btn .ico {
+        font-size: 1rem;
+      }
+    }
+    @media (max-width: 380px) {
+      .hero-actions .btn {
+        padding: 9px 3px;
+        font-size: 0.68rem;
+      }
     }
     @media (max-width: 640px) {
       .hero-actions {
