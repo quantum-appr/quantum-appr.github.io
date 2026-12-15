@@ -21,6 +21,8 @@
 <meta name="twitter:title" content="퀀텀 1분 무료견적 | 퀀텀 감정평가사사무소">
 <meta name="twitter:description" content="주소와 목적만 남기면 사전 검토 후 예상 수수료와 평가실익을 안내합니다.">
 <meta name="twitter:image" content="https://quantum-appr.github.io/officia.jpg">
+<!-- 카카오(다음) 우편번호 서비스 — 도로명·지번 주소 검색 -->
+<script src="https://t1.daumcdn.net/mapjsapi/bundle/postcode/prod/postcode.v2.js" id="postcodeJs" defer></script>
 <style>
   :root{
     --navy:#123152;
@@ -168,6 +170,44 @@
   .inp.invalid{border-color:var(--seal);box-shadow:0 0 0 3px rgba(176,58,46,.10)}
   textarea.inp{height:auto;min-height:84px;padding:11px 13px;font-size:15px;line-height:1.6;resize:vertical}
   .addr-gap{height:8px}
+
+  /* ── 주소 검색 버튼 ─────────────────────── */
+  .addr-row{display:flex;align-items:stretch;gap:7px}
+  .addr-row .inp{flex:1 1 auto;min-width:0}
+  .btn-addr{
+    -webkit-appearance:none;appearance:none;flex:0 0 auto;
+    display:inline-flex;align-items:center;justify-content:center;gap:4px;
+    height:47px;padding:0 12px;border:1px solid var(--line-strong);border-radius:9px;
+    background:var(--card);color:var(--ink);font-family:inherit;
+    font-size:12.5px;font-weight:700;letter-spacing:-.02em;white-space:nowrap;
+    cursor:pointer;transition:background .15s,border-color .15s;
+  }
+  .btn-addr:active{background:var(--subtle)}
+  .btn-addr .ic{font-size:13px;line-height:1}
+  .addr-note{
+    display:none;font-size:11.5px;font-weight:600;color:var(--brass);
+    margin-top:7px;line-height:1.55;letter-spacing:-.01em;
+  }
+  .addr-note.show{display:block}
+
+  /* ── 주소 검색 레이어 (페이지 내 임베드) ─── */
+  .pc-layer{position:fixed;inset:0;z-index:90;display:none;background:rgba(11,17,28,.55)}
+  .pc-layer.open{display:flex;align-items:center;justify-content:center}
+  .pc-sheet{display:flex;flex-direction:column;width:100%;height:100%;background:var(--card);overflow:hidden}
+  .pc-head{flex:0 0 auto;display:flex;align-items:center;gap:10px;padding:12px 14px;border-bottom:1px solid var(--line)}
+  .pc-head b{font-size:14px;font-weight:800;letter-spacing:-.02em;color:var(--ink)}
+  .pc-close{
+    -webkit-appearance:none;appearance:none;margin-left:auto;flex:0 0 auto;
+    width:32px;height:32px;border:1px solid var(--line-strong);border-radius:8px;
+    background:var(--subtle);color:var(--ink);font-family:inherit;font-size:14px;line-height:1;cursor:pointer;
+  }
+  .pc-body{position:relative;flex:1 1 auto;min-height:0;background:#fff}
+  .pc-body iframe{display:block;width:100% !important;height:100% !important;border:0}
+  body.pc-lock{overflow:hidden}
+  @media (min-width:700px){
+    .pc-layer.open{padding:24px}
+    .pc-sheet{max-width:560px;height:min(88vh,760px);border-radius:14px;box-shadow:0 26px 60px -22px rgba(11,17,28,.65)}
+  }
   .err{display:none;font-size:11px;font-weight:600;color:var(--seal);margin-top:6px;letter-spacing:-.01em}
   .err.show{display:block}
   .chips.invalid{outline:1px solid var(--seal);outline-offset:4px;border-radius:10px}
@@ -389,7 +429,11 @@
         <span class="freq">필수</span>
       </div>
       <p class="fhint">도로명 또는 지번 주소를 적어 주세요. 지번만 아셔도 됩니다.</p>
-      <input id="addrMain" class="inp" type="text" inputmode="text" placeholder="예: 서울특별시 종로구 종로동 123번지 토지·건물" autocomplete="off" autocorrect="off" autocapitalize="none" spellcheck="false">
+      <div class="addr-row">
+        <input id="addrMain" class="inp" type="text" inputmode="text" placeholder="예: 서울특별시 종로구 종로동 123번지" autocomplete="off" autocorrect="off" autocapitalize="none" spellcheck="false">
+        <button type="button" class="btn-addr" id="btnAddrSearch"><span class="ic" aria-hidden="true">🔍</span>주소 검색</button>
+      </div>
+      <p class="addr-note" id="addrNote" role="status" aria-live="polite"></p>
       <div class="addr-gap"></div>
       <input id="addrDetail" class="inp" type="text" inputmode="text" aria-label="상세주소" placeholder="상세주소 (예: 101동 1203호 / 없으면 '없음')" autocomplete="off" autocorrect="off" autocapitalize="none" spellcheck="false">
       <p class="err" id="errAddr">물건 소재지 주소를 입력해 주세요.</p>
@@ -500,6 +544,17 @@
   <button type="button" id="stickyBtn">견적 요청하기 →</button>
 </div>
 
+<!-- 주소 검색 레이어: 팝업 대신 페이지 안에 우편번호 서비스를 임베드한다 -->
+<div class="pc-layer" id="postcodeLayer" role="dialog" aria-modal="true" aria-label="주소 검색">
+  <div class="pc-sheet">
+    <div class="pc-head">
+      <b>🔍 도로명·지번 주소 검색</b>
+      <button type="button" class="pc-close" id="pcClose" aria-label="주소 검색 닫기">✕</button>
+    </div>
+    <div class="pc-body" id="postcodeEmbed"></div>
+  </div>
+</div>
+
 <script>
 (function(){
   'use strict';
@@ -574,6 +629,113 @@
   clearOnInput('addrDetail', 'errAddrDetail');
   clearOnInput('name', 'errName');
   clearOnInput('phone', 'errPhone');
+
+  /* ── 주소 검색 (카카오/다음 우편번호 서비스) ──
+     네이버 앱 인앱 브라우저에서 팝업은 막히거나 튕기므로,
+     화면 위에 레이어를 띄우고 그 안에 postcode 를 embed 한다. */
+  var pcLayer = $('postcodeLayer');
+  var pcBody  = $('postcodeEmbed');
+
+  function daumReady(){
+    return (typeof daum !== 'undefined') && !!daum.Postcode;
+  }
+
+  function showAddrNote(msg){
+    var note = $('addrNote');
+    if (note){
+      note.textContent = msg || '이 화면에서는 주소 검색 창이 열리지 않습니다. 위 칸에 도로명·지번 주소를 직접 입력해 주세요.';
+      note.classList.add('show');
+    }
+    hideSticky();
+    try { $('addrMain').focus({ preventScroll: true }); } catch (err) { $('addrMain').focus(); }
+  }
+
+  function closePostcode(){
+    if (!pcLayer) return;
+    pcLayer.classList.remove('open');
+    document.body.classList.remove('pc-lock');
+    if (pcBody) pcBody.innerHTML = '';
+  }
+
+  /* 지번 주소 뒤에 동·건물명을 상식적인 형태로 붙인다 */
+  function composeAddress(data){
+    var full = data.roadAddress || data.jibunAddress || data.address || '';
+    if (data.userSelectedType === 'R'){
+      var extra = '';
+      if (data.bname && /[동로가]$/.test(data.bname)) extra += data.bname;
+      if (data.buildingName) extra += (extra ? ', ' + data.buildingName : data.buildingName);
+      if (extra) full += ' (' + extra + ')';
+    }
+    return full;
+  }
+
+  function applyPostcodeData(data){
+    var addr = composeAddress(data);
+    closePostcode();
+    if (!addr) return;
+    var main = $('addrMain');
+    main.value = addr;
+    main.classList.remove('invalid');
+    setErr('errAddr', false);
+    var note = $('addrNote');
+    if (note) note.classList.remove('show');
+    var detail = $('addrDetail');
+    /* preventScroll: 키보드가 올라오며 화면이 튀지 않게 */
+    try { detail.focus({ preventScroll: true }); } catch (err) { detail.focus(); }
+  }
+
+  function mountPostcode(q){
+    pcBody.innerHTML = '';
+    new daum.Postcode({
+      oncomplete: applyPostcodeData,
+      width: '100%',
+      height: '100%'
+    }).embed(pcBody, { autoClose: true, q: q || '' });
+  }
+
+  function openPostcode(){
+    if (!pcLayer || !pcBody) return;
+    hideSticky();
+    pcLayer.classList.add('open');
+    document.body.classList.add('pc-lock');
+    mountPostcode($('addrMain').value.trim());
+  }
+
+  function requestPostcode(){
+    if (daumReady()){ openPostcode(); return; }
+
+    /* 스크립트가 아직 내려받아지지 않았을 수 있으니 잠깐 기다렸다가 다시 시도한다.
+       (피클 앱 안처럼 외부 스크립트가 막힌 화면은 이 대기 끝에 직접 입력 안내로 넘아간다) */
+    var tries = 0;
+    var timer = setInterval(function(){
+      if (daumReady()){
+        clearInterval(timer);
+        openPostcode();
+        return;
+      }
+      if (++tries >= 6){
+        clearInterval(timer);
+        showAddrNote();
+      }
+    }, 130);
+  }
+
+  if ($('btnAddrSearch')) $('btnAddrSearch').addEventListener('click', requestPostcode);
+  /* 스크립트가 늦게 도착하면 미리 띄운 안내 문구를 거둔다 (앱 안처럼 아예 막힌 화면은 그대로 남는다) */
+  var pcScript = $('postcodeJs');
+  if (pcScript) pcScript.addEventListener('load', function(){
+    var note = $('addrNote');
+    if (note) note.classList.remove('show');
+  });
+  if ($('pcClose')) $('pcClose').addEventListener('click', closePostcode);
+  if (pcLayer){
+    pcLayer.addEventListener('click', function(e){
+      if (e.target === pcLayer) closePostcode();
+    });
+  }
+  document.addEventListener('keydown', function(e){
+    if (e.key === 'Escape' && pcLayer && pcLayer.classList.contains('open')) closePostcode();
+  });
 
   /* ── 접수 내용 텍스트 ── */
   function buildInquiryText(item){

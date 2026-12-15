@@ -128,6 +128,9 @@
   }
   </script>
 
+  <!-- 카카오(다음) 우편번호 서비스 — 도로명·지번 주소 검색 -->
+  <script src="https://t1.daumcdn.net/mapjsapi/bundle/postcode/prod/postcode.v2.js" defer></script>
+
   <style>
     :root {
       --bg-body: #f4f7fc;
@@ -1558,6 +1561,80 @@
       from { transform: scale(0.94); opacity: 0; }
       to { transform: scale(1); opacity: 1; }
     }
+
+    /* 주소 검색 모달 (카카오 우편번호 임베드) */
+    .addr-modal-pane {
+      max-width: 560px;
+      width: 100%;
+      height: min(88vh, 720px);
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      padding: 16px 16px 14px;
+      text-align: left;
+    }
+    .addr-modal-head {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex: 0 0 auto;
+    }
+    .addr-modal-head h3 {
+      font-size: 1.05rem;
+      font-weight: 800;
+      margin: 0;
+    }
+    .addr-modal-close {
+      margin-left: auto;
+      flex: 0 0 auto;
+      width: 32px;
+      height: 32px;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      background: #fff;
+      color: var(--text-main);
+      font-family: inherit;
+      font-size: 0.95rem;
+      line-height: 1;
+      cursor: pointer;
+    }
+    .addr-embed {
+      flex: 1 1 auto;
+      min-height: 0;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      overflow: hidden;
+      background: #fff;
+    }
+    .addr-embed iframe {
+      display: block;
+      width: 100% !important;
+      height: 100% !important;
+      border: 0;
+    }
+    .addr-manual {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      flex: 1 1 auto;
+      min-height: 0;
+      overflow-y: auto;
+    }
+    .addr-manual[hidden] { display: none; }
+    .addr-manual p {
+      font-size: 0.85rem;
+      color: var(--text-muted);
+      line-height: 1.6;
+    }
+    .addr-samples {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+    .addr-samples .chip {
+      font-size: 0.78rem;
+      padding: 5px 10px;
+    }
     .modal-summary-box {
       background: var(--bg-subtle);
       border-radius: var(--radius-md);
@@ -2296,20 +2373,23 @@
     <p>© 2026 QUANTUM APPRAISAL OFFICE. All Rights Reserved.</p>
   </footer>
 
-  <!-- Modal: Address Input -->
+  <!-- Modal: Address Search (카카오/다음 우편번호 서비스) -->
   <div class="modal-backdrop" id="addrModal">
-    <div class="modal-pane" style="max-width: 440px; text-align: left;">
-      <h3 style="font-size: 1.15rem; font-weight: 800; margin-bottom: 6px;">📍 물건 소재지 주소 입력</h3>
-      <p style="font-size: 0.82rem; color: var(--text-muted); margin-bottom: 12px;">시·군·구, 도로명 또는 건물명을 입력해 주세요.</p>
-      <input type="text" id="addrSearchInput" class="input-control" placeholder="예: 서울특별시 종로구 종로동 123번지 토지·건물" style="margin-bottom: 10px;" autocomplete="off" autocorrect="off" autocapitalize="none" spellcheck="false">
-      <div style="display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 14px;">
-        <button type="button" class="chip" style="font-size: 0.78rem; padding: 5px 10px;" onclick="fillSampleAddr('서울특별시 종로구 새문안로 92')">종로구 새문안로 92</button>
-        <button type="button" class="chip" style="font-size: 0.78rem; padding: 5px 10px;" onclick="fillSampleAddr('서울특별시 종로구 종로동 123번지')">종로구 종로동 123번지</button>
-        <button type="button" class="chip" style="font-size: 0.78rem; padding: 5px 10px;" onclick="fillSampleAddr('서울특별시 서초구 반포대로')">서초구 반포대로</button>
+    <div class="modal-pane addr-modal-pane">
+      <div class="addr-modal-head">
+        <h3>📍 물건 소재지 주소 검색</h3>
+        <button type="button" class="addr-modal-close" onclick="closeAddrModal()" aria-label="주소 검색 닫기">✕</button>
       </div>
-      <div style="display: flex; gap: 8px;">
-        <button type="button" class="btn btn-secondary" style="flex: 1;" onclick="closeAddrModal()">취소</button>
-        <button type="button" class="btn btn-primary" style="flex: 1;" onclick="applyAddrSearch()">주소 적용</button>
+      <div class="addr-embed" id="postcodeEmbed"></div>
+      <div class="addr-manual" id="addrManual" hidden>
+        <p>이 화면에서는 주소 검색 창이 열리지 않습니다.<br>아래 칸에 도로명 또는 지번 주소를 직접 입력해 주세요.</p>
+        <input type="text" id="addrSearchInput" class="input-control" placeholder="예: 서울특별시 종로구 종로동 123번지" autocomplete="off" autocorrect="off" autocapitalize="none" spellcheck="false">
+        <div class="addr-samples">
+          <button type="button" class="chip" onclick="fillSampleAddr('서울특별시 종로구 새문안로 92')">종로구 새문안로 92</button>
+          <button type="button" class="chip" onclick="fillSampleAddr('서울특별시 종로구 종로동 123번지')">종로구 종로동 123번지</button>
+          <button type="button" class="chip" onclick="fillSampleAddr('서울특별시 서초구 반포대로')">서초구 반포대로</button>
+        </div>
+        <button type="button" class="btn btn-primary" onclick="applyAddrSearch()">이 주소로 입력</button>
       </div>
     </div>
   </div>
@@ -2370,15 +2450,81 @@
       }
     }
 
-    function searchAddressPopup() {
-      const current = document.getElementById('mainAddress').value.trim();
-      document.getElementById('addrSearchInput').value = current;
-      document.getElementById('addrModal').classList.add('open');
-      /* preventScroll: 모달이 열릴 때 뒤 화면이 위아래로 튀지 않게 한다 */
+    /* ── 주소 검색: 카카오(다음) 우편번호 서비스 ──
+       팝업(open)은 네이버 등 인앱 브라우저에서 막히거나 튀어, 모달 안에 embed 로 띄운다. */
+    function daumReady() {
+      return (typeof daum !== 'undefined') && !!daum.Postcode;
+    }
+
+    function composeAddress(data) {
+      let full = data.roadAddress || data.jibunAddress || data.address || '';
+      if (data.userSelectedType === 'R') {
+        let extra = '';
+        if (data.bname && /[동로가]$/.test(data.bname)) extra += data.bname;
+        if (data.buildingName) extra += (extra ? ', ' + data.buildingName : data.buildingName);
+        if (extra) full += ' (' + extra + ')';
+      }
+      return full;
+    }
+
+    function showAddrManual() {
+      const embed = document.getElementById('postcodeEmbed');
+      const manual = document.getElementById('addrManual');
+      if (embed) { embed.innerHTML = ''; embed.hidden = true; }
+      if (manual) manual.hidden = false;
+      const input = document.getElementById('addrSearchInput');
+      if (!input) return;
+      input.value = document.getElementById('mainAddress').value.trim();
       setTimeout(() => {
-        const el = document.getElementById('addrSearchInput');
-        try { el.focus({ preventScroll: true }); } catch (err) { el.focus(); }
-      }, 50);
+        try { input.focus({ preventScroll: true }); } catch (err) { input.focus(); }
+      }, 60);
+    }
+
+    function applyPostcodeData(data) {
+      const full = composeAddress(data);
+      closeAddrModal();
+      if (!full) return;
+      document.getElementById('mainAddress').value = full;
+      const detail = document.getElementById('subAddress');
+      /* preventScroll: 모달을 닫자마자 화면이 튀며 키보드가 올라오는 것을 막는다 */
+      try { detail.focus({ preventScroll: true }); } catch (err) { detail.focus(); }
+    }
+
+    function mountPostcode(q) {
+      const embed = document.getElementById('postcodeEmbed');
+      const manual = document.getElementById('addrManual');
+      if (!embed) return;
+      if (manual) manual.hidden = true;
+      embed.hidden = false;
+      embed.innerHTML = '';
+      new daum.Postcode({
+        oncomplete: applyPostcodeData,
+        width: '100%',
+        height: '100%'
+      }).embed(embed, { autoClose: true, q: q || '' });
+    }
+
+    function searchAddressPopup() {
+      const modal = document.getElementById('addrModal');
+      if (!modal) return;
+      modal.classList.add('open');
+      if (daumReady()) {
+        try { mountPostcode(document.getElementById('mainAddress').value.trim()); return; }
+        catch (err) { /* 아래 직접 입력 안내로 */ }
+      }
+      showAddrManual();
+      /* 스크립트가 늦게 도착하는 경우 잠깐 기다렸다가 검색 창으로 바꾼다 */
+      let tries = 0;
+      const timer = setInterval(() => {
+        if (daumReady()) {
+          clearInterval(timer);
+          if (!modal.classList.contains('open')) return;
+          try { mountPostcode(document.getElementById('mainAddress').value.trim()); }
+          catch (err) { showAddrManual(); }
+          return;
+        }
+        if (++tries >= 6) clearInterval(timer);
+      }, 150);
     }
 
     function fillSampleAddr(val) {
@@ -2398,6 +2544,8 @@
 
     function closeAddrModal() {
       document.getElementById('addrModal').classList.remove('open');
+      const embed = document.getElementById('postcodeEmbed');
+      if (embed) embed.innerHTML = '';
     }
 
     /* 접수 내용을 대표님이 읽기 좋은 텍스트로 정리 */
