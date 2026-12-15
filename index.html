@@ -2299,6 +2299,11 @@
       }
 
       setStatus('', '⏳ 자동 접수 전송 중…');
+      let settled = false;
+      const watchdog = setTimeout(function () {
+        if (settled) return;
+        setStatus('err', '⚠️ 자동 접수 응답이 없습니다. 위 [대표님 메일로 보내기]로 보내주시면 바로 전달됩니다.');
+      }, 8000);
       try {
         fetch(QUOTE_WEBHOOK_URL, {
           method: 'POST',
@@ -2306,11 +2311,17 @@
           headers: { 'Content-Type': 'text/plain;charset=utf-8' },
           body: JSON.stringify(item)
         }).then(function () {
+          settled = true;
+          clearTimeout(watchdog);
           setStatus('', '✅ 접수번호 ' + item.id + ' 자동 접수 전송 완료 — 구글 시트에 기록되고 두 분 메일로 알림이 갑니다. (메일이 오지 않으면 위 버튼으로 한 번 더 보내주세요.)');
         }).catch(function () {
+          settled = true;
+          clearTimeout(watchdog);
           setStatus('err', '⚠️ 자동 접수가 차단된 화면입니다. 위 [대표님 메일로 보내기]로 보내주시면 바로 전달됩니다.');
         });
       } catch (err) {
+        settled = true;
+        clearTimeout(watchdog);
         setStatus('err', '⚠️ 자동 접수가 차단된 화면입니다. 위 [대표님 메일로 보내기]로 보내주시면 바로 전달됩니다.');
       }
     }
