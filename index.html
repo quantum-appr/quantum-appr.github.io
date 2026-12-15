@@ -282,7 +282,7 @@
       display: grid;
       grid-template-columns: 1fr 1fr;
       gap: 16px;
-      align-items: stretch;
+      align-items: start;
       margin-bottom: 28px;
     }
     @media (max-width: 680px) {
@@ -295,21 +295,22 @@
     .hero-actions {
       display: grid;
       grid-template-columns: repeat(2, minmax(0, 1fr));
-      grid-auto-rows: 1fr;
+      grid-auto-rows: min-content;
       gap: 10px;
-      height: 100%;
+      height: auto;
+      align-self: start;
     }
     .hero-actions .btn {
-      flex-direction: column;
-      gap: 5px;
-      padding: 8px 6px;
-      font-size: 0.78rem;
-      line-height: 1.3;
+      flex-direction: row;
+      gap: 7px;
+      padding: 11px 10px;
+      font-size: 0.84rem;
+      line-height: 1.25;
       text-align: center;
       min-width: 0;
     }
     .hero-actions .btn .ico {
-      font-size: 1.02rem;
+      font-size: 1rem;
       line-height: 1;
     }
     .hero-actions .btn .lbl {
