@@ -1762,11 +1762,13 @@
           <span class="dp-id">접수번호 <span id="dpId">-</span></span>
           <span id="dpTime"></span>
         </div>
-        <h3 class="dp-title">문의 내용이 정리되었습니다</h3>
+        <h3 class="dp-title">문의가 자동 접수되었습니다</h3>
         <p class="dp-sub">
-          아래 버튼을 누르면 작성하신 내용이 그대로 담긴 채 대표님께 전달됩니다.<br>
-          메일 앱이 열리면 <strong>보내기</strong>만 눌러주세요. 가장 빠른 확인은 카카오톡 상담 또는 사무실 전화입니다.
+          작성하신 내용은 <strong>구글 시트에 자동 기록</strong>되고 <strong>대표님·김효정님 메일로 접수 알림</strong>이 발송됩니다.<br>
+          따로 보내실 필요는 없습니다. 아래 버튼은 보조 수단입니다 — 한 번 더 보내 두시거나, 급하면 카카오톡·사무실 전화로 바로 확인하실 수 있습니다.
         </p>
+
+        <p class="dp-status" id="dpSendStatus" role="status" aria-live="polite"></p>
 
         <div class="dp-actions">
           <a id="dpMail" class="dp-btn dp-mail" href="mailto:armadajr@mensakorea.org">📧 대표님 메일로 보내기</a>
@@ -1778,8 +1780,8 @@
         <p class="dp-status" id="dpCopyStatus" role="status" aria-live="polite"></p>
 
         <p class="dp-hint">
-          ※ 화면에 따라 메일 버튼이 바로 열리지 않을 수 있습니다.
-          그때는 아래 내용을 길게 눌러 전체 선택 후 복사해, 메일에 붙여넣어 주세요.
+          ※ 자동 접수가 차단된 화면(일부 앱 내부 미리보기·오프라인)에서는 위 [대표님 메일로 보내기]를 눌러 주세요.
+          메일 앱이 열리지 않으면 아래 내용을 길게 눌러 전체 선택 후 복사해, 메일에 붙여넣어 주시면 됩니다.
         </p>
 
         <div class="dp-preview" id="dpPreview">
@@ -2097,6 +2099,9 @@
     const OFFICE_EMAIL = 'armadajr@mensakorea.org';
     const OFFICE_TEL = '02-6367-0711';
 
+    /* 자동 접수 웹 앱 (Google Apps Script): 구글 시트 기록 + 두 분 메일 알림 */
+    const QUOTE_WEBHOOK_URL = 'https://script.google.com/macros/s/AKfycbyt_nOlGl0JDwC4qydUApC0bCn_wjm9qN2KUC1qVr-KNESZ6XeeGqvTCr-g7azZR3lR/exec';
+
     function loadInquiries() {
       try {
         const raw = localStorage.getItem(STORAGE_KEY);
@@ -2260,7 +2265,7 @@
 
       document.getElementById('dpStoreNote').textContent = stored
         ? '※ 이 앱의 접수 내역에도 저장되었습니다. (아래 [접수 내역 확인])'
-        : '※ 보기 전용 링크에서는 접수 내역이 기기에 저장되지 않습니다. 위 버튼으로 보내주셔야 대표님께 전달됩니다.';
+        : '※ 보기 전용 링크에서는 접수 내역이 기기에 저장되지 않지만, 자동 접수는 그대로 발송됩니다.';
 
       const panel = document.getElementById('deliveryPanel');
       panel.hidden = false;
@@ -2268,6 +2273,45 @@
         panel.scrollIntoView({ behavior: 'smooth', block: 'center' });
       } catch (err) {
         panel.scrollIntoView();
+      }
+
+      /* 시트 기록 + 메일 알림으로 자동 전송 (기본 동작) */
+      sendQuoteToServer(item);
+    }
+
+    /*
+     * 자동 접수: Google Apps Script 웹 앱으로 문의 내용을 POST한다.
+     * 웹 앱이 구글 시트에 한 줄을 추가하고 대표님·김효정님께 알림 메일을 보낸다.
+     * no-cors 요청이라 앱 쪽 응답은 읽을 수 없으므로, 실패(예: 앱 내부 화면·오프라인)했을 때만
+     * 메일·복사 버튼을 안내한다.
+     */
+    function sendQuoteToServer(item) {
+      const status = document.getElementById('dpSendStatus');
+      const setStatus = function (cls, msg) {
+        if (!status) return;
+        status.className = 'dp-status' + (cls ? ' ' + cls : '');
+        status.textContent = msg;
+      };
+
+      if (typeof fetch !== 'function' || !QUOTE_WEBHOOK_URL) {
+        setStatus('err', '⚠️ 이 화면에서는 자동 접수가 어렵습니다. 위 [대표님 메일로 보내기]를 눌러 주세요.');
+        return;
+      }
+
+      setStatus('', '⏳ 자동 접수 전송 중…');
+      try {
+        fetch(QUOTE_WEBHOOK_URL, {
+          method: 'POST',
+          mode: 'no-cors',
+          headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+          body: JSON.stringify(item)
+        }).then(function () {
+          setStatus('', '✅ 접수번호 ' + item.id + ' 자동 접수 전송 완료 — 구글 시트에 기록되고 두 분 메일로 알림이 갑니다. (메일이 오지 않으면 위 버튼으로 한 번 더 보내주세요.)');
+        }).catch(function () {
+          setStatus('err', '⚠️ 자동 접수가 차단된 화면입니다. 위 [대표님 메일로 보내기]로 보내주시면 바로 전달됩니다.');
+        });
+      } catch (err) {
+        setStatus('err', '⚠️ 자동 접수가 차단된 화면입니다. 위 [대표님 메일로 보내기]로 보내주시면 바로 전달됩니다.');
       }
     }
 

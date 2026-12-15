@@ -441,8 +441,9 @@
     </div>
 
     <div class="send">
-      <div class="send-title">대표님께 바로 전달하기</div>
-      <div class="send-desc">아래 버튼을 눌러야 대표님께 도착합니다. 편한 방법 하나만 눌러 주세요.</div>
+      <div class="send-title">접수 완료 — 대표님께 자동 전달되었습니다</div>
+      <div class="send-desc">작성하신 내용은 <b>구글 시트</b>에 자동 기록되고 <b>대표님·김효정님 메일</b>로 접수 알림이 발송됩니다. 따로 보내실 필요는 없습니다. 아래 버튼은 보조 수단입니다.</div>
+      <div class="copy-status" id="sendStatus" role="status" aria-live="polite"></div>
       <div class="send-btns">
         <a id="btnMail" class="a-btn primary" href="mailto:armadajr@mensakorea.org">📧 대표님 메일로 보내기</a>
         <a id="btnKakao" class="a-btn kakao" href="https://pf.kakao.com/_hxjADX/chat" target="_blank" rel="noopener">💬 카카오톡 1:1 상담</a>
@@ -490,6 +491,9 @@
 
   var OFFICE_EMAIL = 'armadajr@mensakorea.org';
   var OFFICE_TEL   = '02-6367-0711';
+
+  /* 자동 접수 웹 앱 (Google Apps Script): 구글 시트 기록 + 두 분 메일 알림 */
+  var QUOTE_WEBHOOK_URL = 'https://script.google.com/macros/s/AKfycbyt_nOlGl0JDwC4qydUApC0bCn_wjm9qN2KUC1qVr-KNESZ6XeeGqvTCr-g7azZR3lR/exec';
 
   var state = { target: '', purpose: '' };
   var lastItem = null;
@@ -631,6 +635,37 @@
     return { ok: ok, first: firstEl };
   }
 
+  /* ── 자동 접수: 구글 Apps Script 웹 앱으로 전송 (시트 기록 + 두 분 메일 알림) ── */
+  function sendQuoteToServer(item){
+    var status = $('sendStatus');
+    function setStatus(cls, msg){
+      if (!status) return;
+      status.className = 'copy-status' + (cls ? ' ' + cls : '');
+      status.textContent = msg;
+    }
+
+    if (typeof fetch !== 'function' || !QUOTE_WEBHOOK_URL){
+      setStatus('err', '이 화면에서는 자동 접수가 어렵습니다. 위 [대표님 메일로 보내기]를 눌러 주세요.');
+      return;
+    }
+
+    setStatus('', '자동 접수 전송 중…');
+    try {
+      fetch(QUOTE_WEBHOOK_URL, {
+        method: 'POST',
+        mode: 'no-cors',
+        headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+        body: JSON.stringify(item)
+      }).then(function(){
+        setStatus('', '✓ 접수번호 ' + item.id + ' 자동 접수 전송 완료 — 구글 시트에 기록되고 두 분 메일로 알림이 갑니다. (메일이 오지 않으면 위 버튼으로 한 번 더 보내주세요.)');
+      }).catch(function(){
+        setStatus('err', '자동 접수가 차단된 화면입니다. 위 [대표님 메일로 보내기]로 보내주시면 바로 전달됩니다.');
+      });
+    } catch (err){
+      setStatus('err', '자동 접수가 차단된 화면입니다. 위 [대표님 메일로 보내기]로 보내주시면 바로 전달됩니다.');
+    }
+  }
+
   /* ── 제출 ── */
   function submitQuote(e){
     if (e && e.preventDefault) e.preventDefault();
@@ -695,6 +730,9 @@
       try { panel.scrollIntoView({ behavior: 'smooth', block: 'start' }); }
       catch (err) { panel.scrollIntoView(); }
     }, 40);
+
+    /* 기본 동작: 시트·메일로 자동 접수 (실패 시에만 위 버튼 안내) */
+    sendQuoteToServer(item);
 
     return false;
   }
