@@ -115,6 +115,14 @@
           "@type": "Answer",
           "text": "상속·증여세에서는 둘 이상 감정기관 감정가액의 평균액이 원칙입니다. 다만 기준시가 10억 원 이하인 토지·건물은 한 곳의 감정가액도 시가로 인정됩니다(상속세 및 증여세법 시행령 제49조 제6항). 지분 일부를 상속받은 경우에도 전체 기준시가로 판단합니다."
         }
+      },
+      {
+        "@type": "Question",
+        "name": "감정평가는 어떤 순서로 진행되나요?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "① 문의·주소 접수 → ② 평가실익·견적 안내 → ③ 현장조사·공적장부 검토 → ④ 감정평가서 발급 순서로 진행합니다. 물건 주소와 평가 목적, 필요한 일정만 남겨 주시면 사전 탁상검토로 감정평가가 유리한지와 예상 수수료를 먼저 투명하게 안내합니다. 이후 감정평가사가 현장을 직접 확인하고 공적장부를 정밀 검토해 근거가 분명한 평가서를 교부하며, 세무사 질의 대응까지 함께합니다. 접수 후 통상 1~3일 안에 마무리됩니다."
+        }
       }
     ]
   }
@@ -1255,41 +1263,6 @@
       color: var(--text-light);
     }
 
-    /* 4-Step Process */
-    .process-timeline {
-      display: grid;
-      grid-template-columns: repeat(4, 1fr);
-      gap: 12px;
-    }
-    @media (max-width: 680px) {
-      .process-timeline {
-        grid-template-columns: 1fr;
-      }
-    }
-    .process-card {
-      background: #fff;
-      border: 1px solid var(--border);
-      border-radius: var(--radius-md);
-      padding: 18px 14px;
-      position: relative;
-    }
-    .process-num {
-      font-size: 1.2rem;
-      font-weight: 900;
-      color: var(--primary-accent);
-      margin-bottom: 4px;
-    }
-    .process-step-title {
-      font-size: 0.95rem;
-      font-weight: 800;
-      margin-bottom: 4px;
-    }
-    .process-step-desc {
-      font-size: 0.8rem;
-      color: var(--text-muted);
-      line-height: 1.45;
-    }
-
     /* Appraiser Profile */
     .appraiser-box {
       background: none;
@@ -1772,50 +1745,33 @@
       font-weight: 700;
       word-break: break-all;
     }
-    .faq-cta {
-      margin-top: 18px;
-      padding: 18px;
-      border-radius: var(--radius-lg);
-      background: linear-gradient(135deg, #eef4fc 0%, #e2ecf9 100%);
-      border: 1px solid var(--primary-soft-2);
-      display: flex;
-      flex-wrap: wrap;
-      align-items: center;
-      justify-content: space-between;
-      gap: 12px 16px;
+    .faq-steps {
+      margin: 2px 0 8px;
+      padding: 0;
+      list-style: none;
+      display: grid;
+      gap: 6px;
     }
-    .faq-cta-text {
-      flex: 1 1 240px;
-      margin: 0;
-      font-size: 0.86rem;
-      font-weight: 700;
-      line-height: 1.6;
+    .faq-steps li {
+      display: flex;
+      align-items: flex-start;
+      gap: 8px;
+      font-weight: 600;
       color: var(--primary);
     }
-    .faq-cta-actions {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 8px;
-    }
-    .faq-cta-actions .btn { white-space: nowrap; }
-    /* FAQ 하단 CTA — 메인 히어로 배너 두 개와 동일한 카드형 버튼 */
-    .faq-cta .hero-actions {
-      display: grid;
-      grid-template-columns: repeat(2, minmax(0, 1fr));
-      gap: 10px;
-      flex: 1 1 300px;
-      margin-bottom: 0;
-    }
-    @media (max-width: 640px) {
-      .faq-cta .hero-actions { grid-template-columns: 1fr; }
+    .faq-steps .step-num {
+      flex: 0 0 auto;
+      font-size: 0.75rem;
+      font-weight: 900;
+      color: #fff;
+      background: var(--primary-accent);
+      border-radius: 6px;
+      padding: 1px 6px;
+      line-height: 1.5;
     }
     @media (max-width: 520px) {
       .faq-q { padding: 14px 15px; font-size: 0.9rem; gap: 10px; }
       .faq-a { margin: 0 15px 14px; font-size: 0.87rem; }
-    }
-    @media (max-width: 420px) {
-      .faq-cta-actions { flex-direction: column; align-items: stretch; }
-      .faq-cta-actions .btn { width: 100%; }
     }
   </style>
 </head>
@@ -1841,7 +1797,6 @@
       <button type="button" class="sn-item" data-go="faq"><span class="sn-ico">❓</span>자주 묻는 질문</button>
       <button type="button" class="sn-item" data-go="portfolio"><span class="sn-ico">📊</span>감정평가 사례</button>
       <button type="button" class="sn-item" data-go="reviews"><span class="sn-ico">⭐</span>고객 후기</button>
-      <button type="button" class="sn-item" data-go="process"><span class="sn-ico">🧾</span>진행 순서</button>
       <button type="button" class="sn-item" data-go="location"><span class="sn-ico">📍</span>오시는 길</button>
     </nav>
   </aside>
@@ -2101,7 +2056,7 @@
     <section class="section-wrap" id="faq-section" data-page="faq">
       <div class="sec-tag">FAQ</div>
       <h3 class="sec-title">자주 묻는 질문</h3>
-      <p class="sec-desc">상속·증여·영업권 감정평가를 의뢰하기 전에 가장 많이 받는 질문 다섯 가지입니다.</p>
+      <p class="sec-desc">상속·증여·영업권 감정평가를 의뢰하기 전에 가장 많이 받는 질문 여섯 가지입니다.</p>
 
       <div class="faq-list">
         <details class="faq-item" open>
@@ -2148,14 +2103,23 @@
           </summary>
           <div class="faq-a">상속·증여세에서는 둘 이상 감정기관 감정가액의 평균액이 원칙입니다. 다만 기준시가 10억 원 이하인 토지·건물은 한 곳의 감정가액도 시가로 인정됩니다(상속세 및 증여세법 시행령 제49조 제6항). 지분 일부를 상속받은 경우에도 전체 기준시가로 판단합니다.</div>
         </details>
-      </div>
 
-      <div class="faq-cta">
-        <p class="faq-cta-text">찾으시는 답이 없거나 물건만으로 판단이 어렵다면, 주소 한 줄로 대표 감정평가사가 직접 확인해 드립니다.</p>
-        <div class="faq-cta-actions hero-actions">
-          <a href="#quote-section" class="btn btn-primary"><span class="ico">📋</span><span class="lbl">1분 빠른 접수</span></a>
-          <a href="https://pf.kakao.com/_hxjADX/chat" class="btn btn-kakao"><span class="ico">💬</span><span class="lbl">카카오톡 1:1 상담</span></a>
-        </div>
+        <details class="faq-item">
+          <summary class="faq-q">
+            <span class="faq-num">Q6</span>
+            <span class="faq-q-text">감정평가는 어떤 순서로 진행되나요?</span>
+            <span class="faq-toggle" aria-hidden="true"></span>
+          </summary>
+          <div class="faq-a">
+            <ol class="faq-steps">
+              <li><span class="step-num">01</span><span>문의·주소 접수 — 물건 주소와 평가 목적, 필요한 일정을 남겨 주세요.</span></li>
+              <li><span class="step-num">02</span><span>평가실익·견적 안내 — 감정평가가 유리한지와 예상 수수료를 먼저 투명하게 안내합니다.</span></li>
+              <li><span class="step-num">03</span><span>현장조사·실사 — 감정평가사가 현장을 직접 확인하고 공적장부를 정밀 검토합니다.</span></li>
+              <li><span class="step-num">04</span><span>감정평가서 발급 — 근거가 분명한 평가서를 교부하고, 세무사 질의 대응까지 함께합니다.</span></li>
+            </ol>
+            복잡한 절차 없이 의뢰인에게 실익이 있는지를 최우선으로 두고 진행하며, 접수 후 통상 1~3일 안에 평가서를 마무리합니다.
+          </div>
+        </details>
       </div>
     </section>
 
@@ -2310,36 +2274,6 @@
           <blockquote class="review-text">친절하게 하나하나 설명해 주셔서 이해하기 쉬웠습니다. 궁금했던 부분도 자세히 안내해 주셨고 응대도 빠르고 편안했어요.</blockquote>
           <figcaption class="review-by">손** · 4달 전 · 숨고 리뷰</figcaption>
         </figure>
-      </div>
-    </section>
-
-    <!-- 4-Step Process (상지 스타일: 문의 -> 실익안내 -> 현장조사 -> 평가서) -->
-    <section class="section-wrap" data-page="process">
-      <div class="sec-tag">PROCESS</div>
-      <h3 class="sec-title">진행 순서</h3>
-      <p class="sec-desc">복잡한 절차 없이, 의뢰인에게 실익이 있는지를 최우선으로 투명하게 진행합니다.</p>
-
-      <div class="process-timeline">
-        <div class="process-card">
-          <div class="process-num">01</div>
-          <div class="process-step-title">문의 및 주소 접수</div>
-          <div class="process-step-desc">물건 주소와 평가 목적, 필요한 일정을 남겨주세요.</div>
-        </div>
-        <div class="process-card">
-          <div class="process-num">02</div>
-          <div class="process-step-title">평가실익·견적 안내</div>
-          <div class="process-step-desc">감정평가가 유리한지와 예상 수수료를 먼저 투명하게 안내합니다.</div>
-        </div>
-        <div class="process-card">
-          <div class="process-num">03</div>
-          <div class="process-step-title">현장조사 및 실사</div>
-          <div class="process-step-desc">감정평가사가 현장을 직접 확인하고 공적장부를 정밀 검토합니다.</div>
-        </div>
-        <div class="process-card">
-          <div class="process-num">04</div>
-          <div class="process-step-title">감정평가서 발급</div>
-          <div class="process-step-desc">근거가 분명한 평가서를 교부하고, 세무사 질의 대응까지 함께합니다.</div>
-        </div>
       </div>
     </section>
 
