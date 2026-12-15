@@ -98,6 +98,22 @@
           "@type": "Answer",
           "text": "물건 주소와 평가 목적만 남겨 주시면 공적장부를 먼저 검토하는 사전 탁상검토를 거쳐 예상 수수료와 평가실익을 안내합니다. 감정평가를 진행하기 전에 실제로 절세·거래 실익이 있는지 따져볼 수 있고, 1분 무료견적은 https://quantum-appr.github.io/quote.html 에서 접수할 수 있습니다."
         }
+      },
+      {
+        "@type": "Question",
+        "name": "감정평가를 의뢰할 때 무엇을 준비해야 하나요?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "등기사항전부증명서, 건축물대장, 토지대장, 매매·임대차계약서, 도면과 현황 사진이면 대부분 시작할 수 있습니다. 서류가 일부 비어 있어도 상담 단계에서 필요한 것만 추려 안내드리니, 우선 물건 주소만 남겨 주셔도 됩니다."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "감정평가를 두 곳에서 받아야 하나요?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "상속·증여세에서는 둘 이상 감정기관 감정가액의 평균액이 원칙입니다. 다만 기준시가 10억 원 이하인 토지·건물은 한 곳의 감정가액도 시가로 인정됩니다(상속세 및 증여세법 시행령 제49조 제6항). 지분 일부를 상속받은 경우에도 전체 기준시가로 판단합니다."
+        }
       }
     ]
   }
@@ -1650,6 +1666,129 @@
       }
       .side-nav .sn-item .sn-ico { font-size: 0.76rem; }
     }
+
+    /* ── FAQ 아코디언 (고객용 자주 묻는 질문) ── */
+    .faq-list {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+    .faq-item {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      box-shadow: var(--shadow-sm);
+      transition: border-color 0.18s, box-shadow 0.18s;
+    }
+    .faq-item[open] {
+      border-color: var(--primary-line);
+      box-shadow: var(--shadow-md);
+    }
+    .faq-q {
+      display: flex;
+      align-items: flex-start;
+      gap: 12px;
+      padding: 16px 18px;
+      list-style: none;
+      cursor: pointer;
+      font-size: 0.95rem;
+      font-weight: 800;
+      line-height: 1.45;
+      letter-spacing: -0.2px;
+      color: var(--primary);
+      border-radius: var(--radius-lg);
+      transition: background 0.15s;
+    }
+    .faq-q::-webkit-details-marker { display: none; }
+    .faq-q::marker { content: ""; }
+    .faq-q:hover { background: var(--bg-subtle); }
+    .faq-item[open] .faq-q {
+      border-bottom-left-radius: 0;
+      border-bottom-right-radius: 0;
+      background: var(--bg-subtle);
+    }
+    .faq-num {
+      flex: 0 0 auto;
+      margin-top: 1px;
+      padding: 2px 7px;
+      border-radius: 7px;
+      background: linear-gradient(135deg, #fdf5dc, #f6e2a8);
+      border: 1px solid #edd9a0;
+      color: #7d5f12;
+      font-size: 0.72rem;
+      font-weight: 900;
+      letter-spacing: 0.03em;
+      line-height: 1.5;
+    }
+    .faq-q-text { flex: 1 1 auto; min-width: 0; }
+    .faq-toggle {
+      flex: 0 0 auto;
+      position: relative;
+      width: 18px;
+      height: 18px;
+      margin-top: 2px;
+      color: var(--primary-accent);
+    }
+    .faq-toggle::before,
+    .faq-toggle::after {
+      content: "";
+      position: absolute;
+      background: currentColor;
+      border-radius: 2px;
+    }
+    .faq-toggle::before { top: 8px; left: 1px; width: 16px; height: 2px; }
+    .faq-toggle::after {
+      top: 1px;
+      left: 8px;
+      width: 2px;
+      height: 16px;
+      transform-origin: center;
+      transition: transform 0.18s ease;
+    }
+    .faq-item[open] .faq-toggle::after { transform: scaleY(0); }
+    .faq-a {
+      margin: 0 18px 16px 49px;
+      padding-top: 13px;
+      border-top: 1px solid var(--border);
+      font-size: 0.9rem;
+      line-height: 1.75;
+      color: var(--text-muted);
+    }
+    .faq-a a {
+      color: var(--primary-accent);
+      font-weight: 700;
+      word-break: break-all;
+    }
+    .faq-cta {
+      margin-top: 18px;
+      padding: 18px;
+      border-radius: var(--radius-lg);
+      background: linear-gradient(135deg, #eef4fc 0%, #e2ecf9 100%);
+      border: 1px solid var(--primary-soft-2);
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px 16px;
+    }
+    .faq-cta-text {
+      flex: 1 1 240px;
+      margin: 0;
+      font-size: 0.86rem;
+      font-weight: 700;
+      line-height: 1.6;
+      color: var(--primary);
+    }
+    .faq-cta-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+    .faq-cta-actions .btn { white-space: nowrap; }
+    @media (max-width: 520px) {
+      .faq-q { padding: 14px 15px; font-size: 0.9rem; gap: 10px; }
+      .faq-a { margin: 0 15px 14px; font-size: 0.87rem; }
+    }
   </style>
 </head>
 <body>
@@ -1671,6 +1810,7 @@
       <button type="button" class="sn-item is-on" data-go="home"><span class="sn-ico">🏛️</span>메인</button>
       <button type="button" class="sn-item" data-go="appraiser"><span class="sn-ico">👔</span>대표 소개</button>
       <button type="button" class="sn-item" data-go="services"><span class="sn-ico">🧭</span>서비스</button>
+      <button type="button" class="sn-item" data-go="faq"><span class="sn-ico">❓</span>자주 묻는 질문</button>
       <button type="button" class="sn-item" data-go="portfolio"><span class="sn-ico">📊</span>감정평가 사례</button>
       <button type="button" class="sn-item" data-go="reviews"><span class="sn-ico">⭐</span>고객 후기</button>
       <button type="button" class="sn-item" data-go="process"><span class="sn-ico">🧾</span>진행 순서</button>
@@ -1925,6 +2065,68 @@
           <div class="service-item-icon">🏬</div>
           <h4>상업용 부동산 & 담보·매매 평가</h4>
           <p>꼬마빌딩, 상가, 오피스텔의 임대수익률을 분석하고 권리관계를 정밀하게 조사하며, 특수관계인 간 거래에서는 부당행위계산부인을 피할 수 있는 시가를 산출합니다.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- FAQ: 고객이 가장 많이 묻는 질문 (아코디언 — 접힌 답변도 본문에 있어 검색·AI가 읽음) -->
+    <section class="section-wrap" id="faq-section" data-page="faq">
+      <div class="sec-tag">FAQ</div>
+      <h3 class="sec-title">자주 묻는 질문</h3>
+      <p class="sec-desc">상속·증여·영업권 감정평가를 의뢰하기 전에 가장 많이 받는 질문 다섯 가지입니다.</p>
+
+      <div class="faq-list">
+        <details class="faq-item" open>
+          <summary class="faq-q">
+            <span class="faq-num">Q1</span>
+            <span class="faq-q-text">상속·증여 감정평가는 언제 필요한가요?</span>
+            <span class="faq-toggle" aria-hidden="true"></span>
+          </summary>
+          <div class="faq-a">상속세·증여세 신고에서 국세청이 인정하는 시가를 세우려면 감정평가서가 필요합니다. 유사매매사례가액이 실제 거래와 어긋나면 추징 세액이 생길 수 있어, 신고 기한 안에 시가를 확정해 두는 것이 안전합니다. 퀀텀 감정평가사사무소는 접수 후 통상 1~3일 안에 평가서를 마무리합니다.</div>
+        </details>
+
+        <details class="faq-item">
+          <summary class="faq-q">
+            <span class="faq-num">Q2</span>
+            <span class="faq-q-text">영업권·법인전환 감정평가는 어떤 경우에 하나요?</span>
+            <span class="faq-toggle" aria-hidden="true"></span>
+          </summary>
+          <div class="faq-a">개인사업자를 법인으로 전환할 때 영업권 가액과 가지급금 정리, 특허권·상표권 같은 무형자산의 가치를 법적 효력이 있는 금액으로 확정하기 위해 진행합니다. 특수관계인 간 거래에서는 부당행위계산부인을 피할 수 있는 시가 산정 근거가 됩니다.</div>
+        </details>
+
+        <details class="faq-item">
+          <summary class="faq-q">
+            <span class="faq-num">Q3</span>
+            <span class="faq-q-text">감정평가를 맡기기 전에 비용과 실익을 먼저 알 수 있나요?</span>
+            <span class="faq-toggle" aria-hidden="true"></span>
+          </summary>
+          <div class="faq-a">물건 주소와 평가 목적만 남겨 주시면 공적장부를 먼저 검토하는 사전 탁상검토를 거쳐 예상 수수료와 평가실익을 안내합니다. 감정평가를 진행하기 전에 실제로 절세·거래 실익이 있는지 따져볼 수 있고, 1분 무료견적은 <a href="https://quantum-appr.github.io/quote.html">https://quantum-appr.github.io/quote.html</a> 에서 접수할 수 있습니다.</div>
+        </details>
+
+        <details class="faq-item">
+          <summary class="faq-q">
+            <span class="faq-num">Q4</span>
+            <span class="faq-q-text">감정평가를 의뢰할 때 무엇을 준비해야 하나요?</span>
+            <span class="faq-toggle" aria-hidden="true"></span>
+          </summary>
+          <div class="faq-a">등기사항전부증명서, 건축물대장, 토지대장, 매매·임대차계약서, 도면과 현황 사진이면 대부분 시작할 수 있습니다. 서류가 일부 비어 있어도 상담 단계에서 필요한 것만 추려 안내드리니, 우선 물건 주소만 남겨 주셔도 됩니다.</div>
+        </details>
+
+        <details class="faq-item">
+          <summary class="faq-q">
+            <span class="faq-num">Q5</span>
+            <span class="faq-q-text">감정평가를 두 곳에서 받아야 하나요?</span>
+            <span class="faq-toggle" aria-hidden="true"></span>
+          </summary>
+          <div class="faq-a">상속·증여세에서는 둘 이상 감정기관 감정가액의 평균액이 원칙입니다. 다만 기준시가 10억 원 이하인 토지·건물은 한 곳의 감정가액도 시가로 인정됩니다(상속세 및 증여세법 시행령 제49조 제6항). 지분 일부를 상속받은 경우에도 전체 기준시가로 판단합니다.</div>
+        </details>
+      </div>
+
+      <div class="faq-cta">
+        <p class="faq-cta-text">찾으시는 답이 없거나 물건만으로 판단이 어렵다면, 주소 한 줄로 대표 감정평가사가 직접 확인해 드립니다.</p>
+        <div class="faq-cta-actions">
+          <a href="#quote-section" class="btn btn-primary"><span class="ico">📋</span><span class="lbl">1분 무료견적</span></a>
+          <a href="https://pf.kakao.com/_hxjADX/chat" target="_blank" rel="noopener" class="btn btn-kakao"><span class="ico">💬</span><span class="lbl">카카오톡 1:1 상담</span></a>
         </div>
       </div>
     </section>
