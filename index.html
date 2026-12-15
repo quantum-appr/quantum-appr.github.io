@@ -73,6 +73,61 @@
       padding: 16px 14px;
       box-shadow: var(--shadow-sm);
     }
+    /* PC: 메뉴를 본문 위 가로 줄로 올림 */
+    @media (min-width: 900px) {
+      .app-shell {
+        display: block;
+        max-width: 1120px;
+        padding: 20px 20px 0;
+      }
+      .side-nav {
+        position: sticky;
+        top: 74px;
+        z-index: 45;
+        width: auto;
+        flex: none;
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        padding: 10px 14px;
+        border-radius: var(--radius-lg);
+        margin: 0 0 20px;
+        box-shadow: 0 2px 10px rgba(14, 42, 74, 0.08);
+      }
+      .side-nav .sn-title {
+        padding: 0 12px 0 2px;
+        margin: 0;
+        border-bottom: 0;
+        border-right: 1px solid var(--border);
+        white-space: nowrap;
+      }
+      .side-nav .sn-list {
+        flex-direction: row;
+        flex-wrap: wrap;
+        gap: 6px;
+      }
+      .side-nav .sn-item {
+        width: auto;
+        padding: 8px 14px;
+        border: 1px solid var(--border);
+        border-radius: var(--radius-full);
+        background: #fff;
+        font-size: 0.84rem;
+        font-weight: 800;
+        color: var(--primary);
+        white-space: nowrap;
+      }
+      .side-nav .sn-item.is-on {
+        background: var(--primary);
+        border-color: var(--primary);
+        color: #fff;
+      }
+      .app-shell > main.container {
+        max-width: 880px;
+        margin: 0 auto;
+        padding: 0;
+      }
+    }
     @media (max-width: 899px) {
       .app-shell { display: block; padding: 0; }
       .app-shell > main.container { max-width: 860px; padding: 0 20px; }
