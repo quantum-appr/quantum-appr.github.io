@@ -586,7 +586,7 @@
     /* Hero Building Card — 겹침 콜라주 + 오시는 길 정보 카드 */
     .bldg-card {
       display: grid;
-      grid-template-columns: 1.05fr 1fr;
+      grid-template-columns: minmax(0, 1fr);
       gap: 30px;
       align-items: center;
       padding: 24px;
@@ -1619,6 +1619,39 @@
       box-shadow: 0 2px 10px rgba(14, 42, 74, 0.05);
     }
 
+    /* Officia location photos — keep source proportions */
+    .office-location-photos {
+      display: grid;
+      grid-template-columns: minmax(0, 1.05625fr) minmax(0, 1.13889fr);
+      align-items: start;
+      gap: 18px;
+      width: 100%;
+      max-width: 720px;
+      margin: 24px auto 18px;
+    }
+    .office-location-photos figure { min-width: 0; margin: 0; text-align: left; }
+    .office-location-photos img {
+      display: block;
+      width: 100%;
+      height: auto;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      background: #f6f7f8;
+    }
+    .office-location-photos figcaption {
+      margin-top: 8px;
+      font-size: .85rem;
+      line-height: 1.5;
+      font-weight: 600;
+      color: var(--text-light);
+      text-align: center;
+    }
+    @media (max-width: 540px) {
+      .office-location-photos { gap: 10px; margin: 18px auto 14px; }
+      .office-location-photos img { border-radius: 8px; }
+      .office-location-photos figcaption { font-size: .77rem; }
+    }
+
     /* Location Card */
     .loc-card {
       background: #fff;
@@ -2431,10 +2464,6 @@ html.quote-only #quote-section{display:block!important}
           <a href="https://blog.naver.com/quantum-0711" target="_blank" rel="noopener" class="btn btn-outline"><span class="ico">✍️</span><span class="lbl">공식 블로그</span></a>
         </div>
         <div class="bldg-card">
-          <div class="bldg-collage">
-            <img src="officia.jpg" alt="광화문 오피시아빌딩 전경" width="1154" height="1363" class="bldg-img-main">
-            <img src="officia-entrance.jpg" alt="광화문 오피시아빌딩 1층 정문 회전문 입구" width="615" height="522" class="bldg-img-entrance">
-          </div>
           <div class="bldg-info">
             <div class="bldg-eyebrow">QUANTUM OFFICE · GWANGHWAMUN</div>
             <h2 class="bldg-title">광화문오피시아빌딩 826호</h2>
@@ -2461,6 +2490,16 @@ html.quote-only #quote-section{display:block!important}
               <span class="bldg-badge">전국 현장 실사 가능</span>
             </div>
           </div>
+        </div>
+        <div class="office-location-photos" aria-label="광화문 오피시아빌딩 사진">
+          <figure>
+            <img src="officia-location-exterior.webp" alt="광화문 오피시아빌딩 외관" width="1521" height="1440" loading="lazy" decoding="async">
+            <figcaption>오피시아빌딩 전경</figcaption>
+          </figure>
+          <figure>
+            <img src="officia-location-entrance.webp" alt="광화문 오피시아빌딩 1층 정문 회전문" width="615" height="540" loading="lazy" decoding="async">
+            <figcaption>1층 정문 입구</figcaption>
+          </figure>
         </div>
       </div>
     </section>
@@ -2939,6 +2978,17 @@ html.quote-only #quote-section{display:block!important}
             <span class="loc-k">주차</span>
             <span class="loc-v">오피시아빌딩 지하 주차장 · 방문 상담 시 무료 주차</span>
           </div>
+        </div>
+
+        <div class="office-location-photos" aria-label="광화문 오피시아빌딩 사진">
+          <figure>
+            <img src="officia-location-exterior.webp" alt="광화문 오피시아빌딩 외관" width="1521" height="1440" loading="lazy" decoding="async">
+            <figcaption>오피시아빌딩 전경</figcaption>
+          </figure>
+          <figure>
+            <img src="officia-location-entrance.webp" alt="광화문 오피시아빌딩 1층 정문 회전문" width="615" height="540" loading="lazy" decoding="async">
+            <figcaption>1층 정문 입구</figcaption>
+          </figure>
         </div>
 
         <div class="loc-actions">
