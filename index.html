@@ -3154,7 +3154,14 @@ html.quote-only #quote-section{display:block!important}
 
     /* 견적 문의 창 닫기: 메인 화면으로 돌아간다 */
     function closeQuoteView() {
-      if (document.documentElement.classList.contains('quote-only')) { location.href='./'; return; }
+      if (document.documentElement.classList.contains('quote-only')) {
+        window.close();
+        setTimeout(function () {
+          if (history.length > 1) { history.back(); }
+          else { document.getElementById('quote-section').style.setProperty('display','none','important'); var msg=document.createElement('p'); msg.textContent='견적 창이 닫혔습니다. 브라우저 탭을 닫아 주세요.'; msg.style.cssText='text-align:center;padding:32px 16px'; document.body.appendChild(msg); }
+        }, 150);
+        return;
+      }
       var homeBtn = document.querySelector('.sn-item[data-go="home"]');
       if (homeBtn) {
         homeBtn.click();
