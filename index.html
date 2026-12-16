@@ -2035,18 +2035,19 @@
       transition: background 0.15s, border-color 0.15s, box-shadow 0.15s;
     }
     .sc-box::before {
-      content: "✓";
-      font-size: 0.92rem;
-      font-weight: 900;
-      line-height: 1;
-      color: #fff;
+      content: "";
+      width: 10px;
+      height: 5px;
+      border-left: 2.2px solid #fff;
+      border-bottom: 2.2px solid #fff;
+      border-radius: 1px;
       opacity: 0;
-      transform: scale(0.5);
-      transition: opacity 0.12s, transform 0.12s;
+      transform: translateY(-1.5px) rotate(-45deg) scale(0.5);
+      transition: opacity 0.12s, transform 0.12s, border-color 0.12s;
     }
     @media (hover: hover) {
       .sc-item:hover .sc-box { border-color: var(--primary-accent); }
-      .sc-item:hover .sc-box::before { opacity: 0.28; color: #64748b; transform: scale(0.9); }
+      .sc-item:hover .sc-box::before { border-color: #94a3b8; opacity: 0.35; transform: translateY(-1.5px) rotate(-45deg) scale(0.85); }
     }
     .sc-text {
       font-size: 0.98rem;
@@ -2065,9 +2066,9 @@
       box-shadow: none;
     }
     .sc-item.is-on .sc-box::before {
+      border-color: #fff;
       opacity: 1;
-      color: #fff;
-      transform: scale(1);
+      transform: translateY(-1.5px) rotate(-45deg) scale(1);
     }
     .sc-item.is-on .sc-text { color: var(--primary); }
     .sc-result {
