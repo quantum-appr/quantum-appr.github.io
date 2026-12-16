@@ -583,212 +583,46 @@
       background: #f7dd00;
     }
 
-    /* Hero Building Card — 겹침 콜라주 + 오시는 길 정보 카드 */
+    /* Hero Building Card */
     .bldg-card {
-      display: grid;
-      grid-template-columns: minmax(0, 1fr);
-      gap: 30px;
-      align-items: center;
-      padding: 24px;
-      margin-top: 6px;
-      background: linear-gradient(135deg, #ffffff 0%, #f8fafc 100%);
-      border: 1px solid #e2e8f0;
+      background: #fff;
       border-radius: var(--radius-lg);
-      box-shadow: 0 8px 24px rgba(15, 23, 42, 0.06);
+      border: 1px solid var(--border);
+      overflow: hidden;
+      box-shadow: var(--shadow-md);
+      display: flex;
+      flex-direction: column;
     }
-    .bldg-collage {
-      display: grid;
-      grid-template-columns: minmax(0, 0.847fr) minmax(0, 1.178fr);
-      align-items: center;
-      gap: 14px;
-      min-width: 0;
-      width: 100%;
-      max-width: 420px;
-      margin: 0 auto;
-    }
-    .bldg-collage img {
-      display: block;
-      width: 100%;
-      height: auto;
-      max-width: 100%;
-      border-radius: 12px;
-      box-shadow: 0 4px 14px rgba(15, 23, 42, 0.10);
-    }
-    .bldg-info {
-      min-width: 0;
-      width: 100%;
-      padding: 4px 0;
-    }
-    .bldg-eyebrow {
-      font-size: 0.72rem;
-      font-weight: 800;
-      letter-spacing: 0.1em;
-      line-height: 1.4;
-      color: #64748b;
-      margin-bottom: 6px;
-    }
-    .bldg-title {
-      font-size: 1.4rem;
-      font-weight: 800;
-      line-height: 1.35;
-      letter-spacing: -0.5px;
-      color: #0f172a;
-      margin: 0 0 14px;
-    }
-    .bldg-facts {
+    .bldg-gallery {
       display: grid;
       grid-template-columns: repeat(2, minmax(0, 1fr));
-      gap: 1px;
+      gap: 3px;
+      aspect-ratio: 2.15 / 1;
       width: 100%;
-      margin: 0 0 14px;
-      background: #e2e8f0;
-      border: 1px solid #e2e8f0;
-      border-radius: 12px;
       overflow: hidden;
+      background: #fff;
     }
-    .bldg-fact {
-      min-width: 0;
-      padding: 11px 14px 12px;
-      background: #f8fafc;
-    }
-    .bldg-fact dt {
-      margin: 0 0 3px;
-      font-size: 0.72rem;
-      font-weight: 800;
-      letter-spacing: 0.04em;
-      line-height: 1.35;
-      color: #64748b;
-    }
-    .bldg-fact dd {
-      margin: 0;
-      font-size: 0.86rem;
-      font-weight: 600;
-      line-height: 1.5;
-      color: #1e293b;
-      word-break: keep-all;
-    }
-    .bldg-fact .sub {
-      display: block;
-      margin-top: 1px;
-      font-size: 0.8rem;
-      font-weight: 500;
-      color: #64748b;
-    }
-    .bldg-tel {
-      font-size: 1rem;
-      font-weight: 800;
-      letter-spacing: 0.01em;
-      color: #0f172a;
-      white-space: nowrap;
-    }
-    .bldg-fax {
-      display: block;
-      margin-top: 2px;
-      font-size: 0.79rem;
-      font-weight: 500;
-      color: #64748b;
-    }
-    .bldg-foot {
-      display: flex;
-      align-items: stretch;
-      gap: 10px;
-      flex-wrap: wrap;
+    .bldg-img {
       width: 100%;
+      height: 100%;
+      min-width: 0;
+      min-height: 0;
+      object-fit: cover;
+      display: block;
     }
-    .bldg-cta {
-      display: inline-flex;
+    .bldg-meta {
+      padding: 11px 14px;
+      display: flex;
+      justify-content: space-between;
       align-items: center;
-      justify-content: center;
-      gap: 8px;
-      flex: 1 1 200px;
-      min-height: 44px;
-      background: #1d2d44;
-      color: #fff;
-      padding: 10px 18px;
-      border-radius: 10px;
-      font-size: 0.9rem;
-      font-weight: 700;
-      line-height: 1.4;
-      text-align: center;
-      text-decoration: none;
-      white-space: nowrap;
-      transition: background 0.15s ease, transform 0.12s ease;
+      font-size: 0.94rem;
+      line-height: 1.45;
+      color: var(--text-muted);
+      background: #fff;
+      border-top: 1px solid var(--border);
     }
-    .bldg-cta:hover {
-      background: #2a3f5c;
-      transform: translateY(-1px);
-    }
-    .bldg-cta:focus-visible {
-      outline: 2px solid var(--border-focus);
-      outline-offset: 2px;
-    }
-    .bldg-badge {
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      gap: 7px;
-      flex: 0 0 auto;
-      min-height: 44px;
-      padding: 0 14px;
-      background: #eef4fb;
-      border: 1px solid #d3e0f0;
-      border-radius: 10px;
-      font-size: 0.82rem;
-      font-weight: 700;
-      line-height: 1.35;
-      color: #1b3b6f;
-      white-space: nowrap;
-    }
-    .bldg-badge::before {
-      content: "";
-      flex: 0 0 auto;
-      width: 6px;
-      height: 6px;
-      border-radius: 50%;
-      background: #1b3b6f;
-    }
-    @media (max-width: 820px) {
-      .bldg-facts {
-        grid-template-columns: 1fr;
-      }
-    }
-    @media (max-width: 680px) {
-      .bldg-card {
-        grid-template-columns: 1fr;
-        gap: 16px;
-        padding: 16px;
-      }
-      .bldg-collage {
-        max-width: 350px;
-        gap: 10px;
-      }
-      .bldg-info {
-        padding: 2px 2px 0;
-      }
-      .bldg-title {
-        font-size: 1.25rem;
-        margin-bottom: 12px;
-      }
-      .bldg-facts {
-        margin-bottom: 12px;
-      }
-      .bldg-fact {
-        padding: 10px 13px 11px;
-      }
-      .bldg-cta {
-        flex: 1 1 100%;
-      }
-    }
-    @media (max-width: 400px) {
-      .bldg-card {
-        padding: 14px;
-      }
-      .bldg-title {
-        font-size: 1.18rem;
-      }
-      .bldg-fact dd {
-        font-size: 0.84rem;
-      }
+    .bldg-meta strong {
+      color: var(--text-main);
     }
 
     /* 대표 소개 안 4가지 강점 (카드형 2x2) */
@@ -1619,39 +1453,6 @@
       box-shadow: 0 2px 10px rgba(14, 42, 74, 0.05);
     }
 
-    /* Officia location photos — keep source proportions */
-    .office-location-photos {
-      display: grid;
-      grid-template-columns: minmax(0, 1.05625fr) minmax(0, 1.13889fr);
-      align-items: start;
-      gap: 18px;
-      width: 100%;
-      max-width: 720px;
-      margin: 24px auto 18px;
-    }
-    .office-location-photos figure { min-width: 0; margin: 0; text-align: left; }
-    .office-location-photos img {
-      display: block;
-      width: 100%;
-      height: auto;
-      border: 1px solid var(--border);
-      border-radius: 10px;
-      background: #f6f7f8;
-    }
-    .office-location-photos figcaption {
-      margin-top: 8px;
-      font-size: .85rem;
-      line-height: 1.5;
-      font-weight: 600;
-      color: var(--text-light);
-      text-align: center;
-    }
-    @media (max-width: 540px) {
-      .office-location-photos { gap: 10px; margin: 18px auto 14px; }
-      .office-location-photos img { border-radius: 8px; }
-      .office-location-photos figcaption { font-size: .77rem; }
-    }
-
     /* Location Card */
     .loc-card {
       background: #fff;
@@ -2464,42 +2265,14 @@ html.quote-only #quote-section{display:block!important}
           <a href="https://blog.naver.com/quantum-0711" target="_blank" rel="noopener" class="btn btn-outline"><span class="ico">✍️</span><span class="lbl">공식 블로그</span></a>
         </div>
         <div class="bldg-card">
-          <div class="bldg-info">
-            <div class="bldg-eyebrow">QUANTUM OFFICE · GWANGHWAMUN</div>
-            <h2 class="bldg-title">광화문오피시아빌딩 826호</h2>
-            <dl class="bldg-facts">
-              <div class="bldg-fact">
-                <dt>주소</dt>
-                <dd>서울특별시 종로구 새문안로 92, 826호</dd>
-              </div>
-              <div class="bldg-fact">
-                <dt>교통</dt>
-                <dd>5호선 광화문역 6번 출구 도보 2분<span class="sub">(1층 정문 회전문)</span></dd>
-              </div>
-              <div class="bldg-fact">
-                <dt>주차·방문</dt>
-                <dd>빌딩 주차 지원 · 방문 전 사전 연락 권장</dd>
-              </div>
-              <div class="bldg-fact">
-                <dt>대표번호</dt>
-                <dd><span class="bldg-tel">02-6367-0711</span><span class="bldg-fax">FAX 02-6367-0712</span></dd>
-              </div>
-            </dl>
-            <div class="bldg-foot">
-              <a href="#location-section" class="bldg-cta">오시는 길 자세히 보기 ›</a>
-              <span class="bldg-badge">전국 현장 실사 가능</span>
-            </div>
+          <div class="bldg-gallery" aria-label="광화문 오피시아빌딩 외관 및 정문">
+            <img src="officia-exterior.webp" alt="광화문 오피시아빌딩 외관" class="bldg-img" width="960" height="909">
+            <img src="officia-entrance.webp" alt="광화문 오피시아빌딩 정문 입구" class="bldg-img" width="615" height="540">
           </div>
-        </div>
-        <div class="office-location-photos" aria-label="광화문 오피시아빌딩 사진">
-          <figure>
-            <img src="officia-location-exterior.webp" alt="광화문 오피시아빌딩 외관" width="1521" height="1440" loading="lazy" decoding="async">
-            <figcaption>오피시아빌딩 전경</figcaption>
-          </figure>
-          <figure>
-            <img src="officia-location-entrance.webp" alt="광화문 오피시아빌딩 1층 정문 회전문" width="615" height="540" loading="lazy" decoding="async">
-            <figcaption>1층 정문 입구</figcaption>
-          </figure>
+          <div class="bldg-meta">
+            <span><strong>광화문오피시아빌딩</strong></span>
+            <a href="#location-section" style="color: var(--primary-accent); text-decoration: none; font-weight: 700;">오시는 길 ›</a>
+          </div>
         </div>
       </div>
     </section>
@@ -2978,17 +2751,6 @@ html.quote-only #quote-section{display:block!important}
             <span class="loc-k">주차</span>
             <span class="loc-v">오피시아빌딩 지하 주차장 · 방문 상담 시 무료 주차</span>
           </div>
-        </div>
-
-        <div class="office-location-photos" aria-label="광화문 오피시아빌딩 사진">
-          <figure>
-            <img src="officia-location-exterior.webp" alt="광화문 오피시아빌딩 외관" width="1521" height="1440" loading="lazy" decoding="async">
-            <figcaption>오피시아빌딩 전경</figcaption>
-          </figure>
-          <figure>
-            <img src="officia-location-entrance.webp" alt="광화문 오피시아빌딩 1층 정문 회전문" width="615" height="540" loading="lazy" decoding="async">
-            <figcaption>1층 정문 입구</figcaption>
-          </figure>
         </div>
 
         <div class="loc-actions">
