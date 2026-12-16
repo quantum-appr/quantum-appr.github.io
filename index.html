@@ -2180,6 +2180,16 @@ html.quote-only .app-shell{display:block!important;padding:0!important;margin:0 
 html.quote-only .app-shell > main.container{width:100%!important;max-width:860px!important;margin:0 auto!important;padding:16px!important}
 html.quote-only #quote-section{display:block!important}
 </style>
+<style>
+.bldg-card{margin:28px 0 0; padding:16px; box-shadow:none; text-align:left; gap:12px;}
+.bldg-intro{display:flex;align-items:baseline;justify-content:space-between;gap:8px;flex-wrap:wrap;}
+.bldg-intro strong{font-size:1.05rem;color:var(--text-main);}
+.bldg-intro span{font-size:.84rem;color:var(--text-muted);}
+.bldg-card .bldg-gallery{aspect-ratio:auto;height:clamp(145px,25vw,230px);gap:10px;border-radius:8px;grid-template-columns:repeat(2,minmax(0,1fr));}
+.bldg-card .bldg-img{border-radius:6px;object-position:center 45%;}
+.bldg-card .bldg-meta{padding:0;border:0;font-size:.85rem;gap:10px;flex-wrap:wrap;}
+@media(max-width:560px){.bldg-card{margin-top:22px;padding:12px;}.bldg-card .bldg-gallery{height:150px;gap:6px;}}
+</style>
 </head>
 <body>
 
@@ -2265,12 +2275,13 @@ html.quote-only #quote-section{display:block!important}
           <a href="https://blog.naver.com/quantum-0711" target="_blank" rel="noopener" class="btn btn-outline"><span class="ico">✍️</span><span class="lbl">공식 블로그</span></a>
         </div>
         <div class="bldg-card">
+          <div class="bldg-intro"><strong>사무소 안내</strong><span>광화문역 6번 출구 인근</span></div>
           <div class="bldg-gallery" aria-label="광화문 오피시아빌딩 외관 및 정문">
             <img src="officia-exterior.webp" alt="광화문 오피시아빌딩 외관" class="bldg-img" width="960" height="909">
             <img src="officia-entrance.webp" alt="광화문 오피시아빌딩 정문 입구" class="bldg-img" width="615" height="540">
           </div>
           <div class="bldg-meta">
-            <span><strong>광화문오피시아빌딩</strong></span>
+            <span><strong>광화문 오피시아빌딩 826호</strong></span>
             <a href="#location-section" style="color: var(--primary-accent); text-decoration: none; font-weight: 700;">오시는 길 ›</a>
           </div>
         </div>
