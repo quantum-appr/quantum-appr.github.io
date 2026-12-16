@@ -478,17 +478,8 @@
       background: linear-gradient(#ffffff, #f4f7fb);
     }
     .hero-actions .btn.tel-info {
-      cursor: default;
       background: linear-gradient(#ffffff, #f4f7fb);
       border: 1px solid var(--border-strong);
-    }
-    .hero-actions .btn.tel-info::after {
-      content: none;
-    }
-    .hero-actions .btn.tel-info:hover,
-    .hero-actions .btn.tel-info:active {
-      transform: none;
-      box-shadow: 0 2px 4px rgba(14, 42, 74, 0.10), 0 6px 14px rgba(14, 42, 74, 0.10);
     }
     .hero-actions .tel-num {
       display: block;
@@ -2271,11 +2262,11 @@ html.quote-only #quote-section{display:block!important}
         <div class="hero-actions">
           <a href="#quote-section" class="btn btn-primary"><span class="ico">📋</span><span class="lbl">1분 빠른 접수</span></a>
           <a href="https://pf.kakao.com/_hxjADX/chat" class="btn btn-kakao"><span class="ico">💬</span><span class="lbl">카카오톡 1:1 상담</span></a>
-          <div class="btn btn-secondary tel-info" role="note" aria-label="사무소 전화 02-6367-0711"><span class="ico">📞</span><span class="lbl">사무소 전화 <span class="tel-num">02-6367-0711</span></span></div>
+          <a href="tel:02-6367-0711" class="btn btn-secondary tel-info" aria-label="사무소 전화 02-6367-0711 걸기"><span class="ico">📞</span><span class="lbl">사무소 전화 <span class="tel-num">02-6367-0711</span></span></a>
           <a href="https://blog.naver.com/quantum-0711" target="_blank" rel="noopener" class="btn btn-outline"><span class="ico">✍️</span><span class="lbl">공식 블로그</span></a>
         </div>
         <div class="bldg-card">
-          <div class="bldg-intro"><strong>사무소 안내</strong></div>
+          <div class="bldg-intro"><strong>위치안내</strong></div>
           <div class="bldg-gallery" aria-label="광화문 오피시아빌딩 외관 및 정문">
             <img src="officia-exterior.webp" alt="광화문 오피시아빌딩 외관" class="bldg-img" width="960" height="909">
             <img src="officia-entrance.webp" alt="광화문 오피시아빌딩 정문 입구" class="bldg-img" width="615" height="540">
