@@ -2381,6 +2381,29 @@ footer p{overflow-wrap:anywhere;}
 
 [data-page="services"] .service-item-icon{height:34px;display:flex;align-items:center;color:#15385f;margin-bottom:10px;}
 [data-page="services"] .service-item-icon svg{display:block;flex:none;width:30px;height:30px;}
+
+/* Modern, typography-led appraisal portfolio */
+#portfolio-section .case-grid{gap:16px;}
+#portfolio-section .case-card.case-modern{display:flex;flex-direction:column;gap:0;min-height:0;padding:23px 23px 21px;background:#fff;border:1px solid #d7e1eb;border-radius:14px;box-shadow:none;}
+#portfolio-section .case-category{align-self:flex-start;display:inline-flex;padding:4px 9px;background:#edf2f6;color:#49647e;border-radius:5px;font-size:.82rem;font-weight:700;line-height:1.45;letter-spacing:-.15px;margin-bottom:10px;}
+#portfolio-section .case-modern .case-title{font-size:1.22rem;line-height:1.45;letter-spacing:-.5px;color:#102a4a;margin:0 0 6px;}
+#portfolio-section .case-region{color:#52657a;font-size:.91rem;line-height:1.5;margin:0 0 19px;display:flex;align-items:baseline;gap:7px;}
+#portfolio-section .case-region-label{font-weight:600;color:#6c7e90;font-size:.84rem;}
+#portfolio-section .case-metrics{display:grid;grid-template-columns:minmax(0,.75fr) minmax(0,1.5fr);align-items:baseline;gap:13px;margin:auto 0 0;padding:16px 0 0;border-top:1px solid #e3e8ee;}
+#portfolio-section .case-metric{min-width:0;}
+#portfolio-section .case-metric dt{font-size:.82rem;font-weight:600;color:#596d83;margin:0 0 5px;line-height:1.4;}
+#portfolio-section .case-metric dd{font-size:1.3rem;line-height:1.3;font-weight:800;letter-spacing:-.65px;color:#102a4a;font-variant-numeric:tabular-nums;margin:0;overflow-wrap:anywhere;}
+#portfolio-section .case-metric:last-child dd{font-size:1.5rem;}
+#portfolio-section .case-metric dd span{font-size:.86rem;letter-spacing:0;font-weight:700;margin-left:2px;}
+#portfolio-section .case-card.case-modern:hover{border-color:#aebdce;}
+#portfolio-section .pf-more,[data-page="reviews"] .pf-more{background:#e3cca0;color:#102a4a;border:1px solid #d1b885;box-shadow:none;}
+#portfolio-section .pf-more:hover,[data-page="reviews"] .pf-more:hover{background:#d9be8a;color:#102a4a;border-color:#bba273;}
+@media(max-width:480px){
+#portfolio-section .case-card.case-modern{padding:19px 17px;}
+#portfolio-section .case-modern .case-title{font-size:1.14rem;}
+#portfolio-section .case-metrics{gap:9px;}
+#portfolio-section .case-metric:last-child dd{font-size:1.35rem;}
+}
 </style>
 </head>
 <body>
@@ -2791,94 +2814,64 @@ footer p{overflow-wrap:anywhere;}
       </div>
 
       <div class="case-grid">
-        <article class="case-card">
-          <div class="case-top">
-            <span class="case-no">CASE 01</span>
-            <span class="case-kind">상업용 빌딩 · 기업체</span>
-          </div>
-          <div class="case-body">
-            <h4 class="case-title">광화문 빌딩 감정평가</h4>
-            <dl class="case-rows">
-              <div class="case-row"><dt>지역</dt><dd>서울 종로구</dd></div>
-              <div class="case-row"><dt>진행 기간</dt><dd class="hl">1주</dd></div>
-              <div class="case-row"><dt>평가수수료</dt><dd>8,542,400원</dd></div>
-            </dl>
-          </div>
+        <article class="case-card case-modern">
+          <div class="case-category">상업용 빌딩 · 기업체</div>
+          <h4 class="case-title">광화문 빌딩 감정평가</h4>
+          <p class="case-region"><span class="case-region-label">지역</span> 서울 종로구</p>
+          <dl class="case-metrics">
+            <div class="case-metric"><dt>진행 기간</dt><dd>1주</dd></div>
+            <div class="case-metric"><dt>평가수수료</dt><dd>8,542,400<span>원</span></dd></div>
+          </dl>
         </article>
 
-        <article class="case-card">
-          <div class="case-top">
-            <span class="case-no">CASE 02</span>
-            <span class="case-kind">영업권</span>
-          </div>
-          <div class="case-body">
-            <h4 class="case-title">사업체 영업권 감정평가</h4>
-            <dl class="case-rows">
-              <div class="case-row"><dt>지역</dt><dd>서울 중구</dd></div>
-              <div class="case-row"><dt>진행 기간</dt><dd class="hl">3일</dd></div>
-              <div class="case-row"><dt>평가수수료</dt><dd>3,300,000원</dd></div>
-            </dl>
-          </div>
+        <article class="case-card case-modern">
+          <div class="case-category">영업권</div>
+          <h4 class="case-title">사업체 영업권 감정평가</h4>
+          <p class="case-region"><span class="case-region-label">지역</span> 서울 중구</p>
+          <dl class="case-metrics">
+            <div class="case-metric"><dt>진행 기간</dt><dd>3일</dd></div>
+            <div class="case-metric"><dt>평가수수료</dt><dd>3,300,000<span>원</span></dd></div>
+          </dl>
         </article>
 
-        <article class="case-card">
-          <div class="case-top">
-            <span class="case-no">CASE 03</span>
-            <span class="case-kind">상표권·무형자산</span>
-          </div>
-          <div class="case-body">
-            <h4 class="case-title">주식회사 상표권 감정평가</h4>
-            <dl class="case-rows">
-              <div class="case-row"><dt>지역</dt><dd>서울 강남구</dd></div>
-              <div class="case-row"><dt>진행 기간</dt><dd class="hl">1주</dd></div>
-              <div class="case-row"><dt>평가수수료</dt><dd>8,800,000원</dd></div>
-            </dl>
-          </div>
+        <article class="case-card case-modern">
+          <div class="case-category">상표권·무형자산</div>
+          <h4 class="case-title">주식회사 상표권 감정평가</h4>
+          <p class="case-region"><span class="case-region-label">지역</span> 서울 강남구</p>
+          <dl class="case-metrics">
+            <div class="case-metric"><dt>진행 기간</dt><dd>1주</dd></div>
+            <div class="case-metric"><dt>평가수수료</dt><dd>8,800,000<span>원</span></dd></div>
+          </dl>
         </article>
 
-        <article class="case-card">
-          <div class="case-top">
-            <span class="case-no">CASE 04</span>
-            <span class="case-kind">기업가치평가</span>
-          </div>
-          <div class="case-body">
-            <h4 class="case-title">병원 기업가치평가</h4>
-            <dl class="case-rows">
-              <div class="case-row"><dt>지역</dt><dd>인천 남동구</dd></div>
-              <div class="case-row"><dt>진행 기간</dt><dd class="hl">2주</dd></div>
-              <div class="case-row"><dt>평가수수료</dt><dd>10,329,000원</dd></div>
-            </dl>
-          </div>
+        <article class="case-card case-modern">
+          <div class="case-category">기업가치평가</div>
+          <h4 class="case-title">병원 기업가치평가</h4>
+          <p class="case-region"><span class="case-region-label">지역</span> 인천 남동구</p>
+          <dl class="case-metrics">
+            <div class="case-metric"><dt>진행 기간</dt><dd>2주</dd></div>
+            <div class="case-metric"><dt>평가수수료</dt><dd>10,329,000<span>원</span></dd></div>
+          </dl>
         </article>
 
-        <article class="case-card">
-          <div class="case-top">
-            <span class="case-no">CASE 05</span>
-            <span class="case-kind">상속·증여</span>
-          </div>
-          <div class="case-body">
-            <h4 class="case-title">아파트 상속·증여 감정평가</h4>
-            <dl class="case-rows">
-              <div class="case-row"><dt>지역</dt><dd>비대면 진행</dd></div>
-              <div class="case-row"><dt>진행 기간</dt><dd class="hl">2일</dd></div>
-              <div class="case-row"><dt>평가수수료</dt><dd>2,250,600원</dd></div>
-            </dl>
-          </div>
+        <article class="case-card case-modern">
+          <div class="case-category">상속·증여</div>
+          <h4 class="case-title">아파트 상속·증여 감정평가</h4>
+          <p class="case-region"><span class="case-region-label">지역</span> 비대면 진행</p>
+          <dl class="case-metrics">
+            <div class="case-metric"><dt>진행 기간</dt><dd>2일</dd></div>
+            <div class="case-metric"><dt>평가수수료</dt><dd>2,250,600<span>원</span></dd></div>
+          </dl>
         </article>
 
-        <article class="case-card">
-          <div class="case-top">
-            <span class="case-no">CASE 06</span>
-            <span class="case-kind">유형자산</span>
-          </div>
-          <div class="case-body">
-            <h4 class="case-title">주식회사 사업체 유형자산 감정평가</h4>
-            <dl class="case-rows">
-              <div class="case-row"><dt>지역</dt><dd>인천 서구</dd></div>
-              <div class="case-row"><dt>진행 기간</dt><dd class="hl">2일</dd></div>
-              <div class="case-row"><dt>평가수수료</dt><dd>4,261,400원</dd></div>
-            </dl>
-          </div>
+        <article class="case-card case-modern">
+          <div class="case-category">유형자산</div>
+          <h4 class="case-title">주식회사 사업체 유형자산 감정평가</h4>
+          <p class="case-region"><span class="case-region-label">지역</span> 인천 서구</p>
+          <dl class="case-metrics">
+            <div class="case-metric"><dt>진행 기간</dt><dd>2일</dd></div>
+            <div class="case-metric"><dt>평가수수료</dt><dd>4,261,400<span>원</span></dd></div>
+          </dl>
         </article>
       </div>
 
