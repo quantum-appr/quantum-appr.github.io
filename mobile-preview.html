@@ -13,6 +13,15 @@
 </style>
 </head>
 <body>
-  <div class="col"><h3>홈페이지 390px · 3줄 자가 진단</h3><iframe src="/index.html?cb=9d202b0#selfcheck" title="홈페이지 390px"></iframe></div>
+  <div class="col"><h3>홈페이지 390px · 3줄 자가 진단</h3><iframe src="/index.html?cb=9d202b0" title="홈페이지 390px"></iframe></div>
+  <script>
+    var f = document.querySelector('iframe');
+    f.addEventListener('load', function () {
+      try {
+        var w = f.contentWindow, el = f.contentDocument.getElementById('selfcheck');
+        if (w && el) w.scrollTo(0, el.getBoundingClientRect().top + w.pageYOffset - 140);
+      } catch (e) {}
+    });
+  </script>
 </body>
 </html>
