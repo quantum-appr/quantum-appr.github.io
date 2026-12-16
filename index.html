@@ -1733,7 +1733,28 @@
         margin: 0 auto 6px;
       }
     }
-  </style>
+  
+/* Portfolio: restrained color hierarchy, differentiated by appraisal type */
+#portfolio-section .pf-stats{background:#294563;border-color:#294563;border-radius:12px;}
+#portfolio-section .pf-stat{background:#102a4a;padding:17px 8px;}
+#portfolio-section .pf-stat-num{color:#fff;}
+#portfolio-section .pf-stat:first-child .pf-stat-num,
+#portfolio-section .pf-stat:last-child .pf-stat-num{color:#ecd09a;}
+#portfolio-section .pf-stat-label{color:#d6e1ee;}
+#portfolio-section .case-card{--case-accent:#214871;--case-tint:#eaf0f7;--case-line:#b8cde2;border-color:var(--case-line);}
+#portfolio-section .case-card:nth-child(2),
+#portfolio-section .case-card:nth-child(4){--case-accent:#295951;--case-tint:#e9f3ef;--case-line:#bfd6cc;}
+#portfolio-section .case-card:nth-child(3),
+#portfolio-section .case-card:nth-child(5){--case-accent:#785726;--case-tint:#f7f0e3;--case-line:#dfcfae;}
+#portfolio-section .case-top{background:var(--case-tint);border-bottom:1px solid var(--case-line);border-top:3px solid var(--case-accent);}
+#portfolio-section .case-no{color:var(--case-accent);}
+#portfolio-section .case-kind{background:#fff;color:var(--case-accent);border:1px solid var(--case-line);}
+#portfolio-section .case-title{color:var(--case-accent);}
+#portfolio-section .case-row dd.hl{color:var(--case-accent);}
+#portfolio-section .case-row:last-child dd{color:var(--case-accent);}
+#portfolio-section .case-card:hover{border-color:var(--case-accent);}
+
+</style>
   <style>
     /* ── 모바일: 좌측 메뉴 → 상단 탭 줄 (맨 마지막에 두어 확실히 덮어쓰기) ── */
     @media (max-width: 899px) {
