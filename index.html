@@ -2243,7 +2243,12 @@ header{padding:11px 0;}
 .hero-actions .btn:hover{box-shadow:0 4px 10px rgba(14,42,74,.10);}
 .hero-actions .btn.btn-outline,.hero-actions .btn.btn-secondary,.hero-actions .btn.tel-info{background:white;}
 .hero-actions .btn.btn-primary{background:#15385f;}
-.hero-actions .btn.btn-kakao{background:#fee500;color:#342817;}
+.hero-actions .btn.btn-kakao,.hero-actions .btn.btn-outline,.hero-actions .btn.btn-secondary,.hero-actions .btn.tel-info{background:#fff;color:#15385f;border:1px solid #cbd7e4;box-shadow:none;}
+.hero-actions .btn.btn-kakao:hover,.hero-actions .btn.btn-outline:hover,.hero-actions .btn.tel-info:hover{background:#f0f4f9;color:#15385f;}
+.hero-actions .btn.btn-primary,.hero-actions .btn.btn-kakao,.hero-actions .btn.btn-outline,.hero-actions .btn.tel-info{min-height:60px;display:flex;align-items:center;justify-content:center;border-radius:9px;letter-spacing:-.025em;}
+.hero-actions .btn::after{display:none;}
+.hero-actions .btn.tel-info .tel-num{font-size:.84em;font-weight:650;}
+@media(max-width:560px){.hero-actions .btn.btn-primary,.hero-actions .btn.btn-kakao,.hero-actions .btn.btn-outline,.hero-actions .btn.tel-info{min-height:52px;}}
 .hero-lead{font-size:1rem;line-height:1.8;margin:14px 0 20px;padding-inline:15px;}
 @media(max-width:899px){
   .app-shell .side-nav{border-radius:0;background:white;}
