@@ -476,6 +476,26 @@
     .hero-actions .btn.btn-outline {
       background: linear-gradient(#ffffff, #f4f7fb);
     }
+    .hero-actions .btn.tel-info {
+      cursor: default;
+      background: linear-gradient(#ffffff, #f4f7fb);
+      border: 1px solid var(--border-strong);
+    }
+    .hero-actions .btn.tel-info::after {
+      content: none;
+    }
+    .hero-actions .btn.tel-info:hover,
+    .hero-actions .btn.tel-info:active {
+      transform: none;
+      box-shadow: 0 2px 4px rgba(14, 42, 74, 0.10), 0 6px 14px rgba(14, 42, 74, 0.10);
+    }
+    .hero-actions .tel-num {
+      display: block;
+      font-size: 0.95em;
+      font-weight: 800;
+      color: var(--primary-accent);
+      letter-spacing: 0;
+    }
     .hero-actions .btn .ico {
       font-size: 1rem;
       line-height: 1;
@@ -635,17 +655,17 @@
       background: linear-gradient(135deg, #fffdf5 0%, #fef7e0 100%);
       border-color: #f3dc98;
     }
-    .ap-title { font-weight: 800; font-size: 0.92rem; line-height: 1.35; color: var(--text-main); }
-    .ap-desc { font-size: 0.81rem; line-height: 1.5; color: var(--text-muted); margin-top: 3px; }
+    .ap-title { font-weight: 800; font-size: 1.04rem; line-height: 1.4; color: var(--text-main); }
+    .ap-desc { font-size: 0.92rem; line-height: 1.6; color: var(--text-muted); margin-top: 4px; }
     .ap-ico {
-      width: 36px;
-      height: 36px;
+      width: 40px;
+      height: 40px;
       border-radius: 10px;
       background: var(--primary-soft);
       display: inline-flex;
       align-items: center;
       justify-content: center;
-      font-size: 1.05rem;
+      font-size: 1.15rem;
       line-height: 1;
       flex: 0 0 auto;
     }
@@ -653,15 +673,16 @@
       background: #fde68a;
     }
     .ap-title {
-      font-size: 0.86rem;
+      font-size: 1.04rem;
       font-weight: 800;
+      line-height: 1.4;
       color: var(--text-main);
-      margin-bottom: 2px;
+      margin-bottom: 3px;
     }
     .ap-desc {
-      font-size: 0.74rem;
+      font-size: 0.92rem;
       color: var(--text-muted);
-      line-height: 1.42;
+      line-height: 1.6;
     }
     .ap-item.is-award .ap-title {
       color: #8a5a00;
@@ -918,6 +939,12 @@
       background: #fff;
       color: var(--text-main);
       border-color: var(--border-strong);
+    }
+    .dp-btn.dp-tel-info {
+      cursor: default;
+    }
+    .dp-btn.dp-tel-info:active {
+      transform: none;
     }
     .dp-kakao {
       background: #fee500;
@@ -1298,6 +1325,8 @@
       background: rgba(255, 255, 255, 0.14);
       color: #dbeafe;
       border: 1px solid rgba(255, 255, 255, 0.22);
+      font-size: 0.9rem;
+      letter-spacing: 0.6px;
     }
     .appraiser-top {
       display: flex;
@@ -1314,13 +1343,13 @@
       gap: 10px;
     }
     .appraiser-name {
-      font-size: 1.55rem;
+      font-size: 1.8rem;
       font-weight: 800;
       color: #fff;
       letter-spacing: -0.02em;
     }
     .appraiser-title-sub {
-      font-size: 0.88rem;
+      font-size: 1rem;
       color: #bfd7f8;
       font-weight: 600;
     }
@@ -1328,11 +1357,12 @@
       background: linear-gradient(135deg, #fef3c7, #fde68a);
       color: #78350f;
       border: 1px solid rgba(253, 230, 138, 0.8);
-      font-size: 0.78rem;
+      font-size: 0.9rem;
       font-weight: 800;
-      padding: 5px 12px;
+      padding: 6px 13px;
       border-radius: var(--radius-full);
       box-shadow: 0 2px 8px rgba(0, 0, 0, 0.12);
+      line-height: 1.4;
     }
     .credentials-row {
       display: flex;
@@ -1341,20 +1371,21 @@
       margin-bottom: 0;
     }
     .cred-tag {
-      font-size: 0.78rem;
+      font-size: 0.9rem;
       font-weight: 600;
+      line-height: 1.45;
       background: rgba(255, 255, 255, 0.11);
       color: #eef4ff;
       border: 1px solid rgba(255, 255, 255, 0.18);
-      padding: 5px 11px;
+      padding: 6px 12px;
       border-radius: 999px;
     }
     .appraiser-quote {
       position: relative;
-      font-size: 0.9rem;
+      font-size: 1rem;
       color: var(--primary);
       font-weight: 600;
-      line-height: 1.75;
+      line-height: 1.8;
       border-left: 4px solid var(--primary-accent);
       background: linear-gradient(135deg, var(--primary-soft) 0%, #f8fbff 100%);
       border-radius: 0 12px 12px 0;
@@ -1504,28 +1535,6 @@
     .foot-blog:hover {
       border-color: var(--primary-line);
       color: var(--primary-accent);
-    }
-
-    /* Admin & Inquiries View */
-    .admin-strip {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      padding: 12px 14px;
-      background: var(--bg-subtle);
-      border-radius: var(--radius-md);
-      margin-top: 16px;
-      font-size: 0.8rem;
-      color: var(--text-muted);
-    }
-    .btn-admin-subtle {
-      background: #fff;
-      border: 1px solid var(--border);
-      padding: 4px 10px;
-      border-radius: 6px;
-      font-size: 0.78rem;
-      font-weight: 700;
-      cursor: pointer;
     }
 
     /* Modal */
@@ -2088,7 +2097,7 @@
         <div class="hero-actions">
           <a href="#quote-section" class="btn btn-primary"><span class="ico">📋</span><span class="lbl">1분 빠른 접수</span></a>
           <a href="https://pf.kakao.com/_hxjADX/chat" class="btn btn-kakao"><span class="ico">💬</span><span class="lbl">카카오톡 1:1 상담</span></a>
-          <a href="tel:02-6367-0711" class="btn btn-secondary"><span class="ico">📞</span><span class="lbl">사무소 전화</span></a>
+          <div class="btn btn-secondary tel-info" role="note" aria-label="사무소 전화 02-6367-0711"><span class="ico">📞</span><span class="lbl">사무소 전화 <span class="tel-num">02-6367-0711</span></span></div>
           <a href="https://blog.naver.com/quantum-0711" target="_blank" rel="noopener" class="btn btn-outline"><span class="ico">✍️</span><span class="lbl">공식 블로그</span></a>
         </div>
         <div class="bldg-card">
@@ -2288,7 +2297,7 @@
         <div class="dp-actions">
           <a id="dpMail" class="dp-btn dp-mail" href="mailto:armadajr@mensakorea.org">📧 대표님 메일로 보내기</a>
           <a id="dpKakao" class="dp-btn dp-kakao" href="https://pf.kakao.com/_hxjADX/chat">💬 카카오톡 1:1 상담</a>
-          <a id="dpTel" class="dp-btn dp-tel" href="tel:02-6367-0711">📞 사무실 바로 전화</a>
+          <div id="dpTel" class="dp-btn dp-tel dp-tel-info">📞 사무실 전화 · 02-6367-0711</div>
           <button type="button" id="dpCopy" class="dp-btn dp-copy" onclick="copyInquiryText()">📋 문의 내용 복사</button>
         </div>
 
@@ -2308,11 +2317,6 @@
         <button type="button" class="dp-reset" onclick="resetInquiryForm()">새 문의 작성하기</button>
       </div>
 
-      <!-- 접수 내역 모니터링 바 -->
-      <div class="admin-strip">
-        <span>사무소 접수 모니터링: <strong id="inquiryCount">0</strong>건 접수됨</span>
-        <button type="button" class="btn-admin-subtle" onclick="openAdminModal()">접수 내역 확인</button>
-      </div>
     </section>
 
     <!-- Services Section -->
@@ -2631,21 +2635,11 @@
     </div>
   </div>
 
-  <!-- Modal: Admin Inquiries List -->
-  <div class="modal-backdrop" id="adminModal">
-    <div class="modal-pane" style="max-width: 520px; text-align: left;">
-      <h3 style="font-size: 1.25rem; font-weight: 800; margin-bottom: 12px;">📑 접수된 견적 문의 목록</h3>
-      <div id="adminListContent" style="max-height: 320px; overflow-y: auto; margin-bottom: 14px;"></div>
-      <button type="button" class="btn btn-secondary" style="width: 100%;" onclick="closeAdminModal()">닫기</button>
-    </div>
-  </div>
-
   <script>
     const STORAGE_KEY = 'quantum_inquiries_data_v1';
 
     /* 대표님·사무실 연락처 (전달 버튼용) */
     const OFFICE_EMAIL = 'armadajr@mensakorea.org';
-    const OFFICE_TEL = '02-6367-0711';
 
     /* 자동 접수 웹 앱 (Google Apps Script): 구글 시트 기록 + 두 분 메일 알림 */
     const QUOTE_WEBHOOK_URL = 'https://script.google.com/macros/s/AKfycbyt_nOlGl0JDwC4qydUApC0bCn_wjm9qN2KUC1qVr-KNESZ6XeeGqvTCr-g7azZR3lR/exec';
@@ -2662,18 +2656,10 @@
     function saveInquiries(items) {
       try {
         localStorage.setItem(STORAGE_KEY, JSON.stringify(items));
-        refreshCount();
         return true;
       } catch (e) {
-        refreshCount();
         return false;
       }
-    }
-
-    function refreshCount() {
-      const items = loadInquiries();
-      const el = document.getElementById('inquiryCount');
-      if (el) el.innerText = items.length;
     }
 
     function pickChip(group, val, btn) {
@@ -2882,7 +2868,6 @@
       document.getElementById('dpId').textContent = item.id;
       document.getElementById('dpTime').textContent = item.time;
       document.getElementById('dpMail').href = buildMailHref(item, text);
-      document.getElementById('dpTel').href = 'tel:' + OFFICE_TEL;
       document.getElementById('dpText').value = text;
 
       const status = document.getElementById('dpCopyStatus');
@@ -2890,7 +2875,7 @@
       status.textContent = '';
 
       document.getElementById('dpStoreNote').textContent = stored
-        ? '※ 이 앱의 접수 내역에도 저장되었습니다. (아래 [접수 내역 확인])'
+        ? '※ 접수 내용이 이 화면에 저장되었습니다. 자동 접수도 그대로 발송됩니다.'
         : '※ 보기 전용 링크에서는 접수 내역이 기기에 저장되지 않지만, 자동 접수는 그대로 발송됩니다.';
 
       const panel = document.getElementById('deliveryPanel');
@@ -3010,39 +2995,10 @@
       document.getElementById('quote-section').scrollIntoView({ behavior: 'smooth', block: 'start' });
     }
 
-    function openAdminModal() {
-      const list = loadInquiries();
-      const box = document.getElementById('adminListContent');
-      if (list.length === 0) {
-        box.innerHTML = '<p style="color: var(--text-muted); font-size: 0.9rem; text-align: center; padding: 20px 0;">아직 접수된 문의가 없습니다.</p>';
-      } else {
-        box.innerHTML = list.map(item => `
-          <div style="background: var(--bg-subtle); padding: 12px; border-radius: 8px; margin-bottom: 10px; font-size: 0.85rem; line-height: 1.5; border: 1px solid var(--border);">
-            <div style="display: flex; justify-content: space-between; font-weight: 700; margin-bottom: 4px;">
-              <span>${item.id} · ${item.name} (${item.phone})</span>
-              <span style="color: var(--primary-accent);">${item.status}</span>
-            </div>
-            <div style="color: var(--text-muted);">[${item.target}] ${item.purpose}</div>
-            <div style="margin-top: 2px;">📍 ${item.address}</div>
-            ${item.memo !== '특이사항 없음' ? `<div style="color: #64748b; margin-top: 2px;">💬 ${item.memo}</div>` : ''}
-            <div style="font-size: 0.75rem; color: var(--text-light); margin-top: 4px;">접수시각: ${item.time}</div>
-          </div>
-        `).join('');
-      }
-      document.getElementById('adminModal').classList.add('open');
-    }
-
-    function closeAdminModal() {
-      document.getElementById('adminModal').classList.remove('open');
-    }
-
     window.addEventListener('DOMContentLoaded', () => {
-      refreshCount();
       /* 정적 href 유지(탭 시 기본 동작 보장) + 내용은 제출 시 채움 */
       const mail = document.getElementById('dpMail');
-      const tel = document.getElementById('dpTel');
       if (mail) mail.href = 'mailto:' + OFFICE_EMAIL;
-      if (tel) tel.href = 'tel:' + OFFICE_TEL;
     });
   </script>
 
