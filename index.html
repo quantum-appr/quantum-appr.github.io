@@ -1734,26 +1734,6 @@
       }
     }
   
-/* Portfolio: restrained color hierarchy, differentiated by appraisal type */
-#portfolio-section .pf-stats{background:#294563;border-color:#294563;border-radius:12px;}
-#portfolio-section .pf-stat{background:#102a4a;padding:17px 8px;}
-#portfolio-section .pf-stat-num{color:#fff;}
-#portfolio-section .pf-stat:first-child .pf-stat-num,
-#portfolio-section .pf-stat:last-child .pf-stat-num{color:#ecd09a;}
-#portfolio-section .pf-stat-label{color:#d6e1ee;}
-#portfolio-section .case-card{--case-accent:#214871;--case-tint:#eaf0f7;--case-line:#b8cde2;border-color:var(--case-line);}
-#portfolio-section .case-card:nth-child(2),
-#portfolio-section .case-card:nth-child(4){--case-accent:#295951;--case-tint:#e9f3ef;--case-line:#bfd6cc;}
-#portfolio-section .case-card:nth-child(3),
-#portfolio-section .case-card:nth-child(5){--case-accent:#785726;--case-tint:#f7f0e3;--case-line:#dfcfae;}
-#portfolio-section .case-top{background:var(--case-tint);border-bottom:1px solid var(--case-line);border-top:3px solid var(--case-accent);}
-#portfolio-section .case-no{color:var(--case-accent);}
-#portfolio-section .case-kind{background:#fff;color:var(--case-accent);border:1px solid var(--case-line);}
-#portfolio-section .case-title{color:var(--case-accent);}
-#portfolio-section .case-row dd.hl{color:var(--case-accent);}
-#portfolio-section .case-row:last-child dd{color:var(--case-accent);}
-#portfolio-section .case-card:hover{border-color:var(--case-accent);}
-
 </style>
   <style>
     /* ── 모바일: 좌측 메뉴 → 상단 탭 줄 (맨 마지막에 두어 확실히 덮어쓰기) ── */
@@ -2374,6 +2354,43 @@ footer.container{font-size:.86rem;line-height:1.8;}
 footer p{overflow-wrap:anywhere;}
 @media(max-width:760px){.review-grid{grid-auto-rows:auto;}.services-list{grid-auto-rows:auto;}.service-item{padding:18px 16px;}}
 @media(max-width:480px){.case-kind{font-size:.79rem;}.quote-box .chip{min-height:38px;font-size:.87rem;padding:7px 10px;}.quote-box .input-control{font-size:1rem;}.loc-details .loc-v{font-size:.96rem;}}
+
+/* Service and portfolio: coordinated navy, slate and muted gold */
+[data-page="services"] .services-list{gap:16px;align-items:stretch;}
+[data-page="services"] .service-item{padding:0;overflow:hidden;border:1px solid #cbd6e1;border-radius:12px;background:#fff;display:flex;flex-direction:column;}
+[data-page="services"] .service-item::before{display:none;}
+[data-page="services"] .service-item h4{display:flex;align-items:center;min-height:76px;padding:17px 20px;margin:0;background:#102a4a;color:#fff;border-bottom:3px solid #b49b6d;line-height:1.5;letter-spacing:-.35px;font-size:1.16rem;}
+[data-page="services"] .service-item:nth-child(2) h4,
+[data-page="services"] .service-item:nth-child(3) h4{background:#49647e;}
+[data-page="services"] .service-item p{padding:21px 20px 24px;color:#34475b;line-height:1.82;flex:1;margin:0;}
+#portfolio-section .pf-stats{background:#294563;border-color:#294563;border-radius:12px; margin-bottom:24px;}
+#portfolio-section .pf-stat{background:#102a4a;padding:19px 8px;}
+#portfolio-section .pf-stat-num{color:#fff;}
+#portfolio-section .pf-stat:first-child .pf-stat-num,#portfolio-section .pf-stat:last-child .pf-stat-num{color:#ecd09a;}
+#portfolio-section .pf-stat-label{color:#d6e1ee;}
+#portfolio-section .case-grid{gap:16px;}
+#portfolio-section .case-card{border:1px solid #cbd6e1;background:#fff;border-radius:12px;overflow:hidden;}
+#portfolio-section .case-top{background:#e8eef5;border-bottom:1px solid #cbd6e1;border-top:3px solid #49647e;min-height:48px;padding:9px 16px;}
+#portfolio-section .case-card:nth-child(even) .case-top{background:#f0f3f7;border-top-color:#102a4a;}
+#portfolio-section .case-no{color:#49647e;font-size:.82rem;letter-spacing:1.2px;}
+#portfolio-section .case-kind{background:#fff;color:#102a4a;border:1px solid #cbd6e1;}
+#portfolio-section .case-title{color:#102a4a;font-size:1.16rem;line-height:1.5;margin-bottom:4px;}
+#portfolio-section .case-body{padding:17px 16px 14px;gap:8px;}
+#portfolio-section .case-rows{border-top:1px solid #e2e8ef;padding-top:5px;}
+#portfolio-section .case-row{padding:9px 0;min-width:0;}
+#portfolio-section .case-row dd.hl{color:#49647e;}
+#portfolio-section .case-row:last-child{background:#f6f0e5;border-radius:6px;padding:10px 11px;margin-top:6px;border:1px solid #e6d9bf;gap:6px;}
+#portfolio-section .case-row:last-child dt{color:#705a38;}
+#portfolio-section .case-row:last-child dd{color:#102a4a;font-size:1.12rem;letter-spacing:-.25px;}
+#portfolio-section .case-card:hover{border-color:#8fa5ba;}
+@media(max-width:640px){
+[data-page="services"] .service-item h4{min-height:0;padding:14px 16px;}
+[data-page="services"] .service-item p{padding:16px 16px 19px;}
+#portfolio-section .case-body{padding:14px 14px 12px;}
+#portfolio-section .case-top{padding:8px 14px;}
+#portfolio-section .case-row:last-child dd{font-size:1.06rem;}
+}
+
 </style>
 </head>
 <body>
