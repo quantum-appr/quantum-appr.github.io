@@ -2273,6 +2273,17 @@ header{padding:11px 0;}
 }
 @media(max-width:360px){.phase1-trust strong{font-size:.9rem;}.phase1-trust span{font-size:.69rem;}.phase1-intro .hero-headline{font-size:1.42rem;}}
 </style>
+<style>
+/* equal-width navigation */
+.app-shell .side-nav .sn-list{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:8px;width:100%;align-items:stretch;}
+.app-shell .side-nav .sn-item{width:100%;min-width:0;min-height:41px;height:100%;padding:8px 4px;display:flex;justify-content:center;align-items:center;text-align:center;white-space:normal;line-height:1.35;word-break:keep-all;}
+@media(max-width:899px){
+  .app-shell .side-nav .sn-list{grid-template-columns:repeat(8,minmax(0,1fr));gap:6px;}
+  .app-shell .side-nav .sn-item{grid-column:span 2;min-height:38px;font-size:.84rem;padding:6px 3px;}
+  .app-shell .side-nav .sn-item:nth-child(5){grid-column:2/span 2;}
+}
+@media(max-width:380px){.app-shell .side-nav .sn-item{font-size:.76rem;min-height:40px;padding:5px 2px;}}
+</style>
 </head>
 <body>
 
