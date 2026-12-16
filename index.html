@@ -480,6 +480,18 @@
     .hero-actions .btn.tel-info {
       background: linear-gradient(#ffffff, #f4f7fb);
       border: 1px solid var(--border-strong);
+      flex-direction: column;
+      gap: 2px;
+    }
+    .hero-actions .btn.tel-info .tel-line {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 5px;
+      white-space: nowrap;
+    }
+    .hero-actions .btn.tel-info .lbl {
+      display: inline;
     }
     .hero-actions .tel-num {
       display: block;
@@ -487,6 +499,7 @@
       font-weight: 800;
       color: var(--primary-accent);
       letter-spacing: 0;
+      white-space: nowrap;
     }
     .hero-actions .btn .ico {
       font-size: 1rem;
@@ -2100,6 +2113,13 @@
         padding: 11px 6px;
         font-size: 0.92rem;
       }
+      .hero-actions .btn.tel-info {
+        flex-direction: column;
+        gap: 1px;
+      }
+      .hero-actions .btn.tel-info .tel-line {
+        gap: 4px;
+      }
     }
     @media (max-width: 380px) {
       .hero-actions .btn {
@@ -2262,7 +2282,7 @@ html.quote-only #quote-section{display:block!important}
         <div class="hero-actions">
           <a href="#quote-section" class="btn btn-primary"><span class="ico">📋</span><span class="lbl">1분 빠른 접수</span></a>
           <a href="https://pf.kakao.com/_hxjADX/chat" class="btn btn-kakao"><span class="ico">💬</span><span class="lbl">카카오톡 1:1 상담</span></a>
-          <a href="tel:02-6367-0711" class="btn btn-secondary tel-info" aria-label="전화 02-6367-0711 걸기"><span class="ico">📞</span><span class="lbl">전화 <span class="tel-num">02-6367-0711</span></span></a>
+          <a href="tel:02-6367-0711" class="btn btn-secondary tel-info" aria-label="전화 02-6367-0711 걸기"><span class="tel-line"><span class="ico">📞</span><span class="lbl">전화</span></span><span class="tel-num">02-6367-0711</span></a>
           <a href="https://blog.naver.com/quantum-0711" target="_blank" rel="noopener" class="btn btn-outline"><span class="ico">✍️</span><span class="lbl">공식 블로그</span></a>
         </div>
         <div class="bldg-card">
