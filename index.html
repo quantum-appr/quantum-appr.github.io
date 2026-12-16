@@ -1897,7 +1897,7 @@
       border-radius: var(--radius-lg);
       padding: 16px 16px 15px;
       box-shadow: var(--shadow-sm);
-      margin-top: 22px;
+      margin: 0 0 14px;
       transition: border-color 0.18s, box-shadow 0.18s;
     }
     .selfcheck.has-pick {
@@ -2000,7 +2000,7 @@
       display: flex;
       align-items: flex-start;
       gap: 6px;
-      margin: 12px 0 11px;
+      margin: 12px 0 0;
       font-size: 0.81rem;
       font-weight: 700;
       line-height: 1.5;
@@ -2008,23 +2008,6 @@
       word-break: keep-all;
     }
     .selfcheck.has-pick .sc-result { color: var(--primary-accent); }
-    .sc-cta {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 8px;
-    }
-    .sc-cta .btn {
-      width: 100%;
-      padding: 11px 10px;
-      font-size: 0.84rem;
-      border-radius: 11px;
-    }
-    @media (max-width: 359px) {
-      .sc-cta { grid-template-columns: 1fr; }
-    }
-    @media (min-width: 760px) {
-      .sc-cta { grid-template-columns: repeat(2, minmax(0, 190px)); }
-    }
 
     /* 모바일: 상단 4버튼을 2×2로 접어 첫 화면을 짧게 */
     @media (max-width: 640px) {
@@ -2099,22 +2082,6 @@
         대표 감정평가사가 첫 상담부터 현장 실사, 최종 평가서 검토까지 100% 직접 수행합니다.
       </p>
 
-      <div class="hero-media-grid">
-        <div class="hero-actions">
-          <a href="#quote-section" class="btn btn-primary"><span class="ico">📋</span><span class="lbl">1분 빠른 접수</span></a>
-          <a href="https://pf.kakao.com/_hxjADX/chat" class="btn btn-kakao"><span class="ico">💬</span><span class="lbl">카카오톡 1:1 상담</span></a>
-          <div class="btn btn-secondary tel-info" role="note" aria-label="사무소 전화 02-6367-0711"><span class="ico">📞</span><span class="lbl">사무소 전화 <span class="tel-num">02-6367-0711</span></span></div>
-          <a href="https://blog.naver.com/quantum-0711" target="_blank" rel="noopener" class="btn btn-outline"><span class="ico">✍️</span><span class="lbl">공식 블로그</span></a>
-        </div>
-        <div class="bldg-card">
-          <img src="officia.jpg" alt="광화문 오피시아 빌딩" class="bldg-img">
-          <div class="bldg-meta">
-            <span><strong>광화문오피시아빌딩</strong></span>
-            <a href="#location-section" style="color: var(--primary-accent); text-decoration: none; font-weight: 700;">오시는 길 ›</a>
-          </div>
-        </div>
-      </div>
-
       <!-- 3줄 자가 진단: 내 물건, 감정평가가 유리할까? -->
       <section class="selfcheck" id="selfcheck" aria-labelledby="scTitle">
         <div class="sc-head">
@@ -2136,11 +2103,23 @@
           </button>
         </div>
         <p class="sc-result" id="scResult" role="status" aria-live="polite">1개라도 해당되면, 무료 탁상검토로 절세·실익부터 확인하세요.</p>
-        <div class="sc-cta">
-          <a href="#quote-section" class="btn btn-primary"><span class="ico">📋</span><span class="lbl">1분 무료견적</span></a>
-          <a href="https://pf.kakao.com/_hxjADX/chat" class="btn btn-outline"><span class="ico">💬</span><span class="lbl">카톡 문의</span></a>
-        </div>
       </section>
+
+      <div class="hero-media-grid">
+        <div class="hero-actions">
+          <a href="#quote-section" class="btn btn-primary"><span class="ico">📋</span><span class="lbl">1분 빠른 접수</span></a>
+          <a href="https://pf.kakao.com/_hxjADX/chat" class="btn btn-kakao"><span class="ico">💬</span><span class="lbl">카카오톡 1:1 상담</span></a>
+          <div class="btn btn-secondary tel-info" role="note" aria-label="사무소 전화 02-6367-0711"><span class="ico">📞</span><span class="lbl">사무소 전화 <span class="tel-num">02-6367-0711</span></span></div>
+          <a href="https://blog.naver.com/quantum-0711" target="_blank" rel="noopener" class="btn btn-outline"><span class="ico">✍️</span><span class="lbl">공식 블로그</span></a>
+        </div>
+        <div class="bldg-card">
+          <img src="officia.jpg" alt="광화문 오피시아 빌딩" class="bldg-img">
+          <div class="bldg-meta">
+            <span><strong>광화문오피시아빌딩</strong></span>
+            <a href="#location-section" style="color: var(--primary-accent); text-decoration: none; font-weight: 700;">오시는 길 ›</a>
+          </div>
+        </div>
+      </div>
     </section>
 
     <!-- 대표 감정평가사 소개 (상단 배치) -->
