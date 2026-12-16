@@ -1414,10 +1414,10 @@
       border-bottom: 1px solid #f5e28a;
     }
 
-    /* 오시는 길 버튼: 같은 너비 · 같은 높이 */
+    /* 오시는 길 버튼 (네이버 지도 길찾기 1개) */
     .loc-actions {
       display: grid;
-      grid-template-columns: repeat(2, minmax(0, 1fr));
+      grid-template-columns: 1fr;
       gap: 10px;
       align-items: stretch;
       margin-top: 4px;
@@ -1457,11 +1457,6 @@
     .loc-actions .btn.btn-outline {
       background: linear-gradient(#ffffff, #f4f7fb);
       border: 1.5px solid var(--primary-line);
-    }
-    @media (max-width: 760px) {
-      .loc-actions {
-        grid-template-columns: repeat(2, minmax(0, 1fr));
-      }
     }
     @media (max-width: 460px) {
       .loc-actions {
@@ -2600,9 +2595,6 @@
         <div class="loc-actions">
           <a href="https://map.naver.com/p/search/%EA%B4%91%ED%99%94%EB%AC%B8%EC%98%A4%ED%94%BC%EC%8B%9C%EC%95%84" target="_blank" rel="noopener" class="btn btn-outline">
             🗺️ 네이버 지도 길찾기
-          </a>
-          <a href="tel:02-6367-0711" class="btn btn-primary">
-            📞 사무소 전화 (02-6367-0711)
           </a>
         </div>
       </div>
