@@ -2173,6 +2173,13 @@ body{-webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility}
 .rep-principles .ap-item{flex-direction:row}
 }
 </style>
+<script>if(new URLSearchParams(location.search).get('view')==='quote')document.documentElement.classList.add('quote-only');</script>
+<style>
+html.quote-only header,html.quote-only .side-nav,html.quote-only footer,html.quote-only [data-page]:not([data-page="quote"]){display:none!important}
+html.quote-only .app-shell{display:block!important;padding:0!important;margin:0 auto!important}
+html.quote-only .app-shell > main.container{width:100%!important;max-width:860px!important;margin:0 auto!important;padding:16px!important}
+html.quote-only #quote-section{display:block!important}
+</style>
 </head>
 <body>
 
@@ -3147,6 +3154,7 @@ body{-webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility}
 
     /* 견적 문의 창 닫기: 메인 화면으로 돌아간다 */
     function closeQuoteView() {
+      if (document.documentElement.classList.contains('quote-only')) { location.href='./'; return; }
       var homeBtn = document.querySelector('.sn-item[data-go="home"]');
       if (homeBtn) {
         homeBtn.click();
@@ -3186,7 +3194,7 @@ body{-webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility}
         if (hdr) document.documentElement.style.setProperty('--hdr', hdr.offsetHeight + 'px');
         var cur = document.querySelector('.sn-item.is-on') || nav[0];
         nav.forEach(function (n) { n.classList.toggle('is-on', n === cur); });
-        show(cur.getAttribute('data-go'));
+        show(document.documentElement.classList.contains('quote-only') ? 'quote' : cur.getAttribute('data-go'));
       }
       nav.forEach(function (b) {
         b.addEventListener('click', function () {
