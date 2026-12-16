@@ -3240,8 +3240,14 @@ html.quote-only #quote-section{display:block!important}
       if (document.documentElement.classList.contains('quote-only')) {
         window.close();
         setTimeout(function () {
-          if (history.length > 1) { history.back(); }
-          else { document.getElementById('quote-section').style.setProperty('display','none','important'); var msg=document.createElement('p'); msg.textContent='견적 창이 닫혔습니다. 브라우저 탭을 닫아 주세요.'; msg.style.cssText='text-align:center;padding:32px 16px'; document.body.appendChild(msg); }
+          if (document.getElementById('quoteClosedNotice')) return;
+          document.querySelector('.app-shell').style.setProperty('display','none','important');
+          var msg=document.createElement('p');
+          msg.id='quoteClosedNotice';
+          msg.setAttribute('role','status');
+          msg.textContent='견적 창이 닫혔습니다. 브라우저 탭을 닫아 주세요.';
+          msg.style.cssText='text-align:center;padding:32px 16px';
+          document.body.appendChild(msg);
         }, 150);
         return;
       }
