@@ -1099,7 +1099,8 @@
       margin-bottom: 20px;
     }
 
-    /* Service Cards (상지 스타일: 언제 필요한지 명확히 제시) */
+    /* Service Cards (restored from pre-phase1 backup) */
+    [data-page="services"]{--border:#dbe4ef;}
     .services-list {
       display: grid;
       grid-template-columns: repeat(2, 1fr);
@@ -2310,12 +2311,7 @@ header{padding:11px 0;}
 </style>
 <style>
 /* Shared secondary-page design system */
-.service-item,.case-card,.review-card,.faq-item,.loc-card,.quote-box{background:#fff;border:1px solid #dce3ec;border-radius:12px;box-shadow:none;}
-.services-list{align-items:stretch;gap:12px;grid-auto-rows:1fr;}
-.service-item{padding:22px 20px;position:relative;}
-.service-item::before{content:"";display:block;width:30px;height:3px;background:#15385f;border-radius:2px;margin-bottom:13px;}
-.service-item h4{color:#102a4a;font-size:1.16rem;line-height:1.5;margin-bottom:10px;}
-.service-item p{line-height:1.8;}
+.case-card,.review-card,.faq-item,.loc-card,.quote-box{background:#fff;border:1px solid #dce3ec;border-radius:12px;box-shadow:none;}
 .pf-more{background:#15385f;color:#fff;border:1px solid #15385f;border-radius:9px;box-shadow:none;min-height:52px;padding:13px 16px;}
 .pf-more:hover{background:#102a4a;color:#fff;border-color:#102a4a;}
 .case-top{background:#102a4a;min-height:44px;}
@@ -2352,17 +2348,10 @@ header{padding:11px 0;}
 .quote-box .quote-footer-notice{color:#52657a;}
 footer.container{font-size:.86rem;line-height:1.8;}
 footer p{overflow-wrap:anywhere;}
-@media(max-width:760px){.review-grid{grid-auto-rows:auto;}.services-list{grid-auto-rows:auto;}.service-item{padding:18px 16px;}}
+@media(max-width:760px){.review-grid{grid-auto-rows:auto;}}
 @media(max-width:480px){.case-kind{font-size:.79rem;}.quote-box .chip{min-height:38px;font-size:.87rem;padding:7px 10px;}.quote-box .input-control{font-size:1rem;}.loc-details .loc-v{font-size:.96rem;}}
 
-/* Service and portfolio: coordinated navy, slate and muted gold */
-[data-page="services"] .services-list{gap:16px;align-items:stretch;}
-[data-page="services"] .service-item{padding:0;overflow:hidden;border:1px solid #cbd6e1;border-radius:12px;background:#fff;display:flex;flex-direction:column;}
-[data-page="services"] .service-item::before{display:none;}
-[data-page="services"] .service-item h4{display:flex;align-items:center;min-height:76px;padding:17px 20px;margin:0;background:#102a4a;color:#fff;border-bottom:3px solid #b49b6d;line-height:1.5;letter-spacing:-.35px;font-size:1.16rem;}
-[data-page="services"] .service-item:nth-child(2) h4,
-[data-page="services"] .service-item:nth-child(3) h4{background:#49647e;}
-[data-page="services"] .service-item p{padding:21px 20px 24px;color:#34475b;line-height:1.82;flex:1;margin:0;}
+/* Portfolio: coordinated navy, slate and muted gold */
 #portfolio-section .pf-stats{background:#294563;border-color:#294563;border-radius:12px; margin-bottom:24px;}
 #portfolio-section .pf-stat{background:#102a4a;padding:19px 8px;}
 #portfolio-section .pf-stat-num{color:#fff;}
@@ -2384,8 +2373,6 @@ footer p{overflow-wrap:anywhere;}
 #portfolio-section .case-row:last-child dd{color:#102a4a;font-size:1.12rem;letter-spacing:-.25px;}
 #portfolio-section .case-card:hover{border-color:#8fa5ba;}
 @media(max-width:640px){
-[data-page="services"] .service-item h4{min-height:0;padding:14px 16px;}
-[data-page="services"] .service-item p{padding:16px 16px 19px;}
 #portfolio-section .case-body{padding:14px 14px 12px;}
 #portfolio-section .case-top{padding:8px 14px;}
 #portfolio-section .case-row:last-child dd{font-size:1.06rem;}
@@ -2686,18 +2673,22 @@ footer p{overflow-wrap:anywhere;}
 
       <div class="services-list">
         <div class="service-item">
+          <div class="service-item-icon">⚖️</div>
           <h4>상속·증여 시가 감정평가</h4>
           <p>상속세·증여세 신고 시 국세청 시가 인정 기준 충족. 유사매매사례가액 불일치로 인한 추징 세액을 예방하고 합리적인 절세 근거를 마련합니다.</p>
         </div>
         <div class="service-item">
+          <div class="service-item-icon">🏢</div>
           <h4>법인 자산재평가 & 현물출자</h4>
           <p>재무구조 개선 및 부채비율 감소를 위한 토지·건물 공정가치 재평가. 감사인이 엄격하게 확인할 공인된 근거를 평가서에 담습니다.</p>
         </div>
         <div class="service-item">
+          <div class="service-item-icon">💼</div>
           <h4>영업권·특허권·무형자산 평가</h4>
           <p>개인사업자의 법인전환 시 영업권 평가부터 가지급금 정리, 특허권 가치평가까지 법적 효력을 갖춘 객관적인 가액을 도출합니다.</p>
         </div>
         <div class="service-item">
+          <div class="service-item-icon">🏬</div>
           <h4>상업용 부동산 & 담보·매매 평가</h4>
           <p>꼬마빌딩, 상가, 오피스텔의 임대수익률을 분석하고 권리관계를 정밀하게 조사하며, 특수관계인 간 거래에서는 부당행위계산부인을 피할 수 있는 시가를 산출합니다.</p>
         </div>
