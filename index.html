@@ -711,6 +711,47 @@
       display: inline-block;
       margin-bottom: 8px;
     }
+    .quote-top-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 8px 12px;
+      margin-bottom: 10px;
+    }
+    .quote-top-bar .quote-top-tag { margin-bottom: 0; }
+    .quote-close {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 4px;
+      margin-left: auto;
+      padding: 7px 14px;
+      border: 1px solid var(--border-strong);
+      border-radius: var(--radius-full);
+      background: #fff;
+      color: var(--text-main);
+      font-family: inherit;
+      font-size: 0.94rem;
+      font-weight: 800;
+      line-height: 1.3;
+      cursor: pointer;
+      box-shadow: 0 1px 2px rgba(14, 42, 74, 0.08);
+      transition: background 0.15s, border-color 0.15s, color 0.15s;
+    }
+    .quote-close:hover {
+      background: var(--bg-subtle);
+      border-color: var(--primary-line);
+      color: var(--primary-accent);
+    }
+    .quote-close:focus-visible {
+      outline: 2px solid var(--border-focus);
+      outline-offset: 2px;
+    }
+    @media (max-width: 420px) {
+      .quote-box { padding: 20px 16px; }
+      .quote-close { padding: 6px 12px; font-size: 0.92rem; }
+    }
     .quote-headline {
       font-size: 1.45rem;
       font-weight: 800;
@@ -2189,8 +2230,11 @@
     </section>
 
     <!-- 1-Minute Quote Form (사용자가 가장 공들인 핵심 창) -->
-    <section id="quote-section" class="quote-box" data-page="quote">
-      <span class="quote-top-tag">1분 빠른 접수</span>
+    <section id="quote-section" class="quote-box" data-page="quote" aria-label="물건 주소로 사전 검토 및 예상 견적 문의">
+      <div class="quote-top-bar">
+        <span class="quote-top-tag">1분 빠른 접수</span>
+        <button type="button" class="quote-close" onclick="closeQuoteView()" aria-label="견적 문의 창 닫기">✕ 닫기</button>
+      </div>
       <h2 class="quote-headline">📋 물건 주소로 사전 검토 & 예상 견적 문의</h2>
       <p class="quote-subtext">평가 대상 주소와 목적을 남겨주시면, 담당 평가사가 사전 공적장부 검토 후 수수료와 평가실익을 안내해 드립니다.</p>
 
@@ -2307,6 +2351,7 @@
 
         <p class="dp-note" id="dpStoreNote"></p>
         <button type="button" class="dp-reset" onclick="resetInquiryForm()">새 문의 작성하기</button>
+        <button type="button" class="dp-reset dp-close" onclick="closeQuoteView()">✕ 창 닫기</button>
       </div>
 
     </section>
@@ -2987,6 +3032,19 @@
       document.getElementById('quote-section').scrollIntoView({ behavior: 'smooth', block: 'start' });
     }
 
+    /* 견적 문의 창 닫기: 메인 화면으로 돌아간다 */
+    function closeQuoteView() {
+      var homeBtn = document.querySelector('.sn-item[data-go="home"]');
+      if (homeBtn) {
+        homeBtn.click();
+        return;
+      }
+      document.querySelectorAll('[data-page]').forEach(function (p) {
+        p.classList.toggle('is-active', p.getAttribute('data-page') === 'home');
+      });
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
     window.addEventListener('DOMContentLoaded', () => {
       /* 정적 href 유지(탭 시 기본 동작 보장) + 내용은 제출 시 채움 */
       const mail = document.getElementById('dpMail');
@@ -3054,6 +3112,11 @@
         if (resizeTimer) clearTimeout(resizeTimer);
         resizeTimer = setTimeout(sync, 200);
       }, { passive: true });
+      document.addEventListener('keydown', function (e) {
+        if (e.key !== 'Escape') return;
+        var quote = document.querySelector('[data-page="quote"]');
+        if (quote && quote.classList.contains('is-active')) closeQuoteView();
+      });
       sync();
     })();
   </script>
