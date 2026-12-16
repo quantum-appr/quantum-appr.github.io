@@ -593,11 +593,20 @@
       display: flex;
       flex-direction: column;
     }
+    .bldg-gallery {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 3px;
+      aspect-ratio: 2.15 / 1;
+      width: 100%;
+      overflow: hidden;
+      background: #fff;
+    }
     .bldg-img {
       width: 100%;
-      height: 230px;
-      min-height: 230px;
-      flex: 1 1 auto;
+      height: 100%;
+      min-width: 0;
+      min-height: 0;
       object-fit: cover;
       display: block;
     }
@@ -2249,7 +2258,10 @@ body{-webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility}
           <a href="https://blog.naver.com/quantum-0711" target="_blank" rel="noopener" class="btn btn-outline"><span class="ico">✍️</span><span class="lbl">공식 블로그</span></a>
         </div>
         <div class="bldg-card">
-          <img src="officia.jpg" alt="광화문 오피시아 빌딩" class="bldg-img">
+          <div class="bldg-gallery" aria-label="광화문 오피시아빌딩 외관 및 정문">
+            <img src="officia-exterior.webp" alt="광화문 오피시아빌딩 외관" class="bldg-img" width="960" height="909">
+            <img src="officia-entrance.webp" alt="광화문 오피시아빌딩 정문 입구" class="bldg-img" width="615" height="540">
+          </div>
           <div class="bldg-meta">
             <span><strong>광화문오피시아빌딩</strong></span>
             <a href="#location-section" style="color: var(--primary-accent); text-decoration: none; font-weight: 700;">오시는 길 ›</a>
