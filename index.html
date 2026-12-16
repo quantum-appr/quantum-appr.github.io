@@ -2217,9 +2217,11 @@ header{padding:11px 0;}
 .phase1-kicker{font-size:.9rem;font-weight:700;line-height:1.6;color:#bfd1e5;margin:0 0 12px;letter-spacing:.015em;}
 .phase1-intro .hero-headline{color:#fff;font-size:clamp(1.7rem,3.4vw,2.45rem);line-height:1.4;letter-spacing:-.055em;margin:0 0 10px;}
 .phase1-sub{color:#e0e9f4;font-size:1rem;line-height:1.7;}
-.phase1-trust{display:grid;grid-template-columns:1fr 1fr 1.2fr;border-top:1px solid #3a526e;margin-top:20px;padding-top:17px;}
+.phase1-trust{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));border-top:1px solid #3a526e;margin-top:20px;padding-top:17px;}
 .phase1-trust>div{min-width:0;padding:0 15px;display:flex;flex-direction:column;gap:4px;}
 .phase1-trust>div:first-child{padding-left:0;}
+.phase1-trust>div:last-child{padding-right:0;}
+.phase1-trust strong,.phase1-trust span{overflow-wrap:break-word;word-break:keep-all;}
 .phase1-trust>div+div{border-left:1px solid #3a526e;}
 .phase1-trust strong{font-size:1.36rem;font-weight:800;letter-spacing:-.035em;line-height:1.35;}
 .phase1-trust span{color:#c7d6e8;font-size:.83rem;line-height:1.45;}
@@ -2255,7 +2257,7 @@ header{padding:11px 0;}
   .phase1-kicker{font-size:.78rem;margin-bottom:9px;}
   .phase1-intro .hero-headline{font-size:1.64rem;line-height:1.38;}
   .phase1-sub{font-size:.9rem;}
-  .phase1-trust{gap:0;margin-top:15px;padding-top:14px;grid-template-columns:1fr 1fr 1.28fr;}
+  .phase1-trust{gap:0;margin-top:15px;padding-top:14px;grid-template-columns:repeat(3,minmax(0,1fr));}
   .phase1-trust>div{padding:0 8px;}
   .phase1-trust strong{font-size:1rem;}
   .phase1-trust span{font-size:.73rem;}
