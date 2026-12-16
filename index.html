@@ -2190,6 +2190,11 @@ html.quote-only #quote-section{display:block!important}
 .bldg-card .bldg-meta{padding:0;border:0;font-size:.85rem;gap:10px;flex-wrap:wrap;}
 @media(max-width:560px){.bldg-card{margin-top:22px;padding:12px;}.bldg-card .bldg-gallery{height:150px;gap:6px;}}
 </style>
+<style>
+.bldg-card .bldg-gallery{display:flex;justify-content:center;align-items:center;aspect-ratio:auto;height:auto;max-width:100%;gap:14px;padding:4px 0;overflow:visible;}
+.bldg-card .bldg-img{width:auto;height:clamp(100px,23vw,220px);max-width:47%;object-fit:contain;object-position:center;border-radius:6px;}
+@media(max-width:560px){.bldg-card .bldg-gallery{gap:8px;height:auto;}.bldg-card .bldg-img{height:auto;width:46%;max-height:160px;object-fit:contain;}}
+</style>
 </head>
 <body>
 
