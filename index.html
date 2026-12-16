@@ -2284,6 +2284,29 @@ header{padding:11px 0;}
 }
 @media(max-width:380px){.app-shell .side-nav .sn-item{font-size:.76rem;min-height:40px;padding:5px 2px;}}
 </style>
+<style>
+/* Match the representative profile to the main-page visual system */
+.appraiser-hero.rep-hero{background:#102a4a;border:1px solid #15375f;border-radius:16px;box-shadow:none;}
+.appraiser-hero.rep-hero::after{display:none;}
+.rep-hero .sec-tag{color:#bfd1e5;}
+.rep-hero .award-pill{background:#fff0c7;color:#71551c;border:1px solid #d6bd82;box-shadow:none;}
+.rep-intro{color:#e0e9f4;}
+.rep-career{border-top-color:#3a526e;gap:0;grid-template-columns:repeat(3,minmax(0,1fr));}
+.rep-career>div{padding:0 15px;}
+.rep-career>div:first-child{padding-left:0;}
+.rep-career>div:last-child{padding-right:0;}
+.rep-career>div+div{padding-left:15px;border-left-color:#3a526e;}
+.rep-career strong{font-size:1.56rem;line-height:1.35;}
+.rep-career .rep-abbr{font-size:1.13rem;line-height:1.8;word-break:keep-all;}
+.rep-career>div>span{color:#c7d6e8;}
+.rep-credential,.rep-principles .ap-item{border:1px solid var(--border);border-radius:12px;box-shadow:none;}
+@media(max-width:680px){
+  .appraiser-hero.rep-hero{border-radius:13px;padding:22px 16px;}
+  .rep-career{grid-template-columns:1fr 1fr;gap:14px 0;}
+  .rep-career>div:last-child{grid-column:1/-1;padding:12px 0 0;border-left:0;border-top:1px solid #3a526e;}
+  .rep-career strong{font-size:1.35rem;}
+}
+</style>
 </head>
 <body>
 
@@ -2397,7 +2420,7 @@ header{padding:11px 0;}
               <h2 class="appraiser-name">김준영 감정평가사</h2>
               <span class="appraiser-title-sub">퀀텀 감정평가사사무소 대표</span>
             </div>
-            <span class="award-pill">🏆 서울시장 표창 수상</span>
+            <span class="award-pill">서울시장 표창 수상</span>
           </div>
           <p class="rep-intro">첫 상담부터 현장 조사, 감정평가서 작성과 검토까지 대표 감정평가사가 직접 수행합니다.</p>
           <div class="rep-career">
