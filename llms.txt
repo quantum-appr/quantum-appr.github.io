@@ -47,3 +47,12 @@
 ## 문의 방법
 
 물건 종류(아파트·주택, 상가·꼬마빌딩, 토지·임야, 공장·창고, 영업권·특허권 등), 물건 주소, 평가 목적을 남기면 담당 평가사가 공적장부를 사전 검토한 뒤 예상 수수료와 평가실익을 안내한다. 1분 무료견적 페이지에서 접수하거나, 전화·카카오톡·이메일로 문의할 수 있다.
+
+## 분야별 전문 서비스 안내
+- [상속 감정평가](https://quantum-appr.github.io/inheritance/)
+- [증여 감정평가](https://quantum-appr.github.io/gift/)
+- [영업권·무형자산 감정평가](https://quantum-appr.github.io/goodwill/)
+- [법인전환 감정평가](https://quantum-appr.github.io/corporate/)
+- [법인 자산재평가 감정평가](https://quantum-appr.github.io/revaluation/)
+- [상업용 부동산 감정평가](https://quantum-appr.github.io/commercial/)
+- [토지보상 감정평가](https://quantum-appr.github.io/land-compensation/)
