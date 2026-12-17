@@ -2414,7 +2414,27 @@ footer p{overflow-wrap:anywhere;}
 #portfolio-section .case-metric:last-child dd{font-size:1.35rem;}
 }
 </style>
-<style>.seo-service-links{margin-top:20px;padding:14px 0 0;border-top:1px solid var(--border);color:var(--text-main)}.seo-service-links strong{font-size:.91rem}.seo-service-links div{display:flex;flex-wrap:wrap;gap:8px;margin-top:8px}.seo-service-links a{font-size:.84rem;font-weight:700;color:var(--primary-accent);text-decoration:none;border:1px solid var(--border);background:#fff;padding:7px 11px;border-radius:8px}.seo-service-links a:hover,.seo-service-links a:focus-visible{text-decoration:underline}</style>
+<style>
+.seo-service-links{margin-top:24px;padding:20px 0 0;border-top:1px solid var(--border);color:var(--text-main)}
+.seo-service-links strong{display:block;font-size:1.12rem;font-weight:800;margin-bottom:12px}
+.seo-service-links div{display:grid;grid-template-columns:repeat(8,minmax(0,1fr));gap:12px}
+.seo-service-links a{grid-column:span 2;display:flex;justify-content:space-between;align-items:center;gap:10px;min-width:0;min-height:82px;padding:14px 16px;border:1px solid #b9c5d0;border-radius:12px;background:#f0f1f3;color:#0e2a4a;font-size:.94rem;line-height:1.45;font-weight:750;text-decoration:none;word-break:keep-all;overflow-wrap:anywhere;box-shadow:0 3px 0 #cbd3dc;transition:transform .15s,box-shadow .15s,filter .15s}
+.seo-service-links a::after{content:"›";display:flex;flex:0 0 29px;width:29px;height:29px;align-items:center;justify-content:center;border-radius:50%;background:#0e2a4a;color:#fff;font-size:1.5rem;line-height:1;padding-bottom:2px}
+.seo-service-links a:nth-child(1),.seo-service-links a:nth-child(4){background:#0e2a4a;color:#fff;border-color:#0e2a4a;box-shadow:0 3px 0 #09203a}
+.seo-service-links a:nth-child(1)::after,.seo-service-links a:nth-child(4)::after{background:#fff;color:#0e2a4a}
+.seo-service-links a:nth-child(2),.seo-service-links a:nth-child(5){background:#526b80;color:#fff;border-color:#526b80;box-shadow:0 3px 0 #3f5263}
+.seo-service-links a:nth-child(2)::after,.seo-service-links a:nth-child(5)::after{background:#fff;color:#526b80}
+.seo-service-links a:nth-child(3),.seo-service-links a:nth-child(7){background:#e4d5b5;color:#493918;border-color:#b69a65;box-shadow:0 3px 0 #b69a65}
+.seo-service-links a:nth-child(3)::after,.seo-service-links a:nth-child(7)::after{background:#67522d;color:#fff}
+.seo-service-links a:nth-child(5){grid-column:2/span 2}
+.seo-service-links a:hover,.seo-service-links a:focus-visible{text-decoration:none;filter:brightness(1.06);transform:translateY(-2px);box-shadow:0 5px 0 #a9b4bf}
+.seo-service-links a:focus-visible{outline:3px solid #b69a65;outline-offset:3px}
+.seo-service-links a:active{transform:translateY(2px);box-shadow:0 1px 0 #a9b4bf}
+@media(max-width:900px){.seo-service-links div{grid-template-columns:repeat(4,minmax(0,1fr))}.seo-service-links a:nth-child(5){grid-column:span 2}.seo-service-links a:nth-child(7){grid-column:2/span 2}}
+@media(max-width:480px){.seo-service-links a{padding:10px 11px;gap:6px;min-height:86px;font-size:.88rem}.seo-service-links a::after{flex-basis:24px;width:24px;height:24px;font-size:1.3rem}}
+@media(max-width:340px){.seo-service-links div{grid-template-columns:1fr}.seo-service-links a,.seo-service-links a:nth-child(5),.seo-service-links a:nth-child(7){grid-column:1}.seo-service-links a{min-height:64px}}
+@media(prefers-reduced-motion:reduce){.seo-service-links a{transition:none}}
+</style>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebSite","@id":"https://quantum-appr.github.io/#website","name":"퀀텀 감정평가사사무소","url":"https://quantum-appr.github.io/","inLanguage":"ko"}</script>
 </head>
 <body>
