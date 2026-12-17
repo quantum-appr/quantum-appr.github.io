@@ -2417,22 +2417,20 @@ footer p{overflow-wrap:anywhere;}
 <style>
 .seo-service-links{margin-top:24px;padding:20px 0 0;border-top:1px solid var(--border);color:var(--text-main)}
 .seo-service-links strong{display:block;font-size:1.12rem;font-weight:800;margin-bottom:12px}
-.seo-service-links div{display:grid;grid-template-columns:repeat(8,minmax(0,1fr));gap:12px}
-.seo-service-links a{grid-column:span 2;display:flex;justify-content:space-between;align-items:center;gap:10px;min-width:0;min-height:82px;padding:14px 16px;border:1px solid #b9c5d0;border-radius:12px;background:#f0f1f3;color:#0e2a4a;font-size:.94rem;line-height:1.45;font-weight:750;text-decoration:none;word-break:keep-all;overflow-wrap:anywhere;box-shadow:0 3px 0 #cbd3dc;transition:transform .15s,box-shadow .15s,filter .15s}
-.seo-service-links a::after{content:"›";display:flex;flex:0 0 29px;width:29px;height:29px;align-items:center;justify-content:center;border-radius:50%;background:#0e2a4a;color:#fff;font-size:1.5rem;line-height:1;padding-bottom:2px}
-.seo-service-links a:nth-child(1),.seo-service-links a:nth-child(4){background:#0e2a4a;color:#fff;border-color:#0e2a4a;box-shadow:0 3px 0 #09203a}
-.seo-service-links a:nth-child(1)::after,.seo-service-links a:nth-child(4)::after{background:#fff;color:#0e2a4a}
-.seo-service-links a:nth-child(2),.seo-service-links a:nth-child(5){background:#526b80;color:#fff;border-color:#526b80;box-shadow:0 3px 0 #3f5263}
-.seo-service-links a:nth-child(2)::after,.seo-service-links a:nth-child(5)::after{background:#fff;color:#526b80}
-.seo-service-links a:nth-child(3),.seo-service-links a:nth-child(7){background:#e4d5b5;color:#493918;border-color:#b69a65;box-shadow:0 3px 0 #b69a65}
-.seo-service-links a:nth-child(3)::after,.seo-service-links a:nth-child(7)::after{background:#67522d;color:#fff}
-.seo-service-links a:nth-child(5){grid-column:2/span 2}
-.seo-service-links a:hover,.seo-service-links a:focus-visible{text-decoration:none;filter:brightness(1.06);transform:translateY(-2px);box-shadow:0 5px 0 #a9b4bf}
+.seo-service-links div{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.seo-service-links a{position:relative;display:flex;align-items:center;gap:12px;min-width:0;min-height:76px;padding:14px 16px 14px 30px;border:1.5px solid #cbd5e1;border-radius:12px;background:#ffffff;color:#0e2a4a;font-size:1.02rem;line-height:1.4;font-weight:750;letter-spacing:-.01em;text-decoration:none;word-break:keep-all;overflow-wrap:break-word;box-shadow:0 3px 0 #dce3ec;transition:transform .15s,box-shadow .15s,background-color .15s,border-color .15s}
+.seo-service-links a::before{content:"";position:absolute;left:14px;top:50%;transform:translateY(-50%);width:4px;height:32px;border-radius:2px;background:#0e2a4a}
+.seo-service-links a::after{content:"\203A";display:flex;flex:0 0 28px;width:28px;height:28px;margin-left:auto;align-items:center;justify-content:center;border-radius:50%;background:#eef2f6;color:#0e2a4a;font-size:1.4rem;line-height:1;padding-bottom:2px}
+.seo-service-links a.seo-quote-cta{background:#0e2a4a;border-color:#0e2a4a;color:#ffffff;font-weight:800;box-shadow:0 3px 0 #091b30}
+.seo-service-links a.seo-quote-cta::before{display:none}
+.seo-service-links a.seo-quote-cta::after{background:#c9a96e;color:#0e2a4a}
+.seo-service-links a:hover,.seo-service-links a:focus-visible{text-decoration:none;background:#f8fafc;border-color:#9fb0c2;transform:translateY(-2px);box-shadow:0 5px 0 #ccd6e2}
+.seo-service-links a.seo-quote-cta:hover,.seo-service-links a.seo-quote-cta:focus-visible{background:#123359;border-color:#123359;box-shadow:0 5px 0 #091b30}
 .seo-service-links a:focus-visible{outline:3px solid #b69a65;outline-offset:3px}
-.seo-service-links a:active{transform:translateY(2px);box-shadow:0 1px 0 #a9b4bf}
-@media(max-width:900px){.seo-service-links div{grid-template-columns:repeat(4,minmax(0,1fr))}.seo-service-links a:nth-child(5){grid-column:span 2}.seo-service-links a:nth-child(7){grid-column:2/span 2}}
-@media(max-width:480px){.seo-service-links a{padding:10px 11px;gap:6px;min-height:86px;font-size:.88rem}.seo-service-links a::after{flex-basis:24px;width:24px;height:24px;font-size:1.3rem}}
-@media(max-width:340px){.seo-service-links div{grid-template-columns:1fr}.seo-service-links a,.seo-service-links a:nth-child(5),.seo-service-links a:nth-child(7){grid-column:1}.seo-service-links a{min-height:64px}}
+.seo-service-links a:active{transform:translateY(2px);box-shadow:0 1px 0 #ccd6e2}
+.seo-service-links a.seo-quote-cta:active{box-shadow:0 1px 0 #091b30}
+@media(max-width:480px){.seo-service-links div{gap:10px}.seo-service-links a{gap:8px;min-height:68px;padding:12px 12px 12px 26px;font-size:.92rem;line-height:1.35}.seo-service-links a::before{left:11px;width:3px;height:26px}.seo-service-links a::after{flex-basis:24px;width:24px;height:24px;font-size:1.25rem}}
+@media(max-width:340px){.seo-service-links div{grid-template-columns:minmax(0,1fr)}.seo-service-links a{min-height:60px;padding:12px 14px 12px 26px;font-size:.95rem}}
 @media(prefers-reduced-motion:reduce){.seo-service-links a{transition:none}}
 </style>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebSite","@id":"https://quantum-appr.github.io/#website","name":"퀀텀 감정평가사사무소","url":"https://quantum-appr.github.io/","inLanguage":"ko"}</script>
@@ -2754,7 +2752,7 @@ footer p{overflow-wrap:anywhere;}
           <p>꼬마빌딩, 상가, 오피스텔의 임대수익률을 분석하고 권리관계를 정밀하게 조사하며, 특수관계인 간 거래에서는 부당행위계산부인을 피할 수 있는 시가를 산출합니다.</p>
         </div>
       </div>
-    <nav class="seo-service-links" aria-label="감정평가 분야별 상세 안내"><strong>분야별 상세 안내</strong><div><a href="/inheritance/">상속 감정평가</a><a href="/gift/">증여 감정평가</a><a href="/goodwill/">영업권·무형자산 감정평가</a><a href="/corporate/">법인전환 감정평가</a><a href="/revaluation/">법인 자산재평가 감정평가</a><a href="/commercial/">상업용 부동산 감정평가</a><a href="/land-compensation/">토지보상 감정평가</a></div></nav>
+    <nav class="seo-service-links" aria-label="감정평가 분야별 상세 안내"><strong>분야별 상세 안내</strong><div><a href="/inheritance/">상속 감정평가</a><a href="/gift/">증여 감정평가</a><a href="/goodwill/">영업권·무형자산 감정평가</a><a href="/corporate/">법인전환 감정평가</a><a href="/revaluation/">법인 자산재평가 감정평가</a><a href="/commercial/">상업용 부동산 감정평가</a><a href="/land-compensation/">토지보상 감정평가</a><a href="/quote.html" class="seo-quote-cta">1분 무료견적 신청</a></div></nav>
     </section>
 
     <!-- FAQ: 고객이 가장 많이 묻는 질문 (아코디언 — 접힌 답변도 본문에 있어 검색·AI가 읽음) -->
