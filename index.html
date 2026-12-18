@@ -784,6 +784,7 @@
     .form-group {
       margin-bottom: 20px;
     }
+    #quoteAddressFields[hidden], #quoteIntangibleFields[hidden], #quoteValidationStatus[hidden] { display: none; }
     .form-label {
       display: block;
       font-size: 1rem;
@@ -2615,7 +2616,7 @@ footer p{overflow-wrap:anywhere;}
     </section>
 
     <!-- 1-Minute Quote Form (사용자가 가장 공들인 핵심 창) -->
-    <section id="quote-section" class="quote-box" data-page="quote" aria-label="물건 주소로 사전 검토 및 예상 견적 문의">
+    <section id="quote-section" class="quote-box" data-page="quote" aria-label="평가 대상 사전 검토 및 예상 견적 문의">
       <div class="quote-top-bar">
         <span class="quote-top-tag">1분 무료견적</span>
         <a class="quote-home" href="/">← 홈으로</a>
@@ -2650,7 +2651,9 @@ footer p{overflow-wrap:anywhere;}
             <button type="button" class="chip" onclick="pickChip('target', '토지·임야', this)">토지·임야</button>
             <button type="button" class="chip" onclick="pickChip('target', '토지·건물', this)">토지·건물</button>
             <button type="button" class="chip" onclick="pickChip('target', '공장·창고', this)">공장·창고</button>
-            <button type="button" class="chip" onclick="pickChip('target', '영업권·특허권', this)">영업권·특허권</button>
+            <button type="button" class="chip" onclick="pickChip('target', '영업권', this)">영업권</button>
+            <button type="button" class="chip" onclick="pickChip('target', '상표권', this)">상표권</button>
+            <button type="button" class="chip" onclick="pickChip('target', '특허권', this)">특허권</button>
             <button type="button" class="chip" onclick="pickChip('target', '기타 특수물건', this)">기타</button>
           </div>
           <input type="hidden" id="targetValue" value="아파트·공동주택">
@@ -2665,14 +2668,15 @@ footer p{overflow-wrap:anywhere;}
             <button type="button" class="chip" onclick="pickChip('purpose', '기업 자산재평가', this)">자산재평가</button>
             <button type="button" class="chip" onclick="pickChip('purpose', '담보대출·매매참고', this)">담보·매매참고</button>
             <button type="button" class="chip" onclick="pickChip('purpose', '보상·소송', this)">보상·소송</button>
+            <button type="button" class="chip" onclick="pickChip('purpose', '개인회생', this)">개인회생</button>
             <button type="button" class="chip" onclick="pickChip('purpose', '기타', this)">기타</button>
           </div>
           <input type="hidden" id="purposeValue" value="상속·증여세 절세">
         </div>
 
-        <!-- 3. 소재지 (주소 검색 + 넓고 시원한 상세주소 칸) -->
-        <div class="form-group">
-          <label class="form-label">3. 물건 소재지 (평가 대상 주소)<span class="req">*</span></label>
+        <!-- 3. 평가 대상 정보: 부동산 주소 또는 무형자산명 -->
+        <div class="form-group" id="quoteAddressFields">
+          <label class="form-label" for="mainAddress">3. 물건 소재지 (평가 대상 주소)<span class="req">*</span></label>
           <div class="addr-input-row">
             <input type="text" id="mainAddress" class="input-control" placeholder="예: 서울특별시 종로구 종로동 123번지 토지·건물" required autocomplete="off" autocorrect="off" autocapitalize="none" spellcheck="false">
             <button type="button" class="btn-addr-search" onclick="searchAddressPopup()">주소 검색</button>
@@ -2686,6 +2690,12 @@ footer p{overflow-wrap:anywhere;}
             </label>
             <input type="text" id="subAddress" class="input-control input-detail-large" placeholder="예: 102동 1503호 / 지상 2층 201호" required autocomplete="off" autocorrect="off" autocapitalize="none" spellcheck="false">
           </div>
+        </div>
+
+        <div class="form-group" id="quoteIntangibleFields" hidden>
+          <label class="form-label" for="intangibleName">3. 평가 대상 명칭<span class="req">*</span></label>
+          <input type="text" id="intangibleName" class="input-control" placeholder="예: 사업체명, 상표명 또는 특허 명칭" disabled autocomplete="off" maxlength="200">
+          <p class="fee-reference-note">부동산 주소 대신 평가하려는 영업권·상표권·특허권의 명칭을 입력해 주세요. 상세 자료는 상담 시 안내합니다.</p>
         </div>
 
         <!-- 4. 의뢰인 연락처 -->
@@ -2713,8 +2723,9 @@ footer p{overflow-wrap:anywhere;}
 
         <div style="font-size:.82rem;line-height:1.65;color:var(--text-muted);margin:12px 0;padding:12px;border:1px solid var(--border);border-radius:8px;">
           <strong>견적 문의 정보 안내</strong><br>
-          성함·연락처·물건 주소·평가 목적은 사전 검토와 견적 회신에 사용됩니다. 추가 요청사항은 선택이며 주민등록번호, 계좌번호 등 불필요한 개인정보는 입력하지 마세요. 입력 내용을 보내지 않고 상담받으시려면 <a href="tel:02-6367-0711">사무실 전화</a>를 이용해 주세요. 개인정보 관련 문의: 02-6367-0711.
+          성함·연락처·평가 대상 정보(부동산 주소 또는 무형자산 명칭)·평가 목적은 사전 검토와 견적 회신에 사용됩니다. 추가 요청사항은 선택이며 주민등록번호, 계좌번호 등 불필요한 개인정보는 입력하지 마세요. 입력 내용을 보내지 않고 상담받으시려면 <a href="tel:02-6367-0711">사무실 전화</a>를 이용해 주세요. 개인정보 관련 문의: 02-6367-0711.
         </div>
+        <p id="quoteValidationStatus" class="dp-status err" role="alert" hidden></p>
         <button type="submit" class="btn btn-primary submit-quote-btn">
           예상 수수료 및 평가실익 문의하기
         </button>
@@ -3102,12 +3113,32 @@ footer p{overflow-wrap:anywhere;}
     /* 자동 접수 웹 앱 (Google Apps Script): 구글 시트 기록 + 두 분 메일 알림 */
     const QUOTE_WEBHOOK_URL = 'https://script.google.com/macros/s/AKfycbyt_nOlGl0JDwC4qydUApC0bCn_wjm9qN2KUC1qVr-KNESZ6XeeGqvTCr-g7azZR3lR/exec';
 
+    function isIntangibleTarget(target) {
+      return ['영업권', '상표권', '특허권', '영업권·특허권'].includes(target);
+    }
+
+    function syncQuoteTargetFields() {
+      const intangible = isIntangibleTarget(document.getElementById('targetValue').value);
+      document.getElementById('quoteAddressFields').hidden = intangible;
+      document.getElementById('quoteIntangibleFields').hidden = !intangible;
+      ['mainAddress', 'subAddress'].forEach(function (id) {
+        const el = document.getElementById(id);
+        el.disabled = intangible;
+        el.required = !intangible;
+      });
+      const name = document.getElementById('intangibleName');
+      name.disabled = !intangible;
+      name.required = intangible;
+      document.getElementById('quoteValidationStatus').hidden = true;
+    }
+
     function pickChip(group, val, btn) {
       const container = btn.parentElement;
       container.querySelectorAll('.chip').forEach(c => c.classList.remove('active'));
       btn.classList.add('active');
       if (group === 'target') {
         document.getElementById('targetValue').value = val;
+        syncQuoteTargetFields();
       } else if (group === 'purpose') {
         document.getElementById('purposeValue').value = val;
       }
@@ -3237,7 +3268,7 @@ footer p{overflow-wrap:anywhere;}
         '',
         '1. 평가 대상: ' + item.target,
         '2. 평가 목적: ' + item.purpose,
-        '3. 물건 소재지: ' + item.address,
+        (isIntangibleTarget(item.target) ? '3. 평가 대상 정보: ' : '3. 물건 소재지: ') + item.address,
         '4. 의뢰인 성함: ' + item.name,
         '5. 회신 연락처: ' + item.phone,
         '6. 추가 요청사항: ' + item.memo,
@@ -3280,25 +3311,29 @@ footer p{overflow-wrap:anywhere;}
       const purpose = document.getElementById('purposeValue').value;
       const mainAddr = document.getElementById('mainAddress').value.trim();
       const subAddr = document.getElementById('subAddress').value.trim();
+      const intangible = isIntangibleTarget(target);
+      const intangibleName = document.getElementById('intangibleName').value.trim();
       const name = document.getElementById('clientName').value.trim();
       const phone = document.getElementById('clientPhone').value.trim();
       const memo = document.getElementById('clientMemo').value.trim();
 
-      if (!mainAddr || !subAddr || !name || !phone) {
-        const status = document.getElementById('dpCopyStatus');
-        if (status) {
-          status.className = 'dp-status err';
-          status.textContent = '필수 항목(물건 소재지·상세주소·성함·연락처)을 모두 입력해 주십시오.';
-        }
+      const validation = document.getElementById('quoteValidationStatus');
+      if (!target || !purpose || !name || !phone || (intangible ? !intangibleName : (!mainAddr || !subAddr))) {
+        validation.hidden = false;
+        validation.textContent = intangible
+          ? '평가 대상 명칭·평가 목적·성함·연락처를 모두 입력해 주세요.'
+          : '물건 소재지·상세주소·평가 목적·성함·연락처를 모두 입력해 주세요.';
         return;
       }
+      validation.hidden = true;
 
       const item = {
         id: 'QT-' + Date.now().toString().slice(-6),
         time: new Date().toLocaleString('ko-KR', { month: 'numeric', day: 'numeric', hour: '2-digit', minute: '2-digit' }),
         target: target,
         purpose: purpose,
-        address: mainAddr + ' ' + subAddr,
+        // 기존 시트·메일 접수의 address 키를 유지하되 무형자산임을 명확하게 표시합니다.
+        address: intangible ? '무형자산명: ' + intangibleName + ' (부동산 주소 해당 없음)' : mainAddr + ' ' + subAddr,
         name: name,
         phone: phone,
         memo: memo || '특이사항 없음',
@@ -3431,12 +3466,13 @@ footer p{overflow-wrap:anywhere;}
       document.getElementById('dpSendStatus').textContent = '';
       const submitButton = document.querySelector('#quoteForm button[type="submit"]');
       if (submitButton) submitButton.disabled = false;
-      ['mainAddress', 'subAddress', 'clientName', 'clientPhone', 'clientMemo'].forEach(function (id) {
+      ['mainAddress', 'subAddress', 'intangibleName', 'clientName', 'clientPhone', 'clientMemo'].forEach(function (id) {
         const el = document.getElementById(id);
         if (el) el.value = '';
       });
       document.getElementById('targetValue').value = '아파트·공동주택';
       document.getElementById('purposeValue').value = '상속·증여세 절세';
+      syncQuoteTargetFields();
       ['targetChips', 'purposeChips'].forEach(function (id) {
         const box = document.getElementById(id);
         if (!box) return;
@@ -3470,6 +3506,7 @@ footer p{overflow-wrap:anywhere;}
     }
 
     window.addEventListener('DOMContentLoaded', () => {
+      syncQuoteTargetFields();
       /* 정적 href 유지(탭 시 기본 동작 보장) + 내용은 제출 시 채움 */
       const mail = document.getElementById('dpMail');
       if (mail) mail.href = 'mailto:' + OFFICE_EMAIL;
