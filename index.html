@@ -2647,6 +2647,7 @@ footer p{overflow-wrap:anywhere;}
 #partner-quote-section .req{color:#b03d37}
 #partner-quote-section .pq-fieldset{border:0;padding:0;min-width:0}
 #partner-quote-section .pq-choices{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+#partner-quote-section .pq-choices:not(.pq-institutions) .pq-choice:last-child{grid-column:1/-1}
 #partner-quote-section .pq-institutions{grid-template-columns:repeat(3,minmax(0,1fr))}
 #partner-quote-section .pq-choice{display:flex;align-items:center;gap:8px;padding:10px 12px;min-height:46px;border:1px solid #cbd7e4;border-radius:8px;background:#fff;color:#18354b;font-size:.92rem;font-weight:650;cursor:pointer;word-break:keep-all}
 #partner-quote-section .pq-choice:has(input:checked){background:#eaf0f8;border-color:#15385f;box-shadow:0 0 0 1px #15385f}
@@ -3312,7 +3313,7 @@ footer p{overflow-wrap:anywhere;}
       <form id="partnerQuoteForm" autocomplete="off">
         <p class="pq-form-key"><span class="req">*</span> 필수 입력 항목</p>
         <fieldset class="form-group pq-fieldset"><legend class="form-label">1. 의뢰 분야 <span class="req">*</span> <span class="sub">(복수 선택 가능)</span></legend>
-          <div class="pq-choices"><label class="pq-choice"><input type="checkbox" name="partnerPurpose" value="상속·증여"><span>상속·증여</span></label><label class="pq-choice"><input type="checkbox" name="partnerPurpose" value="법인전환·현물출자"><span>법인전환·현물출자</span></label><label class="pq-choice"><input type="checkbox" name="partnerPurpose" value="영업권·상표권·특허권"><span>영업권·상표권·특허권</span></label><label class="pq-choice"><input type="checkbox" name="partnerPurpose" value="자산재평가"><span>자산재평가</span></label><label class="pq-choice"><input type="checkbox" name="partnerPurpose" value="세무 소명"><span>세무 소명</span></label><label class="pq-choice"><input type="checkbox" name="partnerPurpose" value="기타 특수평가"><span>기타 특수평가</span></label></div>
+          <div class="pq-choices"><label class="pq-choice"><input type="checkbox" name="partnerPurpose" value="상속·증여"><span>상속·증여</span></label><label class="pq-choice"><input type="checkbox" name="partnerPurpose" value="법인전환·현물출자"><span>법인전환·현물출자</span></label><label class="pq-choice"><input type="checkbox" name="partnerPurpose" value="영업권·상표권·특허권"><span>영업권·상표권·특허권</span></label><label class="pq-choice"><input type="checkbox" name="partnerPurpose" value="자산재평가"><span>자산재평가</span></label><label class="pq-choice"><input type="checkbox" name="partnerPurpose" value="기타 특수평가"><span>기타 특수평가</span></label></div>
         </fieldset>
         <div class="form-group"><label class="form-label" for="pqProperties">2. 평가 대상 및 소재지 <span class="req">*</span></label>
           <textarea id="pqProperties" class="input-control textarea-notes" rows="4" maxlength="3000" placeholder="부동산 주소(동·호수 포함) 또는 무형자산 명칭&#10;여러 건은 한 줄에 한 건씩 기재해 주세요." required></textarea>
@@ -3325,7 +3326,7 @@ footer p{overflow-wrap:anywhere;}
         <div class="form-group"><div class="form-two-col"><div><label class="form-label" for="pqBaseDate">4. 평가 기준일 <span class="sub">(선택)</span></label><input type="date" class="input-control" id="pqBaseDate"></div><div><label class="form-label" for="pqDueDate">제출 희망일 <span class="sub">(선택)</span></label><input type="date" class="input-control" id="pqDueDate"></div></div></div>
         <div class="form-group"><label class="form-label" for="pqOffice">5. 소속 사무소·법인명 <span class="req">*</span></label><input type="text" id="pqOffice" class="input-control" maxlength="150" placeholder="예: ○○세무회계사무소" required></div>
         <div class="form-group"><label class="form-label" for="pqName">6. 담당자 성함 <span class="req">*</span></label><input type="text" id="pqName" class="input-control" maxlength="80" placeholder="담당 세무사·회계사 또는 실무자 성함" required></div>
-        <fieldset class="form-group pq-fieldset"><legend class="form-label">7. 회신 연락처 <span class="req">*</span> <span class="sub">(전화 또는 이메일 중 하나 필수)</span></legend><div class="form-two-col"><div><label for="pqPhone" class="pq-small-label">전화번호</label><input type="tel" id="pqPhone" class="input-control" maxlength="35" placeholder="02-0000-0000 / 010-0000-0000"></div><div><label for="pqEmail" class="pq-small-label">이메일</label><input type="email" id="pqEmail" class="input-control" maxlength="150" placeholder="name@example.com"></div></div></fieldset>
+        <div class="form-group"><label class="form-label" for="pqPhone">7. 회신 연락처 <span class="req">*</span></label><input type="tel" id="pqPhone" class="input-control" maxlength="35" placeholder="02-0000-0000 / 010-0000-0000" required></div>
         <div class="form-group"><label class="form-label" for="pqMemo">8. 추가 검토 요청사항 <span class="sub">(선택)</span></label><textarea id="pqMemo" class="input-control textarea-notes" rows="3" maxlength="2000" placeholder="보유 자료, 평가 목적, 신고 기한, 특이사항 등"></textarea></div>
         <div class="pq-privacy"><strong>문의 정보 안내</strong><p>소속·담당자 성함·회신 연락처·평가 대상 및 목적은 사전 검토와 회신에 사용됩니다. 고객의 주민등록번호, 계좌번호 등 불필요한 개인정보는 입력하지 마세요. 전화 문의: <a href="tel:02-6367-0711">02-6367-0711</a>.</p></div>
         <p id="pqValidation" class="dp-status err" role="alert" hidden></p>
@@ -3801,15 +3802,15 @@ footer p{overflow-wrap:anywhere;}
     if(submit.disabled)return;
     const purposes=Array.from(form.querySelectorAll('input[name=partnerPurpose]:checked')).map(x=>x.value);
     const institution=form.querySelector('input[name=partnerInstitutions]:checked');
-    const office=value('pqOffice'), name=value('pqName'), properties=value('pqProperties'), phone=value('pqPhone'), email=value('pqEmail');
+    const office=value('pqOffice'), name=value('pqName'), properties=value('pqProperties'), phone=value('pqPhone');
     if(!purposes.length){validate('의뢰 분야를 한 가지 이상 선택해 주세요.');form.querySelector('input[name=partnerPurpose]').focus();return}
     if(!properties||!office||!name){validate('평가 대상, 소속 사무소·법인명 및 담당자 성함을 입력해 주세요.');return}
-    if(!phone&&!email){validate('회신받을 전화번호 또는 이메일 중 하나를 입력해 주세요.');get('pqPhone').focus();return}
+    if(!phone){validate('회신받을 전화번호를 입력해 주세요.');get('pqPhone').focus();return}
     if(phone&&phone.replace(/\D/g,'').length<8){validate('회신 전화번호를 다시 확인해 주세요.');get('pqPhone').focus();return}
     validate('');
-    const memo=['[전문직 업무협력]','소속: '+office,'담당자: '+name,'전화: '+(phone||'미입력'),'이메일: '+(email||'미입력'),'평가 기준일: '+(value('pqBaseDate')||'미정'),'제출 희망일: '+(value('pqDueDate')||'미정'),'감정평가기관 수: '+(institution?institution.value:'검토 후 협의'),'추가 요청사항: '+(value('pqMemo')||'없음')].join('\n');
+    const memo=['[전문직 업무협력]','소속: '+office,'담당자: '+name,'전화: '+phone,'평가 기준일: '+(value('pqBaseDate')||'미정'),'제출 희망일: '+(value('pqDueDate')||'미정'),'감정평가기관 수: '+(institution?institution.value:'검토 후 협의'),'추가 요청사항: '+(value('pqMemo')||'없음')].join('\n');
     // Preserve the same keys as the existing quote intake, including the contact and memo fields.
-    const item={id:'QT-'+Date.now().toString().slice(-6),time:new Date().toLocaleString('ko-KR',{month:'numeric',day:'numeric',hour:'2-digit',minute:'2-digit'}),target:'[전문직 업무협력]',purpose:purposes.join(' · '),address:properties,name:name,phone:[phone,email].filter(Boolean).join(' / '),memo:memo,status:'검토대기'};
+    const item={id:'QT-'+Date.now().toString().slice(-6),time:new Date().toLocaleString('ko-KR',{month:'numeric',day:'numeric',hour:'2-digit',minute:'2-digit'}),target:'[전문직 업무협력]',purpose:purposes.join(' · '),address:properties,name:name,phone:phone,memo:memo,status:'검토대기'};
     const text=['[퀀텀 전문직 업무협력]','접수번호: '+item.id,'접수시각: '+item.time,'의뢰 분야: '+item.purpose,'평가 대상 및 소재지:\n'+properties,memo].join('\n\n');
     get('pqId').textContent=item.id;get('pqText').value=text;get('pqMail').href=buildMailHref(item,text);get('pqCopyStatus').textContent='';
     get('pqDelivery').hidden=false;get('pqFallback').hidden=true;submit.disabled=true;get('pqReset').disabled=true;
