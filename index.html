@@ -57,7 +57,10 @@
       "description": "MRICS·CCIM·MBA, 서울시장 표창 수상, 감정평가 경력 21년"
     },
     "hasMap": "https://map.naver.com/p/search/%ED%80%80%ED%85%80%20%EA%B0%90%EC%A0%95%ED%8F%89%EA%B0%80%EC%82%AC%EC%82%AC%EB%AC%B4%EC%86%8C",
-    "areaServed": { "@type": "Country", "name": "대한민국" },
+    "areaServed": {
+      "@type": "Country",
+      "name": "대한민국"
+    },
     "knowsAbout": [
       "상속·증여 감정평가",
       "법인전환·영업권 감정평가",
@@ -70,7 +73,112 @@
     "sameAs": [
       "https://blog.naver.com/quantum-0711",
       "https://pf.kakao.com/_hxjADX"
-    ]
+    ],
+    "hasOfferCatalog": {
+      "@type": "OfferCatalog",
+      "name": "감정평가 분야별 상세 안내",
+      "itemListElement": [
+        {
+          "@type": "Offer",
+          "itemOffered": {
+            "@type": "Service",
+            "name": "상속 감정평가",
+            "url": "https://quantum-appr.github.io/inheritance/",
+            "provider": {
+              "@id": "https://quantum-appr.github.io/#organization"
+            }
+          }
+        },
+        {
+          "@type": "Offer",
+          "itemOffered": {
+            "@type": "Service",
+            "name": "증여 감정평가",
+            "url": "https://quantum-appr.github.io/gift/",
+            "provider": {
+              "@id": "https://quantum-appr.github.io/#organization"
+            }
+          }
+        },
+        {
+          "@type": "Offer",
+          "itemOffered": {
+            "@type": "Service",
+            "name": "법인전환 감정평가",
+            "url": "https://quantum-appr.github.io/corporate/",
+            "provider": {
+              "@id": "https://quantum-appr.github.io/#organization"
+            }
+          }
+        },
+        {
+          "@type": "Offer",
+          "itemOffered": {
+            "@type": "Service",
+            "name": "영업권·무형자산 감정평가",
+            "url": "https://quantum-appr.github.io/goodwill/",
+            "provider": {
+              "@id": "https://quantum-appr.github.io/#organization"
+            }
+          }
+        },
+        {
+          "@type": "Offer",
+          "itemOffered": {
+            "@type": "Service",
+            "name": "상표권 감정평가",
+            "url": "https://quantum-appr.github.io/trademark/",
+            "provider": {
+              "@id": "https://quantum-appr.github.io/#organization"
+            }
+          }
+        },
+        {
+          "@type": "Offer",
+          "itemOffered": {
+            "@type": "Service",
+            "name": "개인회생 감정평가",
+            "url": "https://quantum-appr.github.io/personal-rehabilitation/",
+            "provider": {
+              "@id": "https://quantum-appr.github.io/#organization"
+            }
+          }
+        },
+        {
+          "@type": "Offer",
+          "itemOffered": {
+            "@type": "Service",
+            "name": "법인 자산재평가 감정평가",
+            "url": "https://quantum-appr.github.io/revaluation/",
+            "provider": {
+              "@id": "https://quantum-appr.github.io/#organization"
+            }
+          }
+        },
+        {
+          "@type": "Offer",
+          "itemOffered": {
+            "@type": "Service",
+            "name": "상업용 부동산 감정평가",
+            "url": "https://quantum-appr.github.io/commercial/",
+            "provider": {
+              "@id": "https://quantum-appr.github.io/#organization"
+            }
+          }
+        },
+        {
+          "@type": "Offer",
+          "itemOffered": {
+            "@type": "Service",
+            "name": "토지보상 감정평가",
+            "url": "https://quantum-appr.github.io/land-compensation/",
+            "provider": {
+              "@id": "https://quantum-appr.github.io/#organization"
+            }
+          }
+        }
+      ]
+    }
   }
   </script>
 
@@ -109,7 +217,7 @@
         "name": "감정평가를 의뢰할 때 무엇을 준비해야 하나요?",
         "acceptedAnswer": {
           "@type": "Answer",
-          "text": "등기사항전부증명서, 건축물대장, 토지대장, 매매·임대차계약서, 도면과 현황 사진이면 대부분 시작할 수 있습니다. 서류가 일부 비어 있어도 상담 단계에서 필요한 것만 추려 안내드리니, 우선 물건 주소만 남겨 주셔도 됩니다."
+          "text": "부동산은 소재지와 상세주소, 평가 목적을 알려주세요. 등기사항전부증명서, 건축물대장, 토지대장, 계약서와 현황 사진은 보유한 자료부터 준비하면 됩니다. 영업권·상표권·특허권은 평가 대상 명칭과 목적을 먼저 알려주시면 관련 권리·재무 자료를 안내합니다."
         }
       },
       {
@@ -125,7 +233,23 @@
         "name": "감정평가는 어떤 순서로 진행되나요?",
         "acceptedAnswer": {
           "@type": "Answer",
-          "text": "① 문의 및 주소 접수 → ② 평가실익·견적 안내 → ③ 현장조사 및 실사 → ④ 감정평가서 발급 순서로 진행합니다. 물건 주소와 평가 목적, 필요한 일정을 남겨 주시면 감정평가가 유리한지와 예상 수수료를 먼저 투명하게 안내합니다. 이후 감정평가사가 현장을 직접 확인하고 공적장부를 정밀 검토해 근거가 분명한 평가서를 교부하며, 세무사 질의 대응까지 함께합니다. 접수 후 통상 1~3일 안에 평가서를 마무리합니다."
+          "text": "① 평가 대상 정보 및 목적 접수 → ② 사전 검토·예상 견적 안내 → ③ 조사 및 자료 검토 → ④ 감정평가서 작성·발급 순서로 진행합니다. 부동산은 주소와 상세주소, 무형자산은 대상 명칭을 남겨 주세요. 정식 평가에 필요한 자료와 일정은 의뢰 건별로 안내합니다."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "상표권 감정평가를 문의하려면 어떤 자료가 필요한가요?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "상표명, 등록 여부, 사용 현황과 평가 목적을 알려주세요. 사업 양수도나 법인전환 등 의뢰 목적에 따라 관련 매출·손익 자료와 필요한 추가 자료를 안내합니다. 상표권 감정평가 상세 안내에서 준비사항을 확인할 수 있습니다."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "개인회생을 위한 부동산 감정평가도 의뢰할 수 있나요?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "개인회생 절차에서 객관적인 부동산 재산가액 산정이 필요한 경우 상담할 수 있습니다. 대상 주소와 상세주소, 제출 목적, 기준시점 및 희망 일정을 알려주세요. 개인회생 감정평가 상세 안내를 참고하세요. 감정평가는 재산가액에 관한 업무이며 법률적 판단이나 절차 결과를 보장하지 않습니다."
         }
       }
     ]
@@ -2455,7 +2579,7 @@ footer p{overflow-wrap:anywhere;}
 @media(max-width:340px){.seo-service-links div{grid-template-columns:minmax(0,1fr)}.seo-service-links a{min-height:60px;padding:12px 14px 12px 26px;font-size:.95rem}}
 @media(prefers-reduced-motion:reduce){.seo-service-links a{transition:none}}
 </style>
-<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebSite","@id":"https://quantum-appr.github.io/#website","name":"퀀텀 감정평가사사무소","url":"https://quantum-appr.github.io/","inLanguage":"ko"}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebSite","@id":"https://quantum-appr.github.io/#website","name":"퀀텀 감정평가사사무소","url":"https://quantum-appr.github.io/","inLanguage":"ko","publisher":{"@id":"https://quantum-appr.github.io/#organization"}}</script>
 </head>
 <body>
 
@@ -2807,7 +2931,7 @@ footer p{overflow-wrap:anywhere;}
     <section class="section-wrap" id="faq-section" data-page="faq">
       <div class="sec-tag">FAQ</div>
       <h3 class="sec-title">자주 묻는 질문</h3>
-      <p class="sec-desc">상속·증여·영업권 감정평가를 의뢰하기 전에 가장 많이 받는 질문 여섯 가지입니다.</p>
+      <p class="sec-desc">상속·증여·법인전환·영업권·상표권·개인회생 감정평가를 의뢰하기 전에 확인할 질문과 답변입니다.</p>
 
       <div class="faq-list">
         <details class="faq-item" open>
@@ -2843,7 +2967,7 @@ footer p{overflow-wrap:anywhere;}
             <span class="faq-q-text">감정평가를 의뢰할 때 무엇을 준비해야 하나요?</span>
             <span class="faq-toggle" aria-hidden="true"></span>
           </summary>
-          <div class="faq-a">등기사항전부증명서, 건축물대장, 토지대장, 매매·임대차계약서, 도면과 현황 사진이면 대부분 시작할 수 있습니다. 서류가 일부 비어 있어도 상담 단계에서 필요한 것만 추려 안내드리니, 우선 물건 주소만 남겨 주셔도 됩니다.</div>
+          <div class="faq-a">부동산은 소재지와 상세주소, 평가 목적을 알려주세요. 등기사항전부증명서, 건축물대장, 토지대장, 계약서와 현황 사진은 보유한 자료부터 준비하면 됩니다. 영업권·상표권·특허권은 평가 대상 명칭과 목적을 먼저 알려주시면 관련 권리·재무 자료를 안내합니다.</div>
         </details>
 
         <details class="faq-item">
@@ -2861,7 +2985,25 @@ footer p{overflow-wrap:anywhere;}
             <span class="faq-q-text">감정평가는 어떤 순서로 진행되나요?</span>
             <span class="faq-toggle" aria-hidden="true"></span>
           </summary>
-          <div class="faq-a">① 문의 및 주소 접수 → ② 평가실익·견적 안내 → ③ 현장조사 및 실사 → ④ 감정평가서 발급 순서로 진행합니다. 물건 주소와 평가 목적, 필요한 일정을 남겨 주시면 감정평가가 유리한지와 예상 수수료를 먼저 투명하게 안내합니다. 이후 감정평가사가 현장을 직접 확인하고 공적장부를 정밀 검토해 근거가 분명한 평가서를 교부하며, 세무사 질의 대응까지 함께합니다. 접수 후 통상 1~3일 안에 평가서를 마무리합니다.</div>
+          <div class="faq-a">① 평가 대상 정보 및 목적 접수 → ② 사전 검토·예상 견적 안내 → ③ 조사 및 자료 검토 → ④ 감정평가서 작성·발급 순서로 진행합니다. 부동산은 주소와 상세주소, 무형자산은 대상 명칭을 남겨 주세요. 정식 평가에 필요한 자료와 일정은 의뢰 건별로 안내합니다.</div>
+        </details>
+
+        <details class="faq-item">
+          <summary class="faq-q">
+            <span class="faq-num">Q7</span>
+            <span class="faq-q-text">상표권 감정평가를 문의하려면 어떤 자료가 필요한가요?</span>
+            <span class="faq-toggle" aria-hidden="true"></span>
+          </summary>
+          <div class="faq-a">상표명, 등록 여부, 사용 현황과 평가 목적을 알려주세요. 사업 양수도나 법인전환 등 의뢰 목적에 따라 관련 매출·손익 자료와 필요한 추가 자료를 안내합니다. <a href="/trademark/">상표권 감정평가 상세 안내</a>에서 준비사항을 확인할 수 있습니다.</div>
+        </details>
+
+        <details class="faq-item">
+          <summary class="faq-q">
+            <span class="faq-num">Q8</span>
+            <span class="faq-q-text">개인회생을 위한 부동산 감정평가도 의뢰할 수 있나요?</span>
+            <span class="faq-toggle" aria-hidden="true"></span>
+          </summary>
+          <div class="faq-a">개인회생 절차에서 객관적인 부동산 재산가액 산정이 필요한 경우 상담할 수 있습니다. 대상 주소와 상세주소, 제출 목적, 기준시점 및 희망 일정을 알려주세요. <a href="/personal-rehabilitation/">개인회생 감정평가 상세 안내</a>를 참고하세요. 감정평가는 재산가액에 관한 업무이며 법률적 판단이나 절차 결과를 보장하지 않습니다.</div>
         </details>
       </div>
     </section>
