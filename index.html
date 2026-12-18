@@ -2342,6 +2342,7 @@ header{padding:11px 0;}
 .brand-name{font-size:clamp(1.03rem,2vw,1.28rem);font-weight:800;letter-spacing:-.035em;line-height:1.4;}
 .app-shell .side-nav{top:var(--hdr,65px);border-radius:12px;box-shadow:none;}
 .side-nav .sn-item{border-radius:8px;font-weight:700;letter-spacing:-.025em;min-height:40px;}
+.side-nav a.sn-external{text-decoration:none;}
 .side-nav .sn-item:focus-visible,.hero-actions .btn:focus-visible{outline:3px solid #90acd4;outline-offset:2px;}
 .side-nav .sn-item.is-on:hover{background:var(--primary);color:#fff;}
 .hero{padding-top:9px;}
@@ -2407,12 +2408,12 @@ header{padding:11px 0;}
 </style>
 <style>
 /* equal-width navigation */
-.app-shell .side-nav .sn-list{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:8px;width:100%;align-items:stretch;}
+.app-shell .side-nav .sn-list{display:grid;grid-template-columns:repeat(8,minmax(0,1fr));gap:8px;width:100%;align-items:stretch;}
 .app-shell .side-nav .sn-item{width:100%;min-width:0;min-height:41px;height:100%;padding:8px 4px;display:flex;justify-content:center;align-items:center;text-align:center;white-space:normal;line-height:1.35;word-break:keep-all;}
 @media(max-width:899px){
   .app-shell .side-nav .sn-list{grid-template-columns:repeat(8,minmax(0,1fr));gap:6px;}
   .app-shell .side-nav .sn-item{grid-column:span 2;min-height:38px;font-size:.84rem;padding:6px 3px;}
-  .app-shell .side-nav .sn-item:nth-child(5){grid-column:2/span 2;}
+  
 }
 @media(max-width:380px){.app-shell .side-nav .sn-item{font-size:.76rem;min-height:40px;padding:5px 2px;}}
 </style>
@@ -2605,6 +2606,7 @@ footer p{overflow-wrap:anywhere;}
       <button type="button" class="sn-item" data-go="portfolio">감정평가 사례</button>
       <button type="button" class="sn-item" data-go="reviews">고객 후기</button>
       <button type="button" class="sn-item" data-go="location">오시는 길</button>
+      <a class="sn-item sn-external" href="/tax-partners/">업무협력</a>
     </nav>
   </aside>
 
@@ -3662,7 +3664,7 @@ footer p{overflow-wrap:anywhere;}
       var DESKTOP = 900;
       var lastWidth = window.innerWidth;
       var resizeTimer = null;
-      var nav = Array.prototype.slice.call(document.querySelectorAll('.sn-item'));
+      var nav = Array.prototype.slice.call(document.querySelectorAll('.sn-item[data-go]'));
       var pages = Array.prototype.slice.call(document.querySelectorAll('[data-page]'));
       if (!nav.length || !pages.length) return;
       function isDesktop() { return window.innerWidth >= DESKTOP; }
