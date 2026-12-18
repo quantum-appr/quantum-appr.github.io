@@ -50,18 +50,26 @@
     });
   }
   var style=document.createElement('style');
-  style.textContent='#qa-choice{box-sizing:border-box;position:fixed;z-index:90;bottom:max(12px,env(safe-area-inset-bottom));left:12px;right:12px;max-width:540px;margin:0 auto;background:#fff;border:1px solid #cbd5e1;border-radius:12px;box-shadow:0 4px 22px #0f29432b;padding:12px 14px;color:#25435d;font:14px/1.5 system-ui,sans-serif;text-align:left}#qa-choice[hidden],#qa-settings[hidden]{display:none!important}#qa-choice p{margin:0 0 9px;font-size:13px}#qa-choice a{color:#25435d;text-decoration:underline}#qa-choice div{display:flex;gap:8px;flex-wrap:wrap}#qa-choice button,#qa-settings{font:600 12px/1.4 system-ui,sans-serif;cursor:pointer;border:1px solid #899aad;border-radius:6px;padding:7px 12px;background:#fff;color:#25435d}#qa-choice button:first-child{background:#25435d;color:#fff}#qa-settings{position:fixed;bottom:max(6px,env(safe-area-inset-bottom));left:8px;z-index:48;font-size:11px;padding:4px 7px;opacity:.9}';
+  style.textContent='#qa-settings{box-sizing:border-box;max-width:540px;margin:12px auto;padding:0 12px;color:inherit;font:14px/1.5 system-ui,sans-serif;text-align:center}#qa-settings summary{display:inline-block;cursor:pointer;text-decoration:underline;text-underline-offset:3px}#qa-settings summary::-webkit-details-marker{display:none}#qa-choice{margin:8px auto 0;padding:12px 14px;border:1px solid #cbd5e1;border-radius:10px;background:#fff;color:#25435d;text-align:left}#qa-choice p{margin:0 0 9px;font-size:13px}#qa-choice a{color:#25435d;text-decoration:underline}#qa-choice div{display:flex;gap:8px;flex-wrap:wrap}#qa-choice button{font:600 12px/1.4 system-ui,sans-serif;cursor:pointer;border:1px solid #899aad;border-radius:6px;padding:7px 12px;background:#fff;color:#25435d}#qa-choice button[aria-pressed="true"]{background:#25435d;color:#fff}';
   document.head.appendChild(style);
-  var panel=document.createElement('aside'); panel.id='qa-choice'; panel.setAttribute('aria-label','방문통계 설정');
+  var settings=document.createElement('details'); settings.id='qa-settings';
+  var label=document.createElement('summary'); label.textContent='방문통계 설정'; settings.appendChild(label);
+  var panel=document.createElement('div'); panel.id='qa-choice';
   var p=document.createElement('p'); p.append('홈페이지 이용 개선을 위해 선택적으로 Google Analytics 방문통계를 수집합니다. 거부해도 상담·견적 이용에는 영향이 없습니다. ');
   var link=document.createElement('a'); link.href='/analytics-privacy.html';link.textContent='통계 및 개인정보 안내';p.appendChild(link);panel.appendChild(p);
-  var controls=document.createElement('div'), yes=document.createElement('button'), no=document.createElement('button'), settings=document.createElement('button');
-  yes.type=no.type=settings.type='button';yes.textContent='방문통계 허용';no.textContent='거부';settings.textContent='통계 설정';settings.id='qa-settings';
-  controls.append(yes,no);panel.appendChild(controls);document.body.append(panel,settings);
-  function render(){panel.hidden=!!choice;settings.hidden=!choice;}
+  var status=document.createElement('p');status.setAttribute('role','status');panel.appendChild(status);
+  var controls=document.createElement('div'), yes=document.createElement('button'), no=document.createElement('button');
+  yes.type=no.type='button';yes.textContent='방문통계 허용';no.textContent='거부';
+  controls.append(yes,no);panel.appendChild(controls);settings.appendChild(panel);
+  var footer=document.documentElement.classList.contains('quote-only') ? null : document.querySelector('footer');
+  (footer || document.body).appendChild(settings);
+  function render(){
+    yes.setAttribute('aria-pressed',String(choice==='allow'));
+    no.setAttribute('aria-pressed',String(choice==='deny'));
+    status.textContent=choice==='allow' ? '현재 방문통계 수집을 허용한 상태입니다.' : '현재 방문통계를 수집하지 않습니다.';
+  }
   function choose(v){var previous=choice;choice=v;try{localStorage.setItem(key,v);}catch(_){}render();if(v==='allow'){start();}else{window['ga-disable-'+id]=true;clearCookies();if(previous==='allow'&&loaded){location.reload();}}}
   yes.addEventListener('click',function(){choose('allow');});no.addEventListener('click',function(){choose('deny');});
-  settings.addEventListener('click',function(){panel.hidden=false;settings.hidden=true;yes.focus();});
   render(); start();
   document.addEventListener('click', function(e){
     if (choice !== 'allow' || !loaded || !e.target.closest) return;
