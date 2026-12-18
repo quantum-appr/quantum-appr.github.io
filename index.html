@@ -2900,7 +2900,7 @@ footer p{overflow-wrap:anywhere;}
     </section>
 
     <!-- Services Section -->
-    <section class="section-wrap" data-page="services">
+    <section class="section-wrap" id="services-section" data-page="services">
       <div class="sec-tag">SERVICES</div>
       <h3 class="sec-title">무엇을 도와드릴까요</h3>
       <p class="sec-desc">상속·증여·법인전환·영업권·상표권·개인회생 감정평가를 중심으로, 법인 자산재평가와 부동산 평가 등 분야별 상담을 안내합니다.</p>
@@ -3141,7 +3141,7 @@ footer p{overflow-wrap:anywhere;}
     </section>
 
     <!-- Reviews (숨고에 공개된 실제 이용 후기) -->
-    <section class="section-wrap" data-page="reviews">
+    <section class="section-wrap" id="reviews-section" data-page="reviews">
       <div class="sec-tag">REVIEWS</div>
       <h3 class="sec-title">고객님이 남긴 후기</h3>
       <p class="sec-desc">숨고에 공개된 실제 고객 후기 6건을 원문에서 발췌했습니다. 평균 5.0점 · 16건 (2026년 12월 확인)</p>
@@ -3724,6 +3724,14 @@ footer p{overflow-wrap:anywhere;}
         var quote = document.querySelector('[data-page="quote"]');
         if (quote && quote.classList.contains('is-active')) closeQuoteView();
       });
+      // Links from the independently indexed cooperation page open the matching tab.
+      var entryHash = location.hash.slice(1);
+      var entryIds = ['appraiser-section','services-section','faq-section','portfolio-section','reviews-section','location-section'];
+      if (!document.documentElement.classList.contains('quote-only') && entryIds.indexOf(entryHash) !== -1) {
+        var entryTarget = document.getElementById(entryHash);
+        var entryPage = entryTarget && entryTarget.getAttribute('data-page');
+        if (entryPage) nav.forEach(function(n){ n.classList.toggle('is-on', n.getAttribute('data-go') === entryPage); });
+      }
       sync();
     })();
   </script>
