@@ -19,7 +19,7 @@
 
 - [상속 감정평가](https://quantum-appr.github.io/inheritance/)
 - [증여 감정평가](https://quantum-appr.github.io/gift/)
-- [법인전환 감정평가](https://quantum-appr.github.io/corporate/)
+- [법인전환 영업권 감정평가](https://quantum-appr.github.io/corporate/)
 - [무형자산 감정평가](https://quantum-appr.github.io/goodwill/)
 - [상표권 감정평가](https://quantum-appr.github.io/trademark/)
 - [개인회생 감정평가](https://quantum-appr.github.io/personal-rehabilitation/)
