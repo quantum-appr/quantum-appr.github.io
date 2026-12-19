@@ -2,7 +2,7 @@
 (function () {
   'use strict';
   var id = 'G-HY7X2G279M', key = 'quantum_analytics_choice_v1', choice = '', loaded = false, lastPage = '';
-  var pages = {'/':'메인','/inheritance/':'상속 감정평가','/gift/':'증여 감정평가','/goodwill/':'영업권 감정평가','/corporate/':'법인전환 감정평가','/revaluation/':'자산재평가','/commercial/':'상업용 부동산','/land-compensation/':'토지보상','/trademark/':'상표권 감정평가','/personal-rehabilitation/':'개인회생 감정평가','/quote.html':'무료견적'};
+  var pages = {'/':'메인','/inheritance/':'상속 감정평가','/gift/':'증여 감정평가','/goodwill/':'영업권 감정평가','/corporate/':'법인전환 감정평가','/revaluation/':'자산재평가','/vat/':'부가가치세 안분 감정평가','/land-compensation/':'토지보상','/trademark/':'상표권 감정평가','/personal-rehabilitation/':'개인회생 감정평가','/quote.html':'무료견적'};
   var sections = {home:'메인',appraiser:'대표 소개',services:'서비스',faq:'자주 묻는 질문',portfolio:'감정평가 사례',reviews:'고객 후기',location:'오시는 길',quote:'무료견적'};
   if (location.hostname !== 'quantum-appr.github.io') return;
   var path = location.pathname.replace(/index\.html$/, '');

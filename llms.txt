@@ -2,7 +2,7 @@
 
 > 서울 광화문에 위치한 감정평가사무소. 김준영 대표 감정평가사가 상속·증여·법인전환·영업권·상표권·개인회생 목적 감정평가를 비롯한 부동산·기업·무형자산 감정평가를 직접 수행한다. 정식 의뢰 전 무료 사전 탁상검토와 예상 견적 상담을 안내한다.
 
-정보 확인일: 2026-12-18. 공식 안내 및 상세 서비스 페이지는 아래 링크에서 확인할 수 있다.
+정보 확인일: 2026-12-19. 공식 안내 및 상세 서비스 페이지는 아래 링크에서 확인할 수 있다.
 
 ## 사무소 정보
 
@@ -24,7 +24,7 @@
 - [상표권 감정평가](https://quantum-appr.github.io/trademark/)
 - [개인회생 감정평가](https://quantum-appr.github.io/personal-rehabilitation/)
 - [법인 자산재평가 감정평가](https://quantum-appr.github.io/revaluation/)
-- [상업용 부동산 감정평가](https://quantum-appr.github.io/commercial/)
+- [부가가치세 안분 감정평가](https://quantum-appr.github.io/vat/)
 - [토지보상 감정평가](https://quantum-appr.github.io/land-compensation/)
 
 ## 대표 감정평가사
