@@ -76,7 +76,7 @@
     var a=e.target.closest('a[href]'), nav=e.target.closest('[data-go]'), name='';
     if(a){
       var h=a.getAttribute('href')||'';
-      if(h==='#quote-section'||h==='/quote.html'||h==='/?view=quote')name='quote_click';
+      if(h==='#quote-section'||h==='/quote.html'||h==='/?view=quote'||h===origin+'/quote.html')name='quote_click';
       else if(h==='tel:02-6367-0711')name='phone_click';
       else if(h==='https://pf.kakao.com/_hxjADX/chat')name='kakao_click';
     }
