@@ -2,8 +2,8 @@
 (function () {
   'use strict';
   var id = 'G-HY7X2G279M', key = 'quantum_analytics_choice_v1', choice = '', loaded = false, lastPage = '';
-  var pages = {'/':'메인','/inheritance/':'상속 감정평가','/gift/':'증여 감정평가','/goodwill/':'영업권 감정평가','/corporate/':'법인전환 감정평가','/revaluation/':'자산재평가','/vat/':'부가가치세 안분 감정평가','/land-compensation/':'토지보상','/trademark/':'상표권 감정평가','/personal-rehabilitation/':'개인회생 감정평가','/quote.html':'무료견적'};
-  var sections = {home:'메인',appraiser:'대표 소개',services:'서비스',faq:'자주 묻는 질문',portfolio:'감정평가 사례',reviews:'고객 후기',location:'오시는 길',quote:'무료견적'};
+  var pages = {'/':'메인','/inheritance/':'상속 감정평가','/gift/':'증여 감정평가','/goodwill/':'영업권 감정평가','/corporate/':'법인전환 감정평가','/revaluation/':'자산재평가','/vat/':'부가가치세 안분 감정평가','/land-compensation/':'토지보상','/trademark/':'상표권 감정평가','/personal-rehabilitation/':'개인회생 감정평가','/tax-partners/':'전문직 업무협력','/quote.html':'무료견적'};
+  var sections = {home:'메인',appraiser:'대표 소개',services:'서비스',faq:'자주 묻는 질문',portfolio:'감정평가 사례',reviews:'고객 후기',location:'오시는 길',partner:'전문직 업무협력','partner-quote':'전문직 협업 탁상검토 신청',quote:'무료견적'};
   if (location.hostname !== 'quantum-appr.github.io') return;
   var path = location.pathname.replace(/index\.html$/, '');
   if (!Object.prototype.hasOwnProperty.call(pages, path)) return;
@@ -16,7 +16,7 @@
     var active = document.querySelector('[data-page].is-active');
     var section = new URLSearchParams(location.search).get('view') === 'quote' && document.documentElement.classList.contains('quote-only') ? 'quote' : active && active.getAttribute('data-page');
     section = Object.prototype.hasOwnProperty.call(sections, section) ? section : 'home';
-    return {url:origin+'/'+(section === 'home' ? '' : section === 'quote' ? '?view=quote' : '#'+section),title:sections[section]};
+    return {url:origin+'/'+(section === 'home' ? '' : section === 'quote' ? '?view=quote' : section === 'partner-quote' ? '#partner-quote-section' : '#'+section),title:sections[section]};
   }
   function sendView() {
     if (choice !== 'allow' || !loaded) return;
@@ -77,6 +77,7 @@
     if(a){
       var h=a.getAttribute('href')||'';
       if(h==='#quote-section'||h==='/quote.html'||h==='/?view=quote'||h===origin+'/quote.html')name='quote_click';
+      else if(h==='#partner-quote-section'||h==='/#partner-quote-section'||h===origin+'/#partner-quote-section')name='partner_quote_click';
       else if(h==='tel:02-6367-0711')name='phone_click';
       else if(h==='https://pf.kakao.com/_hxjADX/chat')name='kakao_click';
     }
