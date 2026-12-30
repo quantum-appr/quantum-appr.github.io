@@ -3482,6 +3482,9 @@ footer p{overflow-wrap:anywhere;}
       const input = document.getElementById('clientPhone');
       if (!input) return;
       if (input.classList.contains('is-invalid')) showPhoneError('');
+      /* 번호를 고치는 중에는 제출 버튼 위의 이전 안내도 함께 지운다 */
+      const status = document.getElementById('quoteValidationStatus');
+      if (status && !status.hidden) status.hidden = true;
     }
 
     function syncQuoteTargetFields() {
