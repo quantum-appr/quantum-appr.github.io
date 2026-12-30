@@ -2485,6 +2485,9 @@ header{padding:11px 0;}
 .quote-box .quote-close{border-radius:8px;}
 .quote-box .quote-footer-notice{color:#52657a;}
 .quote-box .quote-subtext{margin-bottom:14px;}
+.quote-box .field-hint{margin:6px 0 0;font-size:.84rem;line-height:1.55;color:#52657a;word-break:keep-all;}
+.quote-box .field-error{margin:6px 0 0;font-size:.9rem;line-height:1.5;font-weight:700;color:#b91c1c;word-break:keep-all;}
+.quote-box .input-control.is-invalid{border-color:#b91c1c;box-shadow:0 0 0 1px #b91c1c;}
 .quote-quick{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:0 0 10px;}
 .quote-quick a{display:flex;align-items:center;justify-content:center;gap:6px;min-height:46px;padding:10px 8px;border:1.5px solid #cbd7e4;border-radius:9px;background:#fff;color:#102a4a;font-size:.95rem;font-weight:800;line-height:1.3;text-align:center;text-decoration:none;word-break:keep-all;}
 .quote-quick a.qq-phone{background:#15385f;border-color:#15385f;color:#fff;}
@@ -2865,18 +2868,20 @@ footer p{overflow-wrap:anywhere;}
         <!-- 1. 평가 대상 -->
         <div class="form-group">
           <label class="form-label">1. 평가 대상 종류<span class="req">*</span></label>
-          <div class="chip-container" id="targetChips">
-            <button type="button" class="chip active" onclick="pickChip('target', '아파트·공동주택', this)">아파트·주택</button>
-            <button type="button" class="chip" onclick="pickChip('target', '상가·꼬마빌딩', this)">상가·빌딩</button>
-            <button type="button" class="chip" onclick="pickChip('target', '토지·임야', this)">토지·임야</button>
-            <button type="button" class="chip" onclick="pickChip('target', '토지·건물', this)">토지·건물</button>
-            <button type="button" class="chip" onclick="pickChip('target', '공장·창고', this)">공장·창고</button>
-            <button type="button" class="chip" onclick="pickChip('target', '영업권', this)">영업권</button>
-            <button type="button" class="chip" onclick="pickChip('target', '상표권', this)">상표권</button>
-            <button type="button" class="chip" onclick="pickChip('target', '특허권', this)">특허권</button>
-            <button type="button" class="chip" onclick="pickChip('target', '기타 특수물건', this)">기타</button>
+          <div class="chip-container" id="targetChips" role="group" aria-label="평가 대상 종류 선택">
+            <button type="button" class="chip" aria-pressed="false" onclick="pickChip('target', '아파트·공동주택', this)">아파트·주택</button>
+            <button type="button" class="chip" aria-pressed="false" onclick="pickChip('target', '상가·꼬마빌딩', this)">상가·빌딩</button>
+            <button type="button" class="chip" aria-pressed="false" onclick="pickChip('target', '오피스텔·지식산업센터', this)">오피스텔·지식산업센터</button>
+            <button type="button" class="chip" aria-pressed="false" onclick="pickChip('target', '토지·임야', this)">토지·임야</button>
+            <button type="button" class="chip" aria-pressed="false" onclick="pickChip('target', '토지·건물', this)">토지·건물</button>
+            <button type="button" class="chip" aria-pressed="false" onclick="pickChip('target', '공장·창고', this)">공장·창고</button>
+            <button type="button" class="chip" aria-pressed="false" onclick="pickChip('target', '영업권', this)">영업권</button>
+            <button type="button" class="chip" aria-pressed="false" onclick="pickChip('target', '상표권', this)">상표권</button>
+            <button type="button" class="chip" aria-pressed="false" onclick="pickChip('target', '특허권', this)">특허권</button>
+            <button type="button" class="chip" aria-pressed="false" onclick="pickChip('target', '기타 특수물건', this)">기타</button>
           </div>
-          <input type="hidden" id="targetValue" value="아파트·공동주택">
+          <input type="hidden" id="targetValue" value="">
+          <p class="field-hint" id="targetHint">아파트·빌라 등 주거용은 '아파트·주택', 사무실·지식산업센터(예: SK V1 등)는 '오피스텔·지식산업센터', 상가·근린생활시설·건물은 '상가·빌딩'을 선택해 주세요.</p>
         </div>
 
         <!-- 2. 평가 목적 -->
@@ -2926,16 +2931,30 @@ footer p{overflow-wrap:anywhere;}
               <input type="text" id="clientName" class="input-control" placeholder="예: 홍길동" required>
             </div>
             <div>
-              <label class="form-label" for="clientPhone">회신 연락처 (휴대폰)<span class="req">*</span></label>
-              <input type="tel" id="clientPhone" class="input-control" placeholder="010-0000-0000" required>
+              <label class="form-label" for="clientPhone">회신 연락처 (휴대폰·유선)<span class="req">*</span></label>
+              <input type="tel" id="clientPhone" class="input-control" placeholder="예: 010-1234-5678" required inputmode="tel" maxlength="20" aria-describedby="clientPhoneHint clientPhoneError" oninput="clearPhoneError()" onblur="validatePhoneField()">
+              <p class="field-hint" id="clientPhoneHint">010을 포함한 휴대폰 번호 또는 지역번호(02 등)가 포함된 유선번호를 정확히 입력해 주세요.</p>
+              <p class="field-error" id="clientPhoneError" role="alert" hidden></p>
             </div>
           </div>
         </div>
 
-        <!-- 5. 추가 메모 -->
+        <!-- 5. 희망 회신 방법 -->
+        <div class="form-group">
+          <label class="form-label">5. 희망 회신 방법<span class="req">*</span></label>
+          <div class="chip-container" id="contactChips" role="group" aria-label="희망 회신 방법 선택">
+            <button type="button" class="chip" aria-pressed="false" onclick="pickChip('contact', '전화', this)">전화</button>
+            <button type="button" class="chip" aria-pressed="false" onclick="pickChip('contact', '문자', this)">문자</button>
+            <button type="button" class="chip" aria-pressed="false" onclick="pickChip('contact', '카카오톡', this)">카카오톡</button>
+          </div>
+          <input type="hidden" id="contactValue" value="">
+          <p class="field-hint">전화를 받기 어려우시면 문자나 카카오톡을 선택해 주세요. 선택하신 방법으로 회신드립니다.</p>
+        </div>
+
+        <!-- 6. 추가 메모 -->
         <div class="form-group">
           <label class="form-label" for="clientMemo">
-            추가 요청사항
+            6. 추가 요청사항
             <span class="sub">(세무 신고 기한이나 희망 일정, 특이사항이 있다면 적어주세요)</span>
           </label>
           <textarea id="clientMemo" class="input-control textarea-notes" placeholder="예: 상속세 신고 기한이 다음 달까지입니다. 예상 수수료와 일정 상담 부탁드립니다."></textarea>
@@ -3398,6 +3417,82 @@ footer p{overflow-wrap:anywhere;}
       return ['영업권', '상표권', '특허권', '영업권·특허권'].includes(target);
     }
 
+    /* ── 회신 연락처(전화번호) 검증 ──
+       · 휴대폰: 010(11자리) 또는 011·016~019(10~11자리)
+       · 유선: 02(9~10자리), 지역번호·인터넷전화 070(10~11자리), 050x 대표번호(11자리)
+       숫자만 남겼을 때 '90288386'처럼 앞자리 0이 빠진 8자리 번호는 통과하지 못한다. */
+    function phoneDigits(value) {
+      /* 국가번호(+82)로 시작하면 국내 표기로 바꾼다: +82 10-1234-5678 → 010-1234-5678 */
+      let raw = String(value || '').trim();
+      const intl = raw.match(/^(?:\+?82)[\s.-]*(.+)$/);
+      if (intl) {
+        const rest = intl[1].replace(/[^0-9]/g, '');
+        if (rest) raw = rest.charAt(0) === '0' ? rest : '0' + rest;
+      }
+      return raw.replace(/[^0-9]/g, '');
+    }
+    function isValidKoreanPhone(value) {
+      const raw = String(value || '').trim();
+      if (/[^0-9\s().+\-]/.test(raw)) return false;
+      const d = phoneDigits(raw);
+      if (/^010\d{8}$/.test(d)) return true;
+      if (/^01[16789]\d{7,8}$/.test(d)) return true;
+      if (/^02\d{7,8}$/.test(d)) return true;
+      if (/^0(3[1-3]|4[1-4]|5[1-5]|6[1-4]|70)\d{7,8}$/.test(d)) return true;
+      if (/^050\d\d{7}$/.test(d)) return true;
+      return false;
+    }
+    function formatKoreanPhone(value) {
+      const d = phoneDigits(value);
+      let m;
+      if ((m = d.match(/^(02)(\d{3,4})(\d{4})$/))) return m[1] + '-' + m[2] + '-' + m[3];
+      if ((m = d.match(/^(01[016789])(\d{3,4})(\d{4})$/))) return m[1] + '-' + m[2] + '-' + m[3];
+      if ((m = d.match(/^(0(?:3[1-3]|4[1-4]|5[1-5]|6[1-4]|70))(\d{3,4})(\d{4})$/))) return m[1] + '-' + m[2] + '-' + m[3];
+      if ((m = d.match(/^(050\d)(\d{3,4})(\d{4})$/))) return m[1] + '-' + m[2] + '-' + m[3];
+      return d;
+    }
+    function getPhoneError(value) {
+      const raw = String(value || '').trim();
+      if (!raw) return '회신받을 전화번호를 입력해 주세요.';
+      if (raw.indexOf('@') !== -1) return '회신 연락처에는 전화번호를 입력해 주세요. 이메일로 회신을 원하시면 아래 추가 요청사항에 이메일 주소를 적어 주세요.';
+      if (isValidKoreanPhone(raw)) return '';
+      const d = phoneDigits(raw);
+      if (d.length === 8 && d.charAt(0) !== '0') {
+        return '전화번호가 8자리만 입력되었습니다. 앞자리 0(예: 010)이 빠지지 않았는지 확인해 주세요. 예: 010-1234-5678';
+      }
+      return '전화번호를 정확히 확인해 주세요. 010 또는 지역번호(02 등)를 포함해 입력해 주세요. 예: 010-1234-5678';
+    }
+    function showPhoneError(msg) {
+      const input = document.getElementById('clientPhone');
+      const err = document.getElementById('clientPhoneError');
+      if (!input || !err) return;
+      if (msg) {
+        err.textContent = msg;
+        err.hidden = false;
+        input.classList.add('is-invalid');
+        input.setAttribute('aria-invalid', 'true');
+      } else {
+        err.textContent = '';
+        err.hidden = true;
+        input.classList.remove('is-invalid');
+        input.removeAttribute('aria-invalid');
+      }
+    }
+    function clearPhoneError() {
+      const input = document.getElementById('clientPhone');
+      if (!input) return;
+      if (input.classList.contains('is-invalid')) showPhoneError('');
+    }
+    function validatePhoneField() {
+      const input = document.getElementById('clientPhone');
+      if (!input) return true;
+      const msg = getPhoneError(input.value);
+      /* 입력 중에는 방해하지 않고, 입력된 번호가 형식에 맞지 않을 때만 바로 알려 준다 */
+      if (msg && input.value.trim()) showPhoneError(msg);
+      else if (!msg) showPhoneError('');
+      return !msg;
+    }
+
     function syncQuoteTargetFields() {
       const intangible = isIntangibleTarget(document.getElementById('targetValue').value);
       document.getElementById('quoteAddressFields').hidden = intangible;
@@ -3415,13 +3510,21 @@ footer p{overflow-wrap:anywhere;}
 
     function pickChip(group, val, btn) {
       const container = btn.parentElement;
-      container.querySelectorAll('.chip').forEach(c => c.classList.remove('active'));
+      container.querySelectorAll('.chip').forEach(c => {
+        c.classList.remove('active');
+        if (c.hasAttribute('aria-pressed')) c.setAttribute('aria-pressed', 'false');
+      });
       btn.classList.add('active');
+      if (btn.hasAttribute('aria-pressed')) btn.setAttribute('aria-pressed', 'true');
       if (group === 'target') {
         document.getElementById('targetValue').value = val;
         syncQuoteTargetFields();
       } else if (group === 'purpose') {
         document.getElementById('purposeValue').value = val;
+        document.getElementById('quoteValidationStatus').hidden = true;
+      } else if (group === 'contact') {
+        document.getElementById('contactValue').value = val;
+        document.getElementById('quoteValidationStatus').hidden = true;
       }
     }
 
@@ -3541,6 +3644,11 @@ footer p{overflow-wrap:anywhere;}
 
     /* 접수 내용을 대표님이 읽기 좋은 텍스트로 정리 */
     function buildInquiryText(item) {
+      /* 시트·메일 payload의 memo에는 '[희망 회신: 문자] ...' 형태로 합쳐 보낸다 */
+      const memoRaw = String(item.memo || '');
+      const contactMatch = memoRaw.match(/^\[희망 회신: ([^\]]+)\]\s*/);
+      const contactLabel = contactMatch ? contactMatch[1] : '';
+      const memoBody = memoRaw.replace(/^\[희망 회신: [^\]]+\]\s*/, '').trim() || '없음';
       return [
         '[퀀텀 감정평가사사무소 · 견적 문의]',
         '',
@@ -3552,7 +3660,8 @@ footer p{overflow-wrap:anywhere;}
         (isIntangibleTarget(item.target) ? '3. 평가 대상 정보: ' : '3. 물건 소재지: ') + item.address,
         '4. 의뢰인 성함: ' + item.name,
         '5. 회신 연락처: ' + item.phone,
-        '6. 추가 요청사항: ' + item.memo,
+        '6. 희망 회신 방법: ' + (contactLabel || '미선택'),
+        '7. 추가 요청사항: ' + memoBody,
         '',
         '위 내용으로 예상 수수료와 평가실익 안내를 부탁드립니다.'
       ].join('\n');
@@ -3596,14 +3705,52 @@ footer p{overflow-wrap:anywhere;}
       const intangibleName = document.getElementById('intangibleName').value.trim();
       const name = document.getElementById('clientName').value.trim();
       const phone = document.getElementById('clientPhone').value.trim();
+      const contact = document.getElementById('contactValue').value;
       const memo = document.getElementById('clientMemo').value.trim();
 
       const validation = document.getElementById('quoteValidationStatus');
-      if (!target || !purpose || !name || !phone || (intangible ? !intangibleName : (!mainAddr || !subAddr))) {
+      const fail = function (msg, focusId) {
         validation.hidden = false;
-        validation.textContent = intangible
-          ? '평가 대상 명칭·평가 목적·성함·연락처를 모두 입력해 주세요.'
-          : '물건 소재지·상세주소·평가 목적·성함·연락처를 모두 입력해 주세요.';
+        validation.textContent = msg;
+        if (focusId) {
+          const el = document.getElementById(focusId);
+          if (el) {
+            try { el.scrollIntoView({ behavior: 'smooth', block: 'center' }); } catch (err) {}
+            if (typeof el.focus === 'function') {
+              try { el.focus({ preventScroll: true }); } catch (err) { el.focus(); }
+            }
+          }
+        }
+      };
+
+      if (!target) {
+        fail('평가 대상 종류를 선택해 주세요. (예: 아파트·주택, 오피스텔·지식산업센터, 상가·빌딩)', 'targetChips');
+        return;
+      }
+      if (!purpose) {
+        fail('평가 목적을 선택해 주세요.', 'purposeChips');
+        return;
+      }
+      if (intangible ? !intangibleName : (!mainAddr || !subAddr)) {
+        fail(
+          intangible ? '평가 대상 명칭을 입력해 주세요.' : '물건 소재지와 상세주소를 모두 입력해 주세요.',
+          intangible ? 'intangibleName' : (mainAddr ? 'subAddress' : 'mainAddress')
+        );
+        return;
+      }
+      if (!name) {
+        fail('의뢰인 성함을 입력해 주세요.', 'clientName');
+        return;
+      }
+      const phoneError = getPhoneError(phone);
+      if (phoneError) {
+        showPhoneError(phoneError);
+        fail(phoneError, 'clientPhone');
+        return;
+      }
+      showPhoneError('');
+      if (!contact) {
+        fail('희망 회신 방법(전화·문자·카카오톡)을 선택해 주세요.', 'contactChips');
         return;
       }
       validation.hidden = true;
@@ -3616,8 +3763,9 @@ footer p{overflow-wrap:anywhere;}
         // 기존 시트·메일 접수의 address 키를 유지하되 무형자산임을 명확하게 표시합니다.
         address: intangible ? '무형자산명: ' + intangibleName + ' (부동산 주소 해당 없음)' : mainAddr + ' ' + subAddr,
         name: name,
-        phone: phone,
-        memo: memo || '특이사항 없음',
+        phone: formatKoreanPhone(phone),
+        // 희망 회신 방법은 새 키를 만들지 않고 기존 memo(시트의 '세부사항') 앞에 합쳐 100% 수신되게 합니다.
+        memo: '[희망 회신: ' + contact + ']' + (memo ? '\n' + memo : ''),
         status: '검토대기'
       };
 
@@ -3756,16 +3904,26 @@ footer p{overflow-wrap:anywhere;}
         const el = document.getElementById(id);
         if (el) el.value = '';
       });
-      document.getElementById('targetValue').value = '아파트·공동주택';
+      document.getElementById('targetValue').value = '';
       document.getElementById('purposeValue').value = '상속·증여세 절세';
+      document.getElementById('contactValue').value = '';
       syncQuoteTargetFields();
-      ['targetChips', 'purposeChips'].forEach(function (id) {
+      ['targetChips', 'contactChips'].forEach(function (id) {
         const box = document.getElementById(id);
         if (!box) return;
-        box.querySelectorAll('.chip').forEach(function (c, i) {
-          c.classList.toggle('active', i === 0);
+        box.querySelectorAll('.chip').forEach(function (c) {
+          c.classList.remove('active');
+          if (c.hasAttribute('aria-pressed')) c.setAttribute('aria-pressed', 'false');
         });
       });
+      const purposeBox = document.getElementById('purposeChips');
+      if (purposeBox) {
+        purposeBox.querySelectorAll('.chip').forEach(function (c, i) {
+          c.classList.toggle('active', i === 0);
+        });
+      }
+      showPhoneError('');
+      document.getElementById('quoteValidationStatus').hidden = true;
       document.getElementById('quote-section').scrollIntoView({ behavior: 'smooth', block: 'start' });
     }
 
