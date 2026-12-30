@@ -2932,7 +2932,7 @@ footer p{overflow-wrap:anywhere;}
             </div>
             <div>
               <label class="form-label" for="clientPhone">회신 연락처 (휴대폰·유선)<span class="req">*</span></label>
-              <input type="tel" id="clientPhone" class="input-control" placeholder="예: 010-1234-5678" required inputmode="tel" maxlength="20" aria-describedby="clientPhoneHint clientPhoneError" oninput="clearPhoneError()" onblur="validatePhoneField()">
+              <input type="tel" id="clientPhone" class="input-control" placeholder="예: 010-1234-5678" required inputmode="tel" maxlength="20" aria-describedby="clientPhoneHint clientPhoneError" oninput="clearPhoneError()">
               <p class="field-hint" id="clientPhoneHint">010을 포함한 휴대폰 번호 또는 지역번호(02 등)가 포함된 유선번호를 정확히 입력해 주세요.</p>
               <p class="field-error" id="clientPhoneError" role="alert" hidden></p>
             </div>
@@ -3482,15 +3482,6 @@ footer p{overflow-wrap:anywhere;}
       const input = document.getElementById('clientPhone');
       if (!input) return;
       if (input.classList.contains('is-invalid')) showPhoneError('');
-    }
-    function validatePhoneField() {
-      const input = document.getElementById('clientPhone');
-      if (!input) return true;
-      const msg = getPhoneError(input.value);
-      /* 입력 중에는 방해하지 않고, 입력된 번호가 형식에 맞지 않을 때만 바로 알려 준다 */
-      if (msg && input.value.trim()) showPhoneError(msg);
-      else if (!msg) showPhoneError('');
-      return !msg;
     }
 
     function syncQuoteTargetFields() {
