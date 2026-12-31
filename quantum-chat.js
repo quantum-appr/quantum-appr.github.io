@@ -39,9 +39,13 @@
       if (error) { reset('상담 다시 시도'); return; }
       ready = true;
       reset();
-      window.ChannelIO('onShowMessenger', function () { button.hidden = true; });
-      window.ChannelIO('onHideMessenger', function () { button.hidden = false; });
+      var opening = true;
+      window.ChannelIO('onShowMessenger', function () { opening = false; button.hidden = true; });
+      window.ChannelIO('onHideMessenger', function () { opening = false; button.hidden = false; });
       window.ChannelIO('showMessenger');
+      // A newly booted messenger may not be ready for the first open command yet.
+      setTimeout(function () { if (opening) window.ChannelIO('showMessenger'); }, 900);
+      setTimeout(function () { if (opening) { opening = false; window.ChannelIO('showMessenger'); } }, 2200);
     });
   }
   button.addEventListener('click', function () {
